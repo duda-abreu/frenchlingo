@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 
 from criar_musica import tentar_traduzir
+from utilidades import salvar_json
 
 PASTA_MUSICAS = Path(__file__).parent / "musicas"
 
@@ -17,13 +18,11 @@ def traduzir_musica(caminho_do_json: Path) -> tuple[int, int]:
         if not linha.get("pt"):
             linha["pt"] = tentar_traduzir(linha["fr"], "pt")
             linhas_traduzidas += 1
-            with open(caminho_do_json, "w", encoding="utf-8") as arquivo:
-                json.dump(dados_da_musica, arquivo, ensure_ascii=False, indent=2)
+            salvar_json(caminho_do_json, dados_da_musica)
         if not linha.get("en"):
             linha["en"] = tentar_traduzir(linha["fr"], "en")
             linhas_traduzidas += 1
-            with open(caminho_do_json, "w", encoding="utf-8") as arquivo:
-                json.dump(dados_da_musica, arquivo, ensure_ascii=False, indent=2)
+            salvar_json(caminho_do_json, dados_da_musica)
 
     vocabulario = dados_da_musica.get("vocabulario", {})
     for chave, entrada in vocabulario.items():
@@ -32,13 +31,11 @@ def traduzir_musica(caminho_do_json: Path) -> tuple[int, int]:
         if not entrada.get("pt"):
             entrada["pt"] = tentar_traduzir(chave, "pt")
             palavras_traduzidas += 1
-            with open(caminho_do_json, "w", encoding="utf-8") as arquivo:
-                json.dump(dados_da_musica, arquivo, ensure_ascii=False, indent=2)
+            salvar_json(caminho_do_json, dados_da_musica)
         if not entrada.get("en"):
             entrada["en"] = tentar_traduzir(chave, "en")
             palavras_traduzidas += 1
-            with open(caminho_do_json, "w", encoding="utf-8") as arquivo:
-                json.dump(dados_da_musica, arquivo, ensure_ascii=False, indent=2)
+            salvar_json(caminho_do_json, dados_da_musica)
 
     return linhas_traduzidas, palavras_traduzidas
 

@@ -80,13 +80,15 @@ const elementos = {
 };
 
 function normalizarChaveDePalavra(palavra) {
-  return palavra.toLowerCase().replace(/^[^\w\u00e0-\u00f6\u00f8-\u00ff]+|[^\w\u00e0-\u00f6\u00f8-\u00ff]+$/gi, "");
+  return palavra.toLowerCase().replace(/^[^\p{L}\p{N}_]+|[^\p{L}\p{N}_]+$/gu, "");
 }
 
 function normalizarParaComparar(texto) {
   return texto
     .trim()
     .toLowerCase()
+    .replace(/œ/g, "oe")
+    .replace(/æ/g, "ae")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9'’]+/g, " ")
@@ -180,6 +182,8 @@ function selecionarMusica(musica) {
   elementos.textoTitulo.textContent = musica.titulo;
   elementos.textoArtista.textContent = musica.artista;
   elementos.rotuloCampoAudio.textContent = "escolher áudio";
+  elementos.campoAudio.value = ""; // sem isso, escolher o mesmo mp3 de novo não dispara "change"
+  URL.revokeObjectURL(elementos.audio.src);
   elementos.audio.removeAttribute("src");
   elementos.audio.load();
 
@@ -239,6 +243,12 @@ function atualizarLinhaAtual(rolar = false) {
   elementos.janelaLetra.scrollTo({ top: Math.max(0, destino), behavior: "smooth" });
 }
 
+function destacarLinhaEstudo() {
+  [...elementos.listaLetraEstudo.children].forEach((linha, indice) => {
+    linha.classList.toggle("atual", indice === estado.indiceAtual);
+  });
+}
+
 function irParaLinha(indice) {
   const linha = estado.musicaSelecionada.linhas[indice];
   estado.indiceAtual = indice;
@@ -291,7 +301,7 @@ function montarPainelEstudo() {
 }
 
 function abrirModalPalavra(palavra, chave, entrada) {
-  estado.palavraAtualModal = { palavra, chave, entrada };
+  estado.palavraAtualModal = { palavra, chave, entrada, pontuada: false };
   elementos.textoPalavraModal.textContent = palavra;
   elementos.campoResposta.value = "";
   elementos.resultadoModal.textContent = "";
@@ -305,6 +315,15 @@ function fecharModalPalavra() {
   estado.palavraAtualModal = null;
 }
 
+function pontuar(alvo, acertou) {
+  // só a primeira tentativa conta: depois dela a resposta já apareceu na tela
+  if (alvo.pontuada) return;
+  alvo.pontuada = true;
+  estado.tentativas++;
+  if (acertou) estado.acertos++;
+  atualizarPlacar();
+}
+
 function conferirResposta() {
   const alvo = estado.palavraAtualModal;
   if (!alvo || !alvo.entrada || !alvo.entrada[estado.idioma]) {
@@ -313,12 +332,18 @@ function conferirResposta() {
     return;
   }
 
+  if (!elementos.campoResposta.value.trim()) {
+    elementos.resultadoModal.textContent = "escreva uma tradução primeiro.";
+    elementos.resultadoModal.className = "resultado-modal erro";
+    return;
+  }
+
   const avaliacao = avaliarResposta(elementos.campoResposta.value, alvo.entrada[estado.idioma]);
-  estado.tentativas++;
+  const jaViuResposta = alvo.pontuada;
+  pontuar(alvo, avaliacao.status === "certo");
 
   if (avaliacao.status === "certo") {
-    estado.acertos++;
-    estado.palavrasAprendidas.add(alvo.chave);
+    if (!jaViuResposta) estado.palavrasAprendidas.add(alvo.chave);
     localStorage.setItem("songlingo-palavras", JSON.stringify([...estado.palavrasAprendidas]));
     elementos.resultadoModal.textContent = "isso aí! 🌸";
     elementos.resultadoModal.className = "resultado-modal acerto";
@@ -327,18 +352,14 @@ function conferirResposta() {
     elementos.resultadoModal.textContent = `era "${alvo.entrada[estado.idioma]}", tenta a próxima.`;
     elementos.resultadoModal.className = "resultado-modal erro";
   }
-
-  atualizarPlacar();
 }
 
 function revelarResposta() {
   const alvo = estado.palavraAtualModal;
   if (!alvo || !alvo.entrada || !alvo.entrada[estado.idioma]) return;
-  estado.palavrasAprendidas.add(alvo.chave);
-  localStorage.setItem("songlingo-palavras", JSON.stringify([...estado.palavrasAprendidas]));
+  pontuar(alvo, false);
   elementos.resultadoModal.textContent = `é "${alvo.entrada[estado.idioma]}".`;
   elementos.resultadoModal.className = "resultado-modal";
-  montarPainelEstudo();
 }
 
 function atualizarPlacar() {
@@ -624,6 +645,7 @@ elementos.audio.addEventListener("timeupdate", () => {
   if (novoIndice !== estado.indiceAtual) {
     estado.indiceAtual = novoIndice;
     if (estado.modo === "ouvir") atualizarLinhaAtual(true);
+    if (estado.modo === "estudar") destacarLinhaEstudo();
     if (estado.modo === "ouvir" && elementos.switchSeguir.checked && novoIndice >= 0) {
       mostrarTraducaoDaLinha(novoIndice);
     }
@@ -636,6 +658,7 @@ elementos.audio.addEventListener("seeked", () => {
   const novoIndice = encontrarIndiceDaLinhaAtual(musica.linhas, elementos.audio.currentTime);
   estado.indiceAtual = novoIndice;
   if (estado.modo === "ouvir") atualizarLinhaAtual(true);
+  if (estado.modo === "estudar") destacarLinhaEstudo();
   if (elementos.switchSeguir.checked && novoIndice >= 0) mostrarTraducaoDaLinha(novoIndice);
 });
 
@@ -678,7 +701,7 @@ elementos.respostaTraducao.addEventListener("keydown", (e) => {
 });
 
 elementos.audio.addEventListener("ended", () => {
-  if (!estado.musicaAleatoria) return;
+  if (!estado.musicaAleatoria || estado.modo === "ditado") return;
   const proxima = escolherMusicaAleatoria();
   if (proxima) selecionarMusica(proxima);
 });

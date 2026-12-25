@@ -5,3 +5,5 @@ musicas/*/audio.mp3
 debug_*.log
 progresso_defi.json
 progresso_defi.tmp
+progresso_palavras.json
+*.json.tmp

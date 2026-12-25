@@ -71,7 +71,7 @@
     },
     {
       "tempo": 28.48,
-      "fr": "Y a lеs vomis, les cacas et puis tout l'restе",
+      "fr": "Y a les vomis, les cacas et puis tout l'reste",
       "pt": "Tem vômito, cocô e tudo mais",
       "en": "There's vomit, poop and then everything else"
     },
@@ -573,10 +573,6 @@
       "pt": "cheira",
       "en": "smells"
     },
-    "lеs": {
-      "pt": "eles",
-      "en": "them"
-    },
     "vomis": {
       "pt": "vomitar",
       "en": "vomit"
@@ -588,10 +584,6 @@
     "puis": {
       "pt": "Então",
       "en": "Then"
-    },
-    "l'restе": {
-      "pt": "o resto",
-      "en": "the rest"
     },
     "l'reste": {
       "pt": "o resto",

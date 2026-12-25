@@ -11,14 +11,16 @@ from pathlib import Path
 
 import flet as ft
 from curso_defi import carregar_curso
+from utilidades import separar_ligaduras
 
 
 FONTE_TITULO = "Baloo 2"
 FONTE_CORPO = "Nunito"
+AVISO_OUVINDO = "reproduzindo em francês…"
 
 
 def _normalizar(texto: str) -> str:
-    valor = unicodedata.normalize("NFD", (texto or "").lower())
+    valor = unicodedata.normalize("NFD", separar_ligaduras(texto or "").lower())
     valor = "".join(letra for letra in valor if unicodedata.category(letra) != "Mn")
     return " ".join("".join(letra if letra.isalnum() else " " for letra in valor).split())
 
@@ -47,12 +49,25 @@ def _distancia(a: str, b: str) -> int:
     return linha[-1]
 
 
+def _erro_de_digitacao(recebida: str, certa: str) -> bool:
+    """Uma letra trocada no meio de palavra longa. Palavra curta, começo e final contam como gramática."""
+    return (
+        len(certa) >= 5
+        and recebida[:1] == certa[:1]
+        and recebida[-2:] == certa[-2:]
+        and _distancia(recebida, certa) <= 1
+    )
+
+
 def _resposta_aceita(resposta: str, esperadas: list[str]) -> bool:
-    recebida = _normalizar(resposta)
+    recebidas = _normalizar(resposta).split()
     for esperada in esperadas:
-        certa = _normalizar(esperada)
-        limite = max(1, int(len(certa) * 0.07))
-        if recebida == certa or _distancia(recebida, certa) <= limite:
+        certas = _normalizar(esperada).split()
+        if len(recebidas) != len(certas):
+            continue
+        diferentes = [(r, c) for r, c in zip(recebidas, certas) if r != c]
+        limite = max(1, int(len(" ".join(certas)) * 0.07))
+        if len(diferentes) <= limite and all(_erro_de_digitacao(r, c) for r, c in diferentes):
             return True
     return False
 
@@ -76,6 +91,7 @@ class PainelDefi:
         self.erros = salvo.get("erros", {})
         self.aviso_salvar = ft.Text(size=12, color=self.cor("erro"))
         self.revisao = ft.Column(visible=False, spacing=12)
+        self.audio_tocando = False
         self.opcao_selecionada: int | None = None
         self.conexoes_feitas: set[int] = set()
         self.conexao_esquerda: int | None = None
@@ -397,6 +413,7 @@ class PainelDefi:
             eh_lacuna = atividade["tipo"] == "écoute à trous"
             self.campo_resposta = ft.TextField(
                 multiline=not eh_lacuna,
+                shift_enter=not atividade.get("modelo"),
                 min_lines=1 if eh_lacuna else 2,
                 max_lines=1 if eh_lacuna else 5,
                 autofocus=False,
@@ -475,15 +492,21 @@ class PainelDefi:
         self.pagina.update()
 
     def _ouvir(self, texto: str):
-        self.feedback.value = "reproduzindo em francês…"
+        if self.audio_tocando:
+            return
+        self.audio_tocando = True
+        self.feedback.value = AVISO_OUVINDO
         self.feedback.color = self.cor("destaque")
         self.pagina.update()
         def reproduzir():
             sucesso = self._falar_frances(texto)
+            self.audio_tocando = False
             self.pagina.run_task(self._finalizar_audio, sucesso)
         threading.Thread(target=reproduzir, daemon=True).start()
 
     async def _finalizar_audio(self, sucesso):
+        if self.feedback.value != AVISO_OUVINDO:
+            return  # já respondeu ou trocou de atividade: não apaga a correção
         self.feedback.value = "Áudio concluído. Pode ouvir novamente." if sucesso else "Não foi possível reproduzir. Verifique sua conexão com a internet."
         self.feedback.color = self.cor("destaque") if sucesso else self.cor("erro")
         self.pagina.update()
@@ -639,7 +662,29 @@ class PainelDefi:
         elif self.unidade_atual < len(self.curso) - 1:
             self.unidade_atual += 1
             self.atividade_atual = 0
+        else:
+            self._encerrar_percurso()
+            return
         self._renderizar()
+
+    def _encerrar_percurso(self):
+        pendente = next(
+            (
+                (ui, ai) for ui, unidade in enumerate(self.curso)
+                for ai in range(len(unidade["atividades"])) if self._chave(ui, ai) not in self.concluidas
+            ),
+            None,
+        )
+        if pendente:
+            self.unidade_atual, self.atividade_atual = pendente
+            self._renderizar(atualizar=False)
+            self.feedback.value = "fim do percurso — voltei para a primeira atividade que ficou pendente."
+            self.feedback.color = self.cor("destaque")
+        else:
+            self.feedback.value = "parcours terminé ! você concluiu todas as atividades. 🌸"
+            self.feedback.color = self.cor("acerto")
+            self.botao_proxima.visible = False
+        self.pagina.update()
 
     def _fechar(self, e=None):
         if self.ao_fechar:
@@ -647,13 +692,6 @@ class PainelDefi:
 
     def mostrar(self):
         self.controle.visible = True
-        self._renderizar(atualizar=False)
 
     def ocultar(self):
         self.controle.visible = False
-
-    def aplicar_tema(self):
-        for cartao in (self.cartao_documento, self.cartao_ferramenta, self.cartao_atividade):
-            cartao.bgcolor = self.cor("cartao")
-            cartao.border = ft.Border.all(1, self.cor("cartao_claro"))
-        self._renderizar(atualizar=False)

@@ -71,13 +71,13 @@
     },
     {
       "tempo": 39.58,
-      "fr": "C'est toi ma number one et qui s'ra là quand tout prеndra feu?",
+      "fr": "C'est toi ma number one et qui s'ra là quand tout prendra feu?",
       "pt": "Você é meu número um e quem estará lá quando tudo pegar fogo?",
       "en": "You're my number one and who will be there when everything catches fire?"
     },
     {
       "tempo": 44.61,
-      "fr": "Qui sortira des flammes? (J't'avouе, là, j'ai merdé grave)",
+      "fr": "Qui sortira des flammes? (J't'avoue, là, j'ai merdé grave)",
       "pt": "Quem sairá das chamas? (eu admito, estraguei tudo seriamente)",
       "en": "Who will come out of the flames? (I admit, I seriously screwed up)"
     },
@@ -559,7 +559,7 @@
       "pt": "Todos",
       "en": "All"
     },
-    "prеndra": {
+    "prendra": {
       "pt": "vai levar",
       "en": "will take"
     },
@@ -578,10 +578,6 @@
     "flammes": {
       "pt": "chamas",
       "en": "flames"
-    },
-    "j't'avouе": {
-      "pt": "Eu confesso para você",
-      "en": "I confess to you"
     },
     "grave": {
       "pt": "forte",

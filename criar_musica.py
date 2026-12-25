@@ -1,4 +1,3 @@
-import json
 import re
 import sys
 import time
@@ -6,11 +5,20 @@ import unicodedata
 from pathlib import Path
 
 from deep_translator import GoogleTranslator
-from utilidades import dividir_linha_em_palavras, normalizar_chave_de_palavra
+from utilidades import dividir_linha_em_palavras, normalizar_chave_de_palavra, salvar_json
 
 PASTA_MUSICAS = Path(__file__).parent / "musicas"
 
-PADRAO_TIMESTAMP = re.compile(r"\[(\d{2}):(\d{2})[.:](\d{2,3})\]")
+PADRAO_TIMESTAMP = re.compile(r"\[(\d{1,3}):(\d{2})(?:[.:](\d{1,3}))?\]")
+# alguns sites trocam letras latinas por cirílicas idênticas; aí a resposta certa nunca bate
+LETRAS_DISFARCADAS = str.maketrans("аеіорсухАВЕКМНОРСТХ", "aeiopcyxABEKMHOPCTX")
+PADRAO_CIRILICO = re.compile(r"[\u0400-\u04ff]")
+
+
+def trocar_letras_disfarcadas(texto: str) -> str:
+    """Só mexe quando a troca elimina todo o cirílico: texto realmente em russo fica como está."""
+    trocado = texto.translate(LETRAS_DISFARCADAS)
+    return texto if PADRAO_CIRILICO.search(trocado) else trocado
 
 
 def transformar_em_nome_de_pasta(titulo: str, artista: str = "") -> str:
@@ -30,18 +38,13 @@ def analisar_texto_lrc(texto_lrc: str) -> list[dict]:
     linhas_extraidas = []
 
     for linha_bruta in texto_lrc.splitlines():
-        correspondencia = PADRAO_TIMESTAMP.search(linha_bruta)
-        if not correspondencia:
+        texto_da_linha = trocar_letras_disfarcadas(PADRAO_TIMESTAMP.sub("", linha_bruta).strip())
+        if not texto_da_linha:
             continue
 
-        minutos, segundos, centesimos = correspondencia.groups()
-        centesimos_normalizados = centesimos.ljust(3, "0")[:3]
-        tempo_em_segundos = (
-            int(minutos) * 60 + int(segundos) + int(centesimos_normalizados) / 1000
-        )
-
-        texto_da_linha = PADRAO_TIMESTAMP.sub("", linha_bruta).strip()
-        if texto_da_linha:
+        # refrão repetido vem como [00:10.00][01:10.00]texto
+        for minutos, segundos, fracao in PADRAO_TIMESTAMP.findall(linha_bruta):
+            tempo_em_segundos = int(minutos) * 60 + int(segundos) + int(fracao.ljust(3, "0")) / 1000
             linhas_extraidas.append({"tempo": round(tempo_em_segundos, 2), "fr": texto_da_linha})
 
     linhas_extraidas.sort(key=lambda linha: linha["tempo"])
@@ -114,8 +117,7 @@ def criar_arquivo_da_musica(caminho_do_lrc: str, titulo: str, artista: str, trad
     pasta_da_musica.mkdir(parents=True, exist_ok=True)
 
     caminho_do_json = pasta_da_musica / "letra.json"
-    with open(caminho_do_json, "w", encoding="utf-8") as arquivo:
-        json.dump(dados_da_musica, arquivo, ensure_ascii=False, indent=2)
+    salvar_json(caminho_do_json, dados_da_musica)
 
     print(f"Música criada em: {pasta_da_musica}")
     print(f"-> Agora coloque o arquivo de áudio em: {pasta_da_musica / 'audio.mp3'}")
