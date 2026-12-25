@@ -1,28 +1,40 @@
 import asyncio
+import dataclasses
 import json
 import random
 import shutil
 import subprocess
+import tempfile
 import threading
 from pathlib import Path
 
 import flet as ft
 import pygame
 from mutagen.id3 import ID3
-from mutagen.mp3 import MP3
 
 from criar_musica import analisar_texto_lrc, montar_vocabulario, tentar_traduzir
 from defi_desktop import PainelDefi
-from estudo import avaliar_resposta, exercicios_ingles_para_frances, fim_do_trecho, indices_validos_para_ditado
+from estudo import (
+    ProgressoEstudo,
+    avaliar_resposta,
+    exercicios_ingles_para_frances,
+    fim_do_trecho,
+    indices_validos_para_ditado,
+)
 from utilidades import (
+    PASTA_MUSICAS,
     buscar_letra_sincronizada,
     carregar_lista_de_musicas,
     dividir_linha_em_palavras,
+    duracao_do_audio,
     encontrar_indice_da_linha_atual,
+    excluir_pasta_da_musica,
     extrair_titulo_e_artista,
     formatar_tempo,
     normalizar_chave_de_palavra,
     normalizar_para_comparar,
+    pastas_pendentes,
+    salvar_json,
     salvar_metadados_no_arquivo,
     salvar_vocabulario_no_arquivo,
 )
@@ -66,12 +78,41 @@ MODO_TRADUZIR = "traduzir"
 MODO_REVISAR = "revisar"
 MODO_DEFI = "defi"
 
+CAMINHO_PROGRESSO = Path(__file__).with_name("progresso_palavras.json")
+
+
+def trocar_cores(valor, mapa: dict[str, str]):
+    """Percorre a árvore de controles trocando as cores de um tema pelas do outro."""
+    if isinstance(valor, str):
+        return mapa.get(valor, valor)
+    if isinstance(valor, list):
+        novos = [trocar_cores(item, mapa) for item in valor]
+        return novos if any(novo is not item for novo, item in zip(novos, valor)) else valor
+    if not dataclasses.is_dataclass(valor) or isinstance(valor, type) or hasattr(valor, "_frozen"):
+        return valor
+
+    mudancas = {}
+    for campo in dataclasses.fields(valor):
+        if campo.name.startswith("_") or campo.name == "data":
+            continue
+        atual = getattr(valor, campo.name)
+        novo = trocar_cores(atual, mapa)
+        if novo is not atual:
+            mudancas[campo.name] = novo
+    if not isinstance(valor, ft.BaseControl):  # borda, sombra...: o Flet só percebe a mudança num objeto novo
+        return dataclasses.replace(valor, **mudancas) if mudancas else valor
+    for nome, novo in mudancas.items():
+        setattr(valor, nome, novo)
+    return valor
+
 
 async def main(pagina: ft.Page):
     lista_de_musicas = carregar_lista_de_musicas()
+    progresso = ProgressoEstudo(CAMINHO_PROGRESSO)
     estado = {
         "musica_selecionada": None,
         "indice_linha_atual": -1,
+        "versao_letra": 0,
         "linha_selecionada": None,
         "seguir_letra_automaticamente": True,
         "tocando": False,
@@ -98,8 +139,9 @@ async def main(pagina: ft.Page):
 
     pagina.title = "aprenda francês cantando"
     pagina.fonts = {
-        FONTE_TITULO: "https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&display=swap",
-        FONTE_CORPO: "https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap",
+        # o Flet precisa do arquivo .ttf, não do CSS do Google Fonts
+        FONTE_TITULO: "https://fonts.gstatic.com/s/baloo2/v23/wXK0E3kTposypRydzVT08TS3JnAmtdjEyqpv.ttf",
+        FONTE_CORPO: "https://fonts.gstatic.com/s/nunito/v32/XRXI3I6Li01BKofiOc5wtlZ2di8HDLshRTM.ttf",
     }
     pagina.theme_mode = ft.ThemeMode.DARK if estado["escuro"] else ft.ThemeMode.LIGHT
     pagina.theme = ft.Theme(font_family=FONTE_CORPO, color_scheme_seed=cor("destaque"))
@@ -107,8 +149,6 @@ async def main(pagina: ft.Page):
     pagina.padding = 0
     pagina.window.width = 1100
     pagina.window.height = 780
-
-    cartoes_criados = []
 
     def criar_cartao(titulo: str, conteudo: ft.Control, expandir: bool = False, compacto: bool = False) -> ft.Container:
         texto_etiqueta = ft.Text(
@@ -122,7 +162,7 @@ async def main(pagina: ft.Page):
             content=texto_etiqueta,
             visible=not compacto,
         )
-        externo = ft.Container(
+        return ft.Container(
             expand=expandir,
             border_radius=26 if not compacto else 20,
             bgcolor=cor("cartao"),
@@ -137,8 +177,6 @@ async def main(pagina: ft.Page):
                 ],
             ),
         )
-        cartoes_criados.append((externo, etiqueta, texto_etiqueta))
-        return externo
 
     pygame.mixer.init()
     pagina.on_disconnect = lambda e: pygame.mixer.music.stop()
@@ -217,6 +255,7 @@ async def main(pagina: ft.Page):
         label="o que você ouviu?",
         hint_text="escreva em francês",
         multiline=True,
+        shift_enter=True,
         min_lines=2,
         max_lines=4,
         autofocus=True,
@@ -270,6 +309,7 @@ async def main(pagina: ft.Page):
         label="tradução em francês",
         hint_text="écrivez en français",
         multiline=True,
+        shift_enter=True,
         min_lines=2,
         max_lines=4,
         autofocus=True,
@@ -451,15 +491,17 @@ async def main(pagina: ft.Page):
     texto_feedback_dialogo = ft.Text("", size=14)
     texto_palavra_dialogo = ft.Text("", size=32, font_family=FONTE_CORPO, color=cor("destaque"))
 
-    estado_dialogo = {"chave_palavra": None, "palavra_original": None}
+    estado_dialogo = {"chave_palavra": None, "palavra_original": None, "musica": None, "pontuada": False}
 
-    def abrir_dialogo_da_palavra(palavra_bruta: str):
+    def abrir_dialogo_da_palavra(palavra_bruta: str, musica: dict | None = None):
         chave = normalizar_chave_de_palavra(palavra_bruta)
         if not chave:
             return
 
         estado_dialogo["chave_palavra"] = chave
         estado_dialogo["palavra_original"] = palavra_bruta
+        estado_dialogo["musica"] = musica or estado["musica_selecionada"]
+        estado_dialogo["pontuada"] = False
 
         texto_palavra_dialogo.value = palavra_bruta
         campo_resposta.value = ""
@@ -470,8 +512,33 @@ async def main(pagina: ft.Page):
         pagina.show_dialog(dialogo_palavra)
         pagina.update()
 
+    def dialogo_mudou(musica: dict, chave: str) -> bool:
+        return estado_dialogo["musica"] is not musica or estado_dialogo["chave_palavra"] != chave
+
+    def pontuar(acertou: bool, traducao: str):
+        # só a primeira tentativa conta: depois dela a resposta já apareceu na tela
+        if estado_dialogo["pontuada"]:
+            return
+        estado_dialogo["pontuada"] = True
+        estado["tentativas"] += 1
+        estado["acertos"] += acertou
+        texto_placar.value = f"acertos: {estado['acertos']} / {estado['tentativas']}"
+        progresso.registrar_palavra(
+            estado_dialogo["chave_palavra"], estado["idioma_de_estudo"], traducao,
+            estado_dialogo["musica"]["titulo"], acertou,
+        )
+        atualizar_lista_de_palavras_aprendidas()
+
     async def conferir_resposta(e):
-        vocabulario = estado["musica_selecionada"]["vocabulario"]
+        if not campo_resposta.value.strip():
+            texto_feedback_dialogo.value = "escreva uma tradução primeiro."
+            texto_feedback_dialogo.color = cor("erro")
+            pagina.update()
+            return
+
+        # a música do diálogo, não a selecionada: o player pode avançar durante a tradução
+        musica = estado_dialogo["musica"]
+        vocabulario = musica["vocabulario"]
         chave = estado_dialogo["chave_palavra"]
         entrada = vocabulario.get(chave)
 
@@ -486,28 +553,33 @@ async def main(pagina: ft.Page):
             traducao_referencia = await asyncio.to_thread(tentar_traduzir, chave, idioma)
             referencia_normalizada = normalizar_para_comparar(traducao_referencia) if traducao_referencia else ""
 
+            corrigir = traducao_referencia and referencia_normalizada != normalizar_para_comparar(resposta_do_usuario)
             vocabulario[chave] = vocabulario.get(chave, {"pt": "", "en": ""})
+            vocabulario[chave][idioma] = traducao_referencia if corrigir else resposta_do_usuario
+            if Path(musica["caminho_do_json"]).exists():
+                salvar_vocabulario_no_arquivo(musica["caminho_do_json"], vocabulario)
+            atualizar_letra_na_tela()
+            if dialogo_mudou(musica, chave):
+                pagina.update()
+                return
+            if traducao_referencia:
+                pontuar(not corrigir, traducao_referencia)
+            estado_dialogo["pontuada"] = True
 
-            if traducao_referencia and referencia_normalizada != normalizar_para_comparar(resposta_do_usuario):
-                vocabulario[chave][idioma] = traducao_referencia
+            if corrigir:
                 texto_feedback_dialogo.value = f"você disse '{resposta_do_usuario}' — a tradução mais comum é '{traducao_referencia}', salvei essa"
                 texto_feedback_dialogo.color = cor("erro")
                 campo_resposta.value = traducao_referencia
                 campo_resposta.border_color = cor("erro")
             else:
-                vocabulario[chave][idioma] = resposta_do_usuario
                 texto_feedback_dialogo.value = "palavra cadastrada no vocabulário!"
                 texto_feedback_dialogo.color = cor("destaque")
                 campo_resposta.border_color = cor("acerto")
-
-            salvar_vocabulario_no_arquivo(estado["musica_selecionada"]["caminho_do_json"], vocabulario)
-            atualizar_letra_na_tela()
         else:
             avaliacao = avaliar_resposta(campo_resposta.value, entrada[idioma])
-            estado["tentativas"] += 1
+            pontuar(avaliacao["status"] == "certo", entrada[idioma])
 
             if avaliacao["status"] == "certo":
-                estado["acertos"] += 1
                 texto_feedback_dialogo.value = "isso aí!"
                 texto_feedback_dialogo.color = cor("acerto")
                 campo_resposta.border_color = cor("acerto")
@@ -522,12 +594,11 @@ async def main(pagina: ft.Page):
                 campo_resposta.value = entrada[idioma]
                 campo_resposta.border_color = cor("erro")
 
-            texto_placar.value = f"acertos: {estado['acertos']} / {estado['tentativas']}"
-
         pagina.update()
 
     async def revelar_resposta(e):
-        vocabulario = estado["musica_selecionada"]["vocabulario"]
+        musica = estado_dialogo["musica"]
+        vocabulario = musica["vocabulario"]
         chave = estado_dialogo["chave_palavra"]
         entrada = vocabulario.get(chave)
         idioma = estado["idioma_de_estudo"]
@@ -543,8 +614,12 @@ async def main(pagina: ft.Page):
             if traducao:
                 vocabulario[chave] = vocabulario.get(chave, {"pt": "", "en": ""})
                 vocabulario[chave][idioma] = traducao
-                salvar_vocabulario_no_arquivo(estado["musica_selecionada"]["caminho_do_json"], vocabulario)
+                if Path(musica["caminho_do_json"]).exists():
+                    salvar_vocabulario_no_arquivo(musica["caminho_do_json"], vocabulario)
                 atualizar_letra_na_tela()
+            if dialogo_mudou(musica, chave):
+                pagina.update()
+                return
 
         if not traducao:
             texto_feedback_dialogo.value = "não consegui encontrar a tradução dessa palavra."
@@ -552,8 +627,7 @@ async def main(pagina: ft.Page):
             pagina.update()
             return
 
-        estado["tentativas"] += 1
-        texto_placar.value = f"acertos: {estado['acertos']} / {estado['tentativas']}"
+        pontuar(False, traducao)
         texto_feedback_dialogo.value = f"era: {traducao}"
         texto_feedback_dialogo.color = cor("erro")
         campo_resposta.value = traducao
@@ -592,12 +666,16 @@ async def main(pagina: ft.Page):
         ],
     )
 
+    def chave_da_linha(indice: int) -> str:
+        # muda a cada remontagem: o Flet congela um controle novo que repete a "key" de um antigo
+        return f"{estado['versao_letra']}-{indice}"
+
     def montar_linha_modo_ouvir(indice: int, linha: dict):
         eh_linha_atual = indice == estado["indice_linha_atual"]
         eh_linha_selecionada = indice == estado["linha_selecionada"]
 
         return ft.Container(
-            key=str(indice),
+            key=ft.ScrollKey(chave_da_linha(indice)),
             content=ft.Text(
                 linha["fr"],
                 size=21 if eh_linha_atual else 18,
@@ -619,6 +697,10 @@ async def main(pagina: ft.Page):
             controle.content.weight = ft.FontWeight.BOLD if eh_linha_atual else ft.FontWeight.NORMAL
             controle.content.color = cor("destaque") if eh_linha_atual else cor("texto_principal")
             controle.bgcolor = cor("cartao_claro") if eh_linha_atual or eh_linha_selecionada else None
+
+    def atualizar_destaque_letra_estudar():
+        for indice, controle in enumerate(coluna_letra.controls):
+            controle.bgcolor = cor("cartao_claro") if indice == estado["indice_linha_atual"] else None
 
     def montar_linha_modo_estudar(indice: int, linha: dict):
         eh_linha_atual = indice == estado["indice_linha_atual"]
@@ -673,6 +755,7 @@ async def main(pagina: ft.Page):
         linhas = estado["musica_selecionada"]["linhas"]
 
         if estado["modo"] == MODO_OUVIR:
+            estado["versao_letra"] += 1
             coluna_letra_ouvir.controls.clear()
             for indice, linha in enumerate(linhas):
                 coluna_letra_ouvir.controls.append(montar_linha_modo_ouvir(indice, linha))
@@ -681,18 +764,32 @@ async def main(pagina: ft.Page):
             for indice, linha in enumerate(linhas):
                 coluna_letra.controls.append(montar_linha_modo_estudar(indice, linha))
 
-    def montar_vocabulario_global() -> dict:
-        vocabulario_global = {}
-        for musica in lista_de_musicas:
-            for chave, entrada in musica.get("vocabulario", {}).items():
-                if chave.isdigit():
-                    continue
-                if chave not in vocabulario_global:
-                    vocabulario_global[chave] = {"pt": "", "en": "", "musica": musica["titulo"]}
-                for idioma in ("pt", "en"):
-                    if entrada.get(idioma) and not vocabulario_global[chave].get(idioma):
-                        vocabulario_global[chave][idioma] = entrada[idioma]
-        return vocabulario_global
+    def praticar_palavra(item: dict):
+        musica = next(
+            (m for m in lista_de_musicas if m["vocabulario"].get(item["palavra"], {}).get(item["idioma"])), None
+        )
+        if musica:
+            abrir_dialogo_da_palavra(item["palavra"], musica)
+
+    def praticar_frase(frase: dict):
+        mudar_modo(MODO_TRADUZIR)
+        preparar_traducao(exercicio={"en": frase["en"] or frase["pt"], "fr": frase["fr"], "origem": "revisão"})
+
+    def montar_item_de_revisao(principal: str, detalhe: str, origem: str, ao_clicar=None) -> ft.Container:
+        return ft.Container(
+            padding=ft.Padding.symmetric(vertical=8, horizontal=12),
+            border=ft.Border.all(1, cor("cartao_claro")),
+            bgcolor=cor("palavra_clicavel"),
+            on_click=ao_clicar,
+            ink=ao_clicar is not None,
+            content=ft.Row(
+                controls=[
+                    ft.Text(principal, size=19, font_family=FONTE_CORPO, weight=ft.FontWeight.BOLD, color=cor("texto_principal"), expand=2),
+                    ft.Text(detalhe, size=17, font_family=FONTE_CORPO, color=cor("destaque"), expand=2),
+                    ft.Text(origem, size=13, font_family=FONTE_CORPO, color=cor("texto_secundario"), no_wrap=True),
+                ],
+            ),
+        )
 
     def atualizar_lista_de_palavras_aprendidas():
         if estado["modo"] != MODO_REVISAR:
@@ -700,45 +797,38 @@ async def main(pagina: ft.Page):
 
         idioma = estado["idioma_de_estudo"]
         filtro = normalizar_para_comparar(estado["filtro_palavras"])
-        vocabulario_global = montar_vocabulario_global()
-        palavras_aprendidas = sorted(
-            (chave, entrada) for chave, entrada in vocabulario_global.items()
-            if entrada.get(idioma)
-            and (
-                not filtro
-                or filtro in normalizar_para_comparar(chave)
-                or filtro in normalizar_para_comparar(entrada[idioma])
-            )
-        )
 
-        coluna_palavras_aprendidas.controls.clear()
+        def passa_no_filtro(*textos: str) -> bool:
+            return not filtro or any(filtro in normalizar_para_comparar(texto) for texto in textos)
 
-        if not palavras_aprendidas:
+        def rotulo_de_erros(item: dict) -> str:
+            return f"{item['erros']} erro{'s' if item['erros'] > 1 else ''} · praticar"
+
+        # a resposta dos pontos fracos fica escondida: a ideia é tentar de novo
+        fracos = [
+            montar_item_de_revisao(p["palavra"], rotulo_de_erros(p), p["musica"], lambda e, p=p: praticar_palavra(p))
+            for p in progresso.palavras_fracas(idioma) if passa_no_filtro(p["palavra"])
+        ] + [
+            montar_item_de_revisao(f["en"] or f["pt"], rotulo_de_erros(f), "frase", lambda e, f=f: praticar_frase(f))
+            for f in progresso.frases_fracas() if (f["en"] or f["pt"]) and passa_no_filtro(f["en"], f["pt"])
+        ]
+        aprendidas = [
+            montar_item_de_revisao(p["palavra"], p["traducao"], p["musica"])
+            for p in progresso.aprendidas(idioma) if passa_no_filtro(p["palavra"], p["traducao"])
+        ]
+
+        controles = []
+        for titulo, itens in (("pontos fracos", fracos), ("aprendidas", aprendidas)):
+            if itens:
+                controles.append(ft.Text(f"{titulo} ({len(itens)})", size=15, font_family=FONTE_TITULO, color=cor("destaque")))
+                controles.extend(itens)
+        if not controles:
             mensagem = (
-                "nenhuma palavra encontrada."
-                if filtro
-                else "nenhuma palavra aprendida ainda — estude no modo 'estudar palavras' primeiro."
+                "nada encontrado." if filtro
+                else "nada por aqui ainda — acerte palavras no modo estudo e elas aparecem nesta lista."
             )
-            coluna_palavras_aprendidas.controls.append(
-                ft.Text(mensagem, color=cor("texto_secundario"), font_family=FONTE_CORPO, size=17, italic=True)
-            )
-            return
-
-        for chave, entrada in palavras_aprendidas:
-            coluna_palavras_aprendidas.controls.append(
-                ft.Container(
-                    padding=ft.Padding.symmetric(vertical=8, horizontal=12),
-                    border=ft.Border.all(1, cor("cartao_claro")),
-                    bgcolor=cor("palavra_clicavel"),
-                    content=ft.Row(
-                        controls=[
-                            ft.Text(chave, size=19, font_family=FONTE_CORPO, weight=ft.FontWeight.BOLD, color=cor("texto_principal"), width=180),
-                            ft.Text(entrada[idioma], size=19, font_family=FONTE_CORPO, color=cor("destaque"), expand=True),
-                            ft.Text(entrada["musica"], size=13, font_family=FONTE_CORPO, color=cor("texto_secundario"), no_wrap=True),
-                        ],
-                    ),
-                )
-            )
+            controles.append(ft.Text(mensagem, color=cor("texto_secundario"), font_family=FONTE_CORPO, size=17, italic=True))
+        coluna_palavras_aprendidas.controls = controles
 
     def extrair_capa_do_mp3(caminho_absoluto: str) -> bytes | None:
         try:
@@ -786,10 +876,7 @@ async def main(pagina: ft.Page):
 
         if caminho_audio_absoluto:
             pygame.mixer.music.load(caminho_audio_absoluto)
-            try:
-                estado["duracao_audio"] = MP3(caminho_audio_absoluto).info.length
-            except Exception:
-                estado["duracao_audio"] = 0.0
+            estado["duracao_audio"] = duracao_do_audio(caminho_audio_absoluto)
         else:
             estado["duracao_audio"] = 0.0
 
@@ -902,10 +989,12 @@ async def main(pagina: ft.Page):
                 if switch_seguir_letra.value:
                     mostrar_traducao_da_linha(novo_indice, atualizar_pagina=False)
                 atualizar_destaques_letra_ouvir()
+            elif estado["modo"] == MODO_ESTUDAR:
+                atualizar_destaque_letra_estudar()
 
             pagina.update()
             if estado["modo"] == MODO_OUVIR and novo_indice >= 0:
-                await coluna_letra_ouvir.scroll_to(scroll_key=str(novo_indice), duration=300)
+                await coluna_letra_ouvir.scroll_to(scroll_key=chave_da_linha(novo_indice), duration=300)
 
     async def buscar_posicao(segundos: float):
         if not tem_audio_carregado():
@@ -952,7 +1041,7 @@ async def main(pagina: ft.Page):
             texto_ditado_instrucao.value = "escolha uma música para começar."
             return
 
-        validos = indices_validos_para_ditado(musica["linhas"])
+        validos = indices_validos_para_ditado(musica["linhas"], estado["duracao_audio"])
         if not validos:
             texto_ditado_instrucao.value = "essa música não tem trechos adequados para ditado."
             campo_ditado.disabled = True
@@ -1010,6 +1099,7 @@ async def main(pagina: ft.Page):
             texto_feedback_ditado.value = "ainda não. compare sua resposta com a letra."
             texto_feedback_ditado.color = cor("erro")
 
+        progresso.registrar_frase(linha, resultado["status"] == "certo")
         traducao = linha.get(estado["idioma_de_estudo"], "")
         texto_resposta_ditado.value = f"resposta: {linha['fr']}\ntradução: {traducao}"
         finalizar_pergunta_ditado()
@@ -1035,7 +1125,7 @@ async def main(pagina: ft.Page):
     botao_pular_ditado.on_click = preparar_ditado
     botao_proximo_ditado.on_click = preparar_ditado
 
-    def preparar_traducao(e=None):
+    def preparar_traducao(e=None, exercicio: dict | None = None):
         musica = estado["musica_selecionada"]
         linhas = musica["linhas"] if musica else []
         exercicios = exercicios_ingles_para_frances(linhas)
@@ -1047,8 +1137,8 @@ async def main(pagina: ft.Page):
             pagina.update()
             return
 
-        estado["exercicio_traducao"] = random.choice(opcoes)
-        exercicio = estado["exercicio_traducao"]
+        exercicio = exercicio or random.choice(opcoes)
+        estado["exercicio_traducao"] = exercicio
         texto_frase_ingles.value = exercicio["en"]
         texto_origem_traducao.value = exercicio["origem"]
         campo_traducao_frances.value = ""
@@ -1095,6 +1185,7 @@ async def main(pagina: ft.Page):
             texto_feedback_traducao.value = "errado. compare com a resposta correta."
             texto_feedback_traducao.color = cor("erro")
 
+        progresso.registrar_frase(exercicio, resultado["status"] == "certo")
         texto_gabarito_traducao.value = f"resposta: {exercicio['fr']}"
         finalizar_traducao()
         pagina.update()
@@ -1140,9 +1231,11 @@ async def main(pagina: ft.Page):
                     estado["tocando"] = False
                     estado["reproducao_iniciada"] = False
                     estado["offset_pygame"] = 0.0
+                    estado["fim_trecho_ditado"] = None
                     botao_play_pause.icon = ft.Icons.PLAY_ARROW_ROUNDED
 
-                    proxima = escolher_proxima_musica()
+                    # no ditado, o áudio acabar é só o fim do último trecho
+                    proxima = None if estado["modo"] == MODO_DITADO else escolher_proxima_musica()
                     if proxima:
                         await selecionar_musica(proxima)
                         await ao_clicar_play_pause(None)
@@ -1257,7 +1350,7 @@ async def main(pagina: ft.Page):
     def mostrar_menu_contexto_musica(e, musica: dict):
         estado_menu_musica["atual"] = musica
         texto_titulo_menu.value = musica["titulo"]
-        icone_favoritar_menu.name = ft.Icons.FAVORITE_ROUNDED if musica["favorito"] else ft.Icons.FAVORITE_BORDER_ROUNDED
+        icone_favoritar_menu.icon = ft.Icons.FAVORITE_ROUNDED if musica["favorito"] else ft.Icons.FAVORITE_BORDER_ROUNDED
         texto_favoritar_menu.value = "remover dos favoritos" if musica["favorito"] else "favoritar"
 
         largura_janela = pagina.window.width or 1100
@@ -1276,12 +1369,12 @@ async def main(pagina: ft.Page):
     async def confirmar_exclusao_musica(musica: dict):
         def excluir(e):
             pagina.pop_dialog()
-            shutil.rmtree(musica["pasta"], ignore_errors=True)
             if (
                 estado["musica_selecionada"]
                 and estado["musica_selecionada"]["caminho_do_json"] == musica["caminho_do_json"]
             ):
                 pygame.mixer.music.stop()
+                pygame.mixer.music.unload()  # sem isso o Windows não deixa apagar o mp3
                 estado["musica_selecionada"] = None
                 estado["tocando"] = False
                 estado["reproducao_iniciada"] = False
@@ -1289,8 +1382,16 @@ async def main(pagina: ft.Page):
                 artista_musica_texto.value = ""
                 titulo_mini_texto.value = "selecione uma música"
                 artista_mini_texto.value = ""
+                capa_musica_cabecalho.content = icone_capa_padrao(32)
+                capa_mini.content = icone_capa_padrao(22)
+                botao_play_pause.icon = ft.Icons.PLAY_ARROW_ROUNDED
+                slider_progresso.value = 0
+                texto_tempo_atual.value = texto_tempo_total.value = "00:00"
                 coluna_letra.controls.clear()
                 coluna_letra_ouvir.controls.clear()
+            if not excluir_pasta_da_musica(musica["pasta"]):
+                texto_status_download.value = f"não consegui excluir '{musica['titulo']}'."
+                texto_status_download.color = cor("erro")
             atualizar_lista_de_musicas_ui()
             pagina.update()
 
@@ -1360,6 +1461,12 @@ async def main(pagina: ft.Page):
             ),
         )
 
+        if pode_reordenar():
+            corpo.content.controls.append(ft.ReorderableDragHandle(
+                content=ft.Icon(ft.Icons.DRAG_INDICATOR_ROUNDED, color=cor("texto_secundario"), size=16),
+                mouse_cursor=ft.MouseCursor.GRAB,
+            ))
+
         return ft.GestureDetector(
             key=musica["caminho_do_json"],
             on_tap=lambda e, m=musica: pagina.run_task(selecionar_musica, m),
@@ -1395,8 +1502,11 @@ async def main(pagina: ft.Page):
                 )
             )
 
+    def pode_reordenar() -> bool:
+        return not estado["filtro_busca"] and not estado["ordenar_alfabeticamente"]
+
     def ao_reordenar_musicas(e: ft.OnReorderEvent):
-        if estado["filtro_busca"] or estado["ordenar_alfabeticamente"]:
+        if not pode_reordenar():
             return
 
         musicas_exibidas = obter_musicas_exibidas()
@@ -1407,15 +1517,21 @@ async def main(pagina: ft.Page):
         musicas_exibidas.insert(e.new_index, musica_movida)
 
         for indice, musica in enumerate(musicas_exibidas):
-            musica["ordem"] = indice
-            salvar_metadados_no_arquivo(musica["caminho_do_json"], ordem=indice)
+            if musica["ordem"] != indice:
+                musica["ordem"] = indice
+                salvar_metadados_no_arquivo(musica["caminho_do_json"], ordem=indice)
 
         redesenhar_lista_de_musicas()
         pagina.update()
 
     def atualizar_lista_de_musicas_ui():
         nonlocal lista_de_musicas
-        lista_de_musicas = carregar_lista_de_musicas()
+        # o player e o diálogo guardam o dict da música atual: a lista nova precisa usar o mesmo
+        atual = estado["musica_selecionada"]
+        lista_de_musicas = [
+            atual if atual and musica["caminho_do_json"] == atual["caminho_do_json"] else musica
+            for musica in carregar_lista_de_musicas()
+        ]
         redesenhar_lista_de_musicas()
         pagina.update()
 
@@ -1425,7 +1541,7 @@ async def main(pagina: ft.Page):
             return True
 
         titulo, artista = extrair_titulo_e_artista(pasta_da_musica.name)
-        texto_lrc = buscar_letra_sincronizada(titulo, artista)
+        texto_lrc = buscar_letra_sincronizada(titulo, artista, duracao_do_audio(pasta_da_musica / "audio.mp3"))
 
         if not texto_lrc:
             return False
@@ -1443,43 +1559,46 @@ async def main(pagina: ft.Page):
             "linhas": linhas,
             "vocabulario": vocabulario,
         }
-        with open(caminho_json, "w", encoding="utf-8") as arquivo:
-            json.dump(dados_da_musica, arquivo, ensure_ascii=False, indent=2)
+        salvar_json(caminho_json, dados_da_musica)
         return True
 
     def executar_download(url: str):
-        pasta_destino = Path("musicas")
+        pasta_destino = PASTA_MUSICAS
         pasta_destino.mkdir(exist_ok=True)
 
         pastas_antes = {p.name for p in pasta_destino.iterdir() if p.is_dir()}
 
-        comando = [
-            "spotdl", url,
-            "--output", str(pasta_destino / "{artist} - {title}" / "audio"),
-            "--format", "mp3",
-        ]
-
         try:
-            resultado = subprocess.run(comando, capture_output=True, text=True)
+            with tempfile.TemporaryDirectory() as pasta_temporaria:
+                relatorio = Path(pasta_temporaria) / "baixadas.spotdl"
+                comando = [
+                    "spotdl", url,
+                    "--output", str(pasta_destino / "{artist} - {title}" / "audio"),
+                    "--format", "mp3",
+                    "--save-file", str(relatorio),
+                ]
+                resultado = subprocess.run(comando, capture_output=True, text=True, encoding="utf-8", errors="replace")
+                musicas_do_link = json.loads(relatorio.read_text(encoding="utf-8")) if relatorio.exists() else []
             if resultado.returncode == 0:
                 pastas_depois = {p.name for p in pasta_destino.iterdir() if p.is_dir()}
                 pastas_novas = pastas_depois - pastas_antes
 
                 sucesso = 0
                 falhas = 0
-                for nome_da_pasta in pastas_novas:
+                for nome_da_pasta in pastas_novas | pastas_pendentes(pasta_destino, musicas_do_link):
                     pasta = pasta_destino / nome_da_pasta
                     if criar_letra_json_se_necessario(pasta):
                         sucesso += 1
                     else:
                         falhas += 1
-                        shutil.rmtree(pasta, ignore_errors=True)
+                        if nome_da_pasta in pastas_novas:
+                            shutil.rmtree(pasta, ignore_errors=True)
 
                 partes_mensagem = []
                 if sucesso:
                     partes_mensagem.append(f"{sucesso} música(s) baixada(s) e traduzida(s)!")
                 if falhas:
-                    partes_mensagem.append(f"{falhas} sem letra encontrada, removida(s).")
+                    partes_mensagem.append(f"{falhas} sem letra encontrada.")
                 texto_status_download.value = " ".join(partes_mensagem) if partes_mensagem else "download concluído!"
                 texto_status_download.color = cor("acerto") if sucesso or not falhas else cor("erro")
                 atualizar_lista_de_musicas_ui()
@@ -1488,6 +1607,10 @@ async def main(pagina: ft.Page):
                 texto_status_download.color = cor("erro")
         except FileNotFoundError:
             texto_status_download.value = "spotdl não encontrado."
+            texto_status_download.color = cor("erro")
+        except Exception as erro:
+            print(f"executar_download: {erro!r}", flush=True)
+            texto_status_download.value = "algo deu errado no download."
             texto_status_download.color = cor("erro")
         finally:
             progresso_download.visible = False
@@ -1711,58 +1834,16 @@ async def main(pagina: ft.Page):
     )
 
     def aplicar_tema():
-        pagina.theme_mode = ft.ThemeMode.DARK if estado["escuro"] else ft.ThemeMode.LIGHT
+        """Troca as cores no lugar, sem remontar a tela: assim nenhuma resposta digitada se perde."""
+        antiga, nova = (PALETA["claro"], PALETA["escuro"]) if estado["escuro"] else (PALETA["escuro"], PALETA["claro"])
+        mapa = {antiga[chave]: nova[chave] for chave in nova if antiga[chave] != nova[chave]}
+        trocar_cores(raiz, mapa)
+        trocar_cores(dialogo_palavra, mapa)
+        redesenhar_lista_de_musicas()  # itens com "key" ficam congelados pelo Flet, só dá pra refazer
+        barra_lateral.bgcolor = cor("fundo_lateral")  # no claro tem a mesma cor dos cartões
         pagina.bgcolor = cor("fundo")
-        barra_lateral.bgcolor = cor("fundo_lateral")
-        barra_lateral.border = ft.Border.only(right=ft.BorderSide(1, cor("sombra")))
+        pagina.theme_mode = ft.ThemeMode.DARK if estado["escuro"] else ft.ThemeMode.LIGHT
         botao_tema.icon = ft.Icons.LIGHT_MODE_ROUNDED if estado["escuro"] else ft.Icons.DARK_MODE_ROUNDED
-        botao_tema.icon_color = cor("texto_secundario")
-        titulo_musica_texto.color = cor("texto_principal")
-        artista_musica_texto.color = cor("texto_secundario")
-        capa_musica_cabecalho.bgcolor = cor("cartao_claro")
-        capa_musica_cabecalho.shadow = ft.BoxShadow(blur_radius=14, spread_radius=-4, offset=ft.Offset(0, 5), color=cor("sombra"))
-        artista_mini_texto.color = cor("texto_secundario")
-        capa_mini.bgcolor = cor("cartao_claro")
-        texto_placar.color = cor("texto_secundario")
-        slider_progresso.active_color = cor("destaque")
-        texto_tempo_atual.color = cor("texto_secundario")
-        texto_tempo_total.color = cor("texto_secundario")
-        botao_play_pause.icon_color = cor("destaque")
-        botao_anterior.icon_color = cor("texto_secundario")
-        botao_proximo.icon_color = cor("texto_secundario")
-        botao_excluir_player.icon_color = cor("texto_secundario")
-        if estado["musica_selecionada"]:
-            eh_favorita = estado["musica_selecionada"]["favorito"]
-            botao_favoritar_player.icon_color = cor("destaque") if eh_favorita else cor("texto_secundario")
-        else:
-            botao_favoritar_player.icon_color = cor("texto_secundario")
-        botao_aleatorio.icon_color = cor("destaque") if estado["aleatorio"] else cor("texto_secundario")
-        botao_ordem_alfabetica.icon_color = cor("destaque") if estado["ordenar_alfabeticamente"] else cor("texto_secundario")
-        slider_volume.active_color = cor("destaque")
-        switch_seguir_letra.active_color = cor("destaque")
-        campo_busca.fill_color = cor("palavra_clicavel")
-        campo_busca_palavras.fill_color = cor("palavra_clicavel")
-        menu_contexto_musica.bgcolor = cor("cartao")
-        menu_contexto_musica.shadow = ft.BoxShadow(blur_radius=20, spread_radius=-2, offset=ft.Offset(0, 6), color=cor("sombra"))
-        texto_titulo_menu.color = cor("texto_secundario")
-        icone_favoritar_menu.color = cor("destaque")
-        texto_favoritar_menu.color = cor("destaque")
-        icone_excluir_menu.color = cor("erro")
-        texto_excluir_menu.color = cor("erro")
-        campo_url_spotdl.bgcolor = cor("cartao")
-        texto_palavra_dialogo.color = cor("destaque")
-        botao_fechar_dialogo_palavra.icon_color = cor("texto_secundario")
-        painel_defi.aplicar_tema()
-
-        for externo, etiqueta, texto_etiqueta in cartoes_criados:
-            externo.bgcolor = cor("cartao")
-            externo.shadow = ft.BoxShadow(blur_radius=22, spread_radius=-4, offset=ft.Offset(0, 8), color=cor("sombra"))
-            etiqueta.bgcolor = cor("cartao_claro")
-            texto_etiqueta.color = cor("destaque")
-
-        redesenhar_seletores()
-        redesenhar_lista_de_musicas()
-        atualizar_letra_na_tela()
 
     def alternar_tema(e):
         estado["escuro"] = not estado["escuro"]
@@ -1810,25 +1891,24 @@ async def main(pagina: ft.Page):
         ],
     )
 
-    pagina.add(
-        ft.Stack(
-            expand=True,
-            controls=[
-                camada_fundo,
-                camada_decorativa,
-                ft.Column(
-                    expand=True,
-                    spacing=0,
-                    controls=[
-                        ft.Row(expand=True, spacing=0, controls=[barra_lateral, area_principal]),
-                        barra_agora_tocando,
-                    ],
-                ),
-                capturador_fechar_menu,
-                menu_contexto_musica,
-            ],
-        )
+    raiz = ft.Stack(
+        expand=True,
+        controls=[
+            camada_fundo,
+            camada_decorativa,
+            ft.Column(
+                expand=True,
+                spacing=0,
+                controls=[
+                    ft.Row(expand=True, spacing=0, controls=[barra_lateral, area_principal]),
+                    barra_agora_tocando,
+                ],
+            ),
+            capturador_fechar_menu,
+            menu_contexto_musica,
+        ],
     )
+    pagina.add(raiz)
 
     redesenhar_seletores()
     atualizar_lista_de_musicas_ui()

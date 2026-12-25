@@ -1,9 +1,12 @@
 import json
 import re
+import shutil
 import unicodedata
 import urllib.parse
 import urllib.request
 from pathlib import Path
+
+from mutagen.mp3 import MP3
 
 PASTA_MUSICAS = Path(__file__).parent / "musicas"
 URL_BUSCA_LRCLIB = "https://lrclib.net/api/search"
@@ -20,8 +23,11 @@ def carregar_lista_de_musicas() -> list[dict]:
         if not arquivo_letra.exists():
             continue
 
-        with open(arquivo_letra, encoding="utf-8") as arquivo:
-            dados_da_musica = json.load(arquivo)
+        try:
+            dados_da_musica = json.loads(arquivo_letra.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as erro:
+            print(f"letra.json ilegível, pulando {pasta_da_musica.name}: {erro}", flush=True)
+            continue
 
         arquivo_audio = pasta_da_musica / dados_da_musica.get("arquivo_audio", "audio.mp3")
         audio_existe = arquivo_audio.exists()
@@ -43,14 +49,48 @@ def carregar_lista_de_musicas() -> list[dict]:
 
     return lista_de_musicas
 
+
+def salvar_json(caminho: str | Path, dados: dict) -> None:
+    """Grava num temporário e troca no fim, pra nunca deixar o arquivo pela metade."""
+    caminho = Path(caminho)
+    temporario = caminho.with_name(caminho.name + ".tmp")
+    with open(temporario, "w", encoding="utf-8") as arquivo:
+        json.dump(dados, arquivo, ensure_ascii=False, indent=2)
+    temporario.replace(caminho)
+
+
+def excluir_pasta_da_musica(pasta: Path) -> bool:
+    """Apaga a letra por último: se o áudio estiver em uso, a música continua inteira na lista."""
+    try:
+        for item in pasta.iterdir():
+            if item.is_file() and item.name != "letra.json":
+                item.unlink()
+        shutil.rmtree(pasta)
+    except OSError as erro:
+        print(f"não consegui excluir {pasta.name}: {erro}", flush=True)
+        return False
+    return True
+
+
+def pastas_pendentes(pasta_musicas: Path, musicas_do_spotdl: list[dict]) -> set[str]:
+    """Pastas que já têm o áudio de uma dessas músicas, mas ficaram sem letra.json."""
+    def simplificar(nome: str) -> str:
+        return re.sub(r"[\W_]+", "", normalizar_para_comparar(nome))
+
+    nomes = {simplificar(f"{m.get('artist', '')} - {m.get('name', '')}") for m in musicas_do_spotdl}
+    return {
+        p.name for p in pasta_musicas.iterdir()
+        if (p / "audio.mp3").exists() and not (p / "letra.json").exists() and simplificar(p.name) in nomes
+    }
+
+
 def salvar_vocabulario_no_arquivo(caminho_do_json: str, vocabulario: dict) -> None:
     with open(caminho_do_json, encoding="utf-8") as arquivo:
         dados_da_musica = json.load(arquivo)
 
     dados_da_musica["vocabulario"] = vocabulario
 
-    with open(caminho_do_json, "w", encoding="utf-8") as arquivo:
-        json.dump(dados_da_musica, arquivo, ensure_ascii=False, indent=2)
+    salvar_json(caminho_do_json, dados_da_musica)
 
 
 def salvar_metadados_no_arquivo(caminho_do_json: str, **campos) -> None:
@@ -59,8 +99,7 @@ def salvar_metadados_no_arquivo(caminho_do_json: str, **campos) -> None:
 
     dados_da_musica.update(campos)
 
-    with open(caminho_do_json, "w", encoding="utf-8") as arquivo:
-        json.dump(dados_da_musica, arquivo, ensure_ascii=False, indent=2)
+    salvar_json(caminho_do_json, dados_da_musica)
 
 
 def encontrar_indice_da_linha_atual(linhas: list[dict], tempo_atual_segundos: float) -> int:
@@ -83,8 +122,13 @@ def normalizar_chave_de_palavra(palavra: str) -> str:
     return re.sub(r"^[^\wÀ-ÖØ-öø-ÿ]+|[^\wÀ-ÖØ-öø-ÿ]+$", "", palavra, flags=re.UNICODE).lower()
 
 
+def separar_ligaduras(texto: str) -> str:
+    """œ e æ não se decompõem com unicodedata: sem isso, 'coeur' nunca bate com 'cœur'."""
+    return texto.replace("œ", "oe").replace("Œ", "Oe").replace("æ", "ae").replace("Æ", "Ae")
+
+
 def normalizar_para_comparar(texto: str) -> str:
-    texto_sem_acento = unicodedata.normalize("NFKD", texto.strip().lower())
+    texto_sem_acento = unicodedata.normalize("NFKD", separar_ligaduras(texto).strip().lower())
     texto_sem_acento = "".join(c for c in texto_sem_acento if not unicodedata.combining(c))
     return re.sub(r"\s+", " ", texto_sem_acento).strip()
 
@@ -105,18 +149,33 @@ def extrair_titulo_e_artista(nome_pasta: str) -> tuple[str, str]:
     return titulo_limpo, ""
 
 
-def buscar_letra_sincronizada(titulo: str, artista: str) -> str | None:
+def duracao_do_audio(caminho: Path) -> float:
+    try:
+        return MP3(caminho).info.length
+    except Exception:
+        return 0.0
+
+
+def escolher_letra(resultados: list[dict], duracao: float = 0.0) -> str | None:
+    """Entre várias versões da mesma música, a letra certa é a que tem a duração mais próxima do áudio."""
+    com_letra = [r for r in resultados if r.get("syncedLyrics")]
+    if not com_letra:
+        return None
+    if duracao:
+        com_letra.sort(key=lambda r: abs((r.get("duration") or 0) - duracao))
+    return com_letra[0]["syncedLyrics"]
+
+
+def buscar_letra_sincronizada(titulo: str, artista: str, duracao: float = 0.0) -> str | None:
     parametros = urllib.parse.urlencode({"track_name": titulo, "artist_name": artista})
     url = f"{URL_BUSCA_LRCLIB}?{parametros}"
     requisicao = urllib.request.Request(url, headers={"User-Agent": "frenchlingo/1.0"})
 
     try:
         with urllib.request.urlopen(requisicao, timeout=15) as resposta:
-            resultados = json.loads(resposta.read().decode("utf-8"))
-            for resultado in resultados:
-                letra = resultado.get("syncedLyrics")
-                if letra:
-                    return letra
+            letra = escolher_letra(json.loads(resposta.read().decode("utf-8")), duracao)
+            if letra:
+                return letra
     except Exception:
         pass
 
@@ -125,11 +184,9 @@ def buscar_letra_sincronizada(titulo: str, artista: str) -> str | None:
         url_simples = f"{URL_BUSCA_LRCLIB}?{query_simples}"
         req_simples = urllib.request.Request(url_simples, headers={"User-Agent": "frenchlingo/1.0"})
         with urllib.request.urlopen(req_simples, timeout=15) as resposta:
-            resultados = json.loads(resposta.read().decode("utf-8"))
-            for resultado in resultados:
-                letra = resultado.get("syncedLyrics")
-                if letra:
-                    return letra
+            letra = escolher_letra(json.loads(resposta.read().decode("utf-8")), duracao)
+            if letra:
+                return letra
     except Exception:
         pass
 

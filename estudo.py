@@ -1,7 +1,11 @@
+import json
 import re
 import unicodedata
 from collections import Counter
 from difflib import SequenceMatcher
+from pathlib import Path
+
+from utilidades import salvar_json, separar_ligaduras
 
 
 FRASES_EXTRAS = [
@@ -19,7 +23,7 @@ FRASES_EXTRAS = [
 
 
 def normalizar_resposta(texto: str) -> str:
-    texto = unicodedata.normalize("NFKD", texto or "")
+    texto = unicodedata.normalize("NFKD", separar_ligaduras(texto or ""))
     texto = "".join(caractere for caractere in texto if not unicodedata.combining(caractere))
     texto = texto.lower().replace("’", "'")
     texto = re.sub(r"[^a-z0-9']+", " ", texto)
@@ -101,9 +105,11 @@ def parece_frances(texto: str) -> bool:
     return frances > ingles if ingles else True
 
 
-def indices_validos_para_ditado(linhas: list[dict]) -> list[int]:
+def indices_validos_para_ditado(linhas: list[dict], duracao_audio: float = 0.0) -> list[int]:
     validos = []
     for indice, linha in enumerate(linhas):
+        if duracao_audio and linha["tempo"] >= duracao_audio:
+            continue
         palavras = normalizar_resposta(linha.get("fr", "")).split()
         if 2 <= len(palavras) <= 18 and parece_frances(linha.get("fr", "")):
             validos.append(indice)
@@ -144,3 +150,48 @@ def fim_do_trecho(linhas: list[dict], indice: int, duracao_audio: float = 0.0) -
     if duracao_audio:
         return min(duracao_audio, inicio + 8.0)
     return inicio + 6.0
+
+
+class ProgressoEstudo:
+    """Palavras acertadas e pontos fracos, guardados entre uma sessão e outra."""
+
+    def __init__(self, caminho: str | Path):
+        self.caminho = Path(caminho)
+        try:
+            salvo = json.loads(self.caminho.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            salvo = {}
+        if not isinstance(salvo, dict):
+            salvo = {}
+        self.palavras = salvo.get("palavras", {})
+        self.frases = salvo.get("frases", {})
+
+    def _registrar(self, grupo: dict, chave: str, acertou: bool, dados: dict) -> None:
+        item = grupo.setdefault(chave, {"erros": 0})
+        item.update(dados, revisar=not acertou)
+        item["erros"] += not acertou
+        try:
+            salvar_json(self.caminho, {"palavras": self.palavras, "frases": self.frases})
+        except OSError as erro:
+            print(f"não consegui salvar o progresso: {erro}", flush=True)
+
+    def registrar_palavra(self, palavra: str, idioma: str, traducao: str, musica: str, acertou: bool) -> None:
+        dados = {"palavra": palavra, "idioma": idioma, "traducao": traducao, "musica": musica}
+        self._registrar(self.palavras, f"{idioma}:{palavra}", acertou, dados)
+
+    def registrar_frase(self, linha: dict, acertou: bool) -> None:
+        if acertou and linha["fr"] not in self.frases:
+            return  # frase só entra na revisão depois de um erro
+        dados = {campo: linha.get(campo) or "" for campo in ("fr", "pt", "en")}
+        self._registrar(self.frases, linha["fr"], acertou, dados)
+
+    def aprendidas(self, idioma: str) -> list[dict]:
+        itens = [p for p in self.palavras.values() if p["idioma"] == idioma and not p["revisar"]]
+        return sorted(itens, key=lambda p: p["palavra"])
+
+    def palavras_fracas(self, idioma: str) -> list[dict]:
+        itens = [p for p in self.palavras.values() if p["idioma"] == idioma and p["revisar"]]
+        return sorted(itens, key=lambda p: -p["erros"])
+
+    def frases_fracas(self) -> list[dict]:
+        return sorted((f for f in self.frases.values() if f["revisar"]), key=lambda f: -f["erros"])

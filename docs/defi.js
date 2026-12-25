@@ -190,7 +190,7 @@
       renderizarAssociacoes(atividade);
     } else {
       el.resposta.hidden = false;
-      el.resposta.placeholder = atividade.modelo ? "rédige ta réponse en français" : "écrivez en français";
+      if (atividade.modelo) el.resposta.placeholder = "rédige ta réponse en français";
     }
     el.conferir.textContent = atividade.oral ? "concluir prática oral" : atividade.modelo ? "terminei" : "conferir";
     renderizarPassos();
@@ -283,6 +283,8 @@
   function normalizar(texto) {
     return (texto || "")
       .toLowerCase()
+      .replace(/œ/g, "oe")
+      .replace(/æ/g, "ae")
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
       .replace(/[^a-z0-9]+/g, " ")
@@ -304,11 +306,23 @@
     return linha[b.length];
   }
 
+  // Uma letra trocada no meio de palavra longa. Palavra curta, começo e final contam como gramática.
+  function erroDeDigitacao(recebida, certa) {
+    return certa.length >= 5
+      && recebida[0] === certa[0]
+      && recebida.slice(-2) === certa.slice(-2)
+      && distancia(recebida, certa) <= 1;
+  }
+
   function respostaAceita(resposta, respostas) {
-    const recebida = normalizar(resposta);
+    const recebidas = normalizar(resposta).split(" ");
     return respostas.some((esperada) => {
       const certa = normalizar(esperada);
-      return recebida === certa || distancia(recebida, certa) <= Math.max(1, Math.floor(certa.length * 0.07));
+      const certas = certa.split(" ");
+      if (recebidas.length !== certas.length) return false;
+      const diferentes = certas.map((palavra, i) => [recebidas[i], palavra]).filter(([r, c]) => r !== c);
+      return diferentes.length <= Math.max(1, Math.floor(certa.length * 0.07))
+        && diferentes.every(([r, c]) => erroDeDigitacao(r, c));
     });
   }
 
@@ -394,11 +408,8 @@
   }
 
   function tentarNovamente() {
-    el.gabarito.hidden = true;
-    el.tentar.hidden = true;
-    el.mostrar.hidden = false;
-    el.feedback.textContent = "";
-    el.resposta.focus();
+    renderizarAtividade();
+    if (!el.resposta.hidden) el.resposta.focus();
   }
 
   function proximaAtividade() {
@@ -410,8 +421,27 @@
       salvarProgresso();
       renderizarUnidade();
       return;
+    } else {
+      encerrarPercurso();
+      return;
     }
     renderizarAtividade();
+  }
+
+  function encerrarPercurso() {
+    for (let u = 0; u < curso.length; u += 1) {
+      const a = curso[u].atividades.findIndex((_, indice) => !progresso.has(chaveAtividade(u, indice)));
+      if (a < 0) continue;
+      unidadeAtual = u;
+      atividadeAtual = a;
+      salvarProgresso();
+      renderizarUnidade();
+      el.feedback.textContent = "fim do percurso — voltei para a primeira atividade que ficou pendente.";
+      return;
+    }
+    el.feedback.textContent = "parcours terminé ! você concluiu todas as atividades. 🌸";
+    el.feedback.className = "feedback-defi acerto";
+    el.proxima.hidden = true;
   }
 
   function abrirCurso() {

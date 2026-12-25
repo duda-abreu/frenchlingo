@@ -83,13 +83,13 @@
     },
     {
       "tempo": 38.45,
-      "fr": "Quand les jours se ressеmblent",
+      "fr": "Quand les jours se ressemblent",
       "pt": "Quando os dias são iguais",
       "en": "When the days are the same"
     },
     {
       "tempo": 40.63,
-      "fr": "C'qui me tue, c'est l'еnnui",
+      "fr": "C'qui me tue, c'est l'ennui",
       "pt": "O que me mata é o tédio",
       "en": "What kills me is boredom"
     },
@@ -617,10 +617,6 @@
       "pt": "se",
       "en": "se"
     },
-    "ressеmblent": {
-      "pt": "parece",
-      "en": "look like"
-    },
     "c'qui": {
       "pt": "Quem",
       "en": "who"
@@ -628,10 +624,6 @@
     "tue": {
       "pt": "matar",
       "en": "kill"
-    },
-    "l'еnnui": {
-      "pt": "tédio",
-      "en": "boredom"
     },
     "est-ce": {
       "pt": "é isto",

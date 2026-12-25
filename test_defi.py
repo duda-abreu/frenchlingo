@@ -1,9 +1,10 @@
+import asyncio
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from defi_desktop import PainelDefi, _partes_documento
+from defi_desktop import PainelDefi, _partes_documento, _resposta_aceita
 
 
 class PaginaTeste:
@@ -44,6 +45,37 @@ class DefiTest(unittest.TestCase):
         self.assertTrue(final.erros["portrait:0"]["revisado"])
         self.assertIn("portrait:0", final.concluidas)
         self.assertEqual(final.erros["portrait:0"]["erros"], 2)
+
+    def test_correcao_recusa_troca_gramatical_e_tolera_digitacao(self):
+        for errada, certa in (("que", "qui"), ("le rue", "la rue"), ("a", "d'"), ("passes", "fasses"),
+                              ("je parle", "je parles"), ("une bon idée", "une bonne idée")):
+            self.assertFalse(_resposta_aceita(errada, [certa]), (errada, certa))
+        for digitada, certa in (("A LA GARE !", "à la gare"), ("la semane prochaine", "la semaine prochaine")):
+            self.assertTrue(_resposta_aceita(digitada, [certa]), (digitada, certa))
+
+    def test_fim_do_audio_nao_apaga_a_correcao(self):
+        self.painel.feedback.value = "bien vu !"
+        asyncio.run(self.painel._finalizar_audio(True))
+        self.assertEqual("bien vu !", self.painel.feedback.value)
+
+    def test_gabarito_mostrado_e_sempre_aceito(self):
+        for unidade in self.painel.curso:
+            for atividade in unidade["atividades"]:
+                if atividade.get("respostas"):
+                    self.assertTrue(_resposta_aceita(atividade["resposta"], atividade["respostas"]), atividade["pergunta"])
+
+    def test_fim_do_percurso_volta_ao_pendente_e_depois_encerra(self):
+        painel = self.painel
+        todas = {painel._chave(u, a) for u, unidade in enumerate(painel.curso) for a in range(len(unidade["atividades"]))}
+        painel.concluidas = todas - {painel._chave(1, 2)}
+        painel.unidade_atual = len(painel.curso) - 1
+        painel.atividade_atual = len(painel.curso[-1]["atividades"]) - 1
+        painel._proxima()
+        self.assertEqual((1, 2), (painel.unidade_atual, painel.atividade_atual))
+        painel.concluidas = todas
+        painel._encerrar_percurso()
+        self.assertIn("terminé", painel.feedback.value)
+        self.assertFalse(painel.botao_proxima.visible)
 
     def test_sem_resposta_nao_conta_como_erro(self):
         self.painel._conferir()

@@ -1,6 +1,9 @@
+import tempfile
 import unittest
+from pathlib import Path
 
 from estudo import (
+    ProgressoEstudo,
     avaliar_resposta,
     exercicios_ingles_para_frances,
     fim_do_trecho,
@@ -19,6 +22,9 @@ class EstudoTest(unittest.TestCase):
         resultado = avaliar_resposta("je t'aime deja", "Je t’aime déjà")
         self.assertEqual(resultado["status"], "certo")
 
+    def test_ligadura_pode_ser_escrita_separada(self):
+        self.assertEqual(avaliar_resposta("mon coeur", "Mon cœur")["status"], "certo")
+
     def test_resposta_parcial_mostra_palavras_ausentes(self):
         resultado = avaliar_resposta("je veux des fleurs", "je veux toujours des fleurs")
         self.assertEqual(resultado["status"], "quase")
@@ -30,6 +36,10 @@ class EstudoTest(unittest.TestCase):
     def test_filtra_linhas_ruins_para_ditado(self):
         linhas = [{"fr": "Ah"}, {"fr": "Je veux des fleurs"}, {"fr": "Bring me flowers"}, {"fr": ""}]
         self.assertEqual(indices_validos_para_ditado(linhas), [1])
+
+    def test_ditado_ignora_linhas_depois_do_fim_do_audio(self):
+        linhas = [{"fr": "Je veux des fleurs", "tempo": 5.0}, {"fr": "Tu veux des fleurs", "tempo": 90.0}]
+        self.assertEqual(indices_validos_para_ditado(linhas, 60.0), [0])
 
     def test_detecta_idioma_de_trechos_mistos(self):
         self.assertTrue(parece_frances("C'est juste que j'aime ta fleur"))
@@ -65,6 +75,38 @@ class EstudoTest(unittest.TestCase):
             normalizar_equivalencias_francesas("Peux-tu m'aider ?"),
             normalizar_equivalencias_francesas("Est-ce que tu peux m'aider ?"),
         )
+
+
+
+class ProgressoEstudoTest(unittest.TestCase):
+    def setUp(self):
+        pasta = tempfile.TemporaryDirectory()
+        self.addCleanup(pasta.cleanup)
+        self.arquivo = Path(pasta.name) / "progresso.json"
+        self.progresso = ProgressoEstudo(self.arquivo)
+
+    def test_palavra_errada_vira_ponto_fraco_ate_acertar(self):
+        self.progresso.registrar_palavra("coeur", "pt", "coração", "Santé", False)
+        reaberto = ProgressoEstudo(self.arquivo)
+        self.assertEqual(["coeur"], [p["palavra"] for p in reaberto.palavras_fracas("pt")])
+        self.assertEqual([], reaberto.palavras_fracas("en"))
+        self.assertEqual([], reaberto.aprendidas("pt"))
+        reaberto.registrar_palavra("coeur", "pt", "coração", "Santé", True)
+        self.assertEqual([], reaberto.palavras_fracas("pt"))
+        self.assertEqual(["coração"], [p["traducao"] for p in ProgressoEstudo(self.arquivo).aprendidas("pt")])
+
+    def test_frase_so_entra_depois_de_um_erro(self):
+        linha = {"fr": "Je veux", "en": "I want", "tempo": 3.0}
+        self.progresso.registrar_frase(linha, True)
+        self.assertEqual({}, self.progresso.frases)
+        self.progresso.registrar_frase(linha, False)
+        self.assertEqual([1], [f["erros"] for f in self.progresso.frases_fracas()])
+        self.progresso.registrar_frase(linha, True)
+        self.assertEqual([], self.progresso.frases_fracas())
+
+    def test_arquivo_corrompido_comeca_do_zero(self):
+        self.arquivo.write_text("{", encoding="utf-8")
+        self.assertEqual([], ProgressoEstudo(self.arquivo).aprendidas("pt"))
 
 
 if __name__ == "__main__":

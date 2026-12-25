@@ -71,13 +71,13 @@
     },
     {
       "tempo": 58.39,
-      "fr": "Et je sais que, je sais que jе perds du temps dans tes bras",
+      "fr": "Et je sais que, je sais que je perds du temps dans tes bras",
       "pt": "E eu sei disso, eu sei que estou perdendo tempo em seus braços",
       "en": "And I know that, I know that I'm wasting time in your arms"
     },
     {
       "tempo": 61.96,
-      "fr": "I'vе got a fever, so can you check?",
+      "fr": "I've got a fever, so can you check?",
       "pt": "Estou com febre, então você pode verificar?",
       "en": "I've got a fever, so can you check?"
     },
@@ -485,10 +485,6 @@
       "pt": "que",
       "en": "that"
     },
-    "jе": {
-      "pt": "eu",
-      "en": "i"
-    },
     "perds": {
       "pt": "perder",
       "en": "lose"
@@ -504,10 +500,6 @@
     "bras": {
       "pt": "braço",
       "en": "arm"
-    },
-    "i'vе": {
-      "pt": "eu tenho",
-      "en": "i've"
     },
     "car": {
       "pt": "porque",
