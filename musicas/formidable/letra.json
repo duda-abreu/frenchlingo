@@ -424,8 +424,8 @@
       "en": "I can"
     },
     "faire": {
-      "pt": "PENDÊNCIA",
-      "en": "TO DO"
+      "pt": "fazer",
+      "en": "to do"
     },
     "d'enfant": {
       "pt": "criança",
@@ -484,7 +484,7 @@
       "en": "A"
     },
     "peu": {
-      "pt": "pequeno",
+      "pt": "pouco",
       "en": "little"
     },
     "bourré": {
@@ -500,8 +500,8 @@
       "en": "For"
     },
     "les": {
-      "pt": "O",
-      "en": "THE"
+      "pt": "os",
+      "en": "the"
     },
     "mecs": {
       "pt": "pessoal",
@@ -512,8 +512,8 @@
       "en": "as"
     },
     "moi": {
-      "pt": "Meu",
-      "en": "Me"
+      "pt": "eu",
+      "en": "me"
     },
     "avez": {
       "pt": "ter",
@@ -528,8 +528,8 @@
       "en": "thing"
     },
     "à": {
-      "pt": "tem",
-      "en": "has"
+      "pt": "a",
+      "en": "to"
     },
     "hein": {
       "pt": "Eh",
@@ -544,8 +544,8 @@
       "en": "seen"
     },
     "t'es": {
-      "pt": "seu",
-      "en": "your"
+      "pt": "você é",
+      "en": "you are"
     },
     "regardé": {
       "pt": "olhe",
@@ -572,8 +572,8 @@
       "en": "married"
     },
     "qu'un": {
-      "pt": "Aquele",
-      "en": "that one"
+      "pt": "que um",
+      "en": "that a"
     },
     "anneau": {
       "pt": "anel",
@@ -640,8 +640,8 @@
       "en": "in"
     },
     "as": {
-      "pt": "ás",
-      "en": "ace"
+      "pt": "tem",
+      "en": "have"
     },
     "parlé": {
       "pt": "falar",
@@ -664,16 +664,16 @@
       "en": "say"
     },
     "ça": {
-      "pt": "Que",
-      "en": "That"
+      "pt": "isso",
+      "en": "that"
     },
     "réglé": {
       "pt": "governante",
       "en": "ruler"
     },
     "au": {
-      "pt": "No",
-      "en": "At"
+      "pt": "ao",
+      "en": "to the"
     },
     "petit": {
       "pt": "pequeno",
@@ -732,23 +732,23 @@
       "en": "In"
     },
     "la": {
-      "pt": "lá",
-      "en": "there"
+      "pt": "a",
+      "en": "the"
     },
     "vie": {
       "pt": "vida",
       "en": "life"
     },
     "y": {
-      "pt": "sim",
-      "en": "y"
+      "pt": "lá",
+      "en": "there"
     },
     "a": {
       "pt": "tem",
       "en": "has"
     },
     "ni": {
-      "pt": "nenhum",
+      "pt": "nem",
       "en": "neither"
     },
     "méchants": {
@@ -764,19 +764,19 @@
       "en": "Mom"
     },
     "est": {
-      "pt": "Leste",
-      "en": "East"
+      "pt": "é",
+      "en": "is"
     },
     "chiante": {
       "pt": "tedioso",
       "en": "annoying"
     },
     "qu'elle": {
-      "pt": "o que",
-      "en": "what"
+      "pt": "que ela",
+      "en": "that she"
     },
     "peur": {
-      "pt": "temer",
+      "pt": "medo",
       "en": "fear"
     },
     "d'être": {
@@ -832,7 +832,7 @@
       "en": "all"
     },
     "me": {
-      "pt": "meu",
+      "pt": "me",
       "en": "me"
     },
     "regarder": {

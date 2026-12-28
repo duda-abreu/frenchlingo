@@ -382,7 +382,7 @@
       "en": "as"
     },
     "des": {
-      "pt": "do",
+      "pt": "dos",
       "en": "of the"
     },
     "animaux": {
@@ -394,20 +394,20 @@
       "en": "of"
     },
     "toutes": {
-      "pt": "todos",
+      "pt": "todas",
       "en": "all"
     },
     "les": {
-      "pt": "O",
-      "en": "THE"
+      "pt": "os",
+      "en": "the"
     },
     "chattes": {
       "pt": "bichanos",
       "en": "pussies"
     },
     "ça": {
-      "pt": "Que",
-      "en": "That"
+      "pt": "isso",
+      "en": "that"
     },
     "parle": {
       "pt": "falar",
@@ -434,7 +434,7 @@
       "en": "Who"
     },
     "te": {
-      "pt": "você",
+      "pt": "te",
       "en": "you"
     },
     "faut": {
@@ -458,8 +458,8 @@
       "en": "more"
     },
     "qu'un": {
-      "pt": "Aquele",
-      "en": "that one"
+      "pt": "que um",
+      "en": "that a"
     },
     "animal": {
       "pt": "animal",
@@ -486,16 +486,16 @@
       "en": "rap"
     },
     "est": {
-      "pt": "Leste",
-      "en": "East"
+      "pt": "é",
+      "en": "is"
     },
     "à": {
-      "pt": "tem",
-      "en": "has"
+      "pt": "a",
+      "en": "to"
     },
     "la": {
-      "pt": "lá",
-      "en": "there"
+      "pt": "a",
+      "en": "the"
     },
     "mode": {
       "pt": "moda",
@@ -514,7 +514,7 @@
       "en": "walk"
     },
     "mieux": {
-      "pt": "melhorar",
+      "pt": "melhor",
       "en": "better"
     },
     "quand": {
@@ -550,7 +550,7 @@
       "en": "codes"
     },
     "une": {
-      "pt": "um",
+      "pt": "uma",
       "en": "a"
     },
     "fille": {
@@ -582,8 +582,8 @@
       "en": "What"
     },
     "même": {
-      "pt": "até",
-      "en": "even"
+      "pt": "mesmo",
+      "en": "same"
     },
     "si": {
       "pt": "se",
@@ -654,8 +654,8 @@
       "en": "to go"
     },
     "faire": {
-      "pt": "PENDÊNCIA",
-      "en": "TO DO"
+      "pt": "fazer",
+      "en": "to do"
     },
     "en": {
       "pt": "em",
@@ -706,7 +706,7 @@
       "en": "people"
     },
     "me": {
-      "pt": "meu",
+      "pt": "me",
       "en": "me"
     },
     "disent": {
@@ -722,12 +722,12 @@
       "en": "For"
     },
     "belle": {
-      "pt": "lindo",
+      "pt": "linda",
       "en": "beautiful"
     },
     "t'es": {
-      "pt": "seu",
-      "en": "your"
+      "pt": "você é",
+      "en": "you are"
     },
     "bête": {
       "pt": "besta",
@@ -762,8 +762,8 @@
       "en": "Oh"
     },
     "moi": {
-      "pt": "Meu",
-      "en": "Me"
+      "pt": "eu",
+      "en": "me"
     },
     "c'est": {
       "pt": "Isso é",
@@ -826,8 +826,8 @@
       "en": "Street"
     },
     "bien": {
-      "pt": "BOM",
-      "en": "GOOD"
+      "pt": "bem",
+      "en": "well"
     },
     "t'abuses": {
       "pt": "você está abusando",

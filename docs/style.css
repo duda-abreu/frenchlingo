@@ -13,10 +13,11 @@
 }
 
 body.claro {
-  --destaque: #ff8fc4;
-  --acerto: #4caf82;
-  --erro: #f0648a;
-  --texto-secundario: #a99aa8;
+  /* tons escuros o bastante pra ler sobre branco e rosa-claro (contraste acima de 4,5) */
+  --destaque: #b82a73;
+  --acerto: #1f7048;
+  --erro: #b3274f;
+  --texto-secundario: #6f5f6d;
   --texto-principal: #4a3b47;
   --fundo: #f8f4fb;
   --fundo-lateral: #ffffff;
@@ -100,7 +101,8 @@ h1, h2, h3 {
 
 .botao-icone:hover { background: var(--cartao-claro); }
 
-#campo-busca {
+#campo-busca,
+#busca-palavras {
   background: var(--palavra-clicavel);
   border: none;
   border-radius: 12px;
@@ -170,6 +172,16 @@ h1, h2, h3 {
 
 #texto-titulo { font-size: 28px; color: var(--texto-principal); }
 
+button.botao-arquivo {
+  border: none;
+  border-radius: 30px;
+  padding: 10px 16px;
+  background: var(--cartao);
+  color: var(--texto-principal);
+  font: 600 13px "Nunito", sans-serif;
+  cursor: pointer;
+}
+
 .botao-arquivo span {
   display: inline-block;
   background: var(--destaque);
@@ -192,15 +204,14 @@ h1, h2, h3 {
   gap: 8px;
 }
 
-button.botao-arquivo { font-family: inherit; }
-
-.botao-arquivo.ativo {
+button.botao-arquivo.ativo {
   background: var(--destaque);
   color: white;
 }
 
 .seletor-modo {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
@@ -454,6 +465,30 @@ button.botao-arquivo { font-family: inherit; }
 
 .palavra-chip.sem-clique { cursor: default; }
 
+.painel-revisar { display: flex; flex-direction: column; gap: 14px; }
+
+.lista-revisao { display: flex; flex-direction: column; gap: 6px; }
+.lista-revisao h3 { margin-top: 8px; font-size: 16px; color: var(--destaque); }
+
+.item-revisao {
+  display: grid;
+  grid-template-columns: 2fr 2fr 1fr;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--cartao-claro);
+  border-radius: 10px;
+  background: var(--palavra-clicavel);
+  color: var(--texto-principal);
+  font: inherit;
+  text-align: left;
+}
+
+.item-revisao span { color: var(--destaque); }
+.item-revisao small { color: var(--texto-secundario); text-align: right; }
+button.item-revisao { cursor: pointer; }
+button.item-revisao:hover { border-color: var(--destaque); }
+
 .modal[hidden] {
   display: none;
 }
@@ -680,6 +715,7 @@ button.botao-arquivo { font-family: inherit; }
   border-left: 4px solid #9887ff;
 }
 
+body.claro .caixa-ferramentas-defi span { color: #5b46d6; }
 .caixa-ferramentas-defi span { color: #9887ff; font-size: 11px; font-weight: 700; text-transform: uppercase; }
 .caixa-ferramentas-defi p { margin: 0; color: var(--texto-secundario); line-height: 1.7; }
 

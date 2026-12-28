@@ -316,20 +316,20 @@
       "en": "come"
     },
     "la": {
-      "pt": "lá",
-      "en": "there"
+      "pt": "a",
+      "en": "the"
     },
     "nuit": {
       "pt": "noite",
       "en": "night"
     },
     "ni": {
-      "pt": "nenhum",
+      "pt": "nem",
       "en": "neither"
     },
     "les": {
-      "pt": "O",
-      "en": "THE"
+      "pt": "os",
+      "en": "the"
     },
     "ombres": {
       "pt": "sombras",
@@ -400,7 +400,7 @@
       "en": "Morning"
     },
     "cette": {
-      "pt": "esse",
+      "pt": "essa",
       "en": "this"
     },
     "musique": {
@@ -408,7 +408,7 @@
       "en": "music"
     },
     "me": {
-      "pt": "meu",
+      "pt": "me",
       "en": "me"
     },
     "rien": {
@@ -428,8 +428,8 @@
       "en": "eyes"
     },
     "est": {
-      "pt": "Leste",
-      "en": "East"
+      "pt": "é",
+      "en": "is"
     },
     "déjà": {
       "pt": "Já",
@@ -452,8 +452,8 @@
       "en": "vain"
     },
     "à": {
-      "pt": "tem",
-      "en": "has"
+      "pt": "a",
+      "en": "to"
     },
     "trop": {
       "pt": "demais",
@@ -540,7 +540,7 @@
       "en": "as"
     },
     "des": {
-      "pt": "do",
+      "pt": "dos",
       "en": "of the"
     },
     "corps": {
@@ -584,8 +584,8 @@
       "en": "part"
     },
     "j'me": {
-      "pt": "EU",
-      "en": "I"
+      "pt": "eu me",
+      "en": "I myself"
     },
     "balade": {
       "pt": "andar de",
@@ -644,8 +644,8 @@
       "en": "him"
     },
     "moi": {
-      "pt": "Meu",
-      "en": "Me"
+      "pt": "eu",
+      "en": "me"
     },
     "ciel": {
       "pt": "céu",
@@ -692,7 +692,7 @@
       "en": "sense"
     },
     "seule": {
-      "pt": "sozinho",
+      "pt": "sozinha",
       "en": "alone"
     },
     "jusqu'à": {

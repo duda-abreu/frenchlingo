@@ -52,6 +52,41 @@ def normalizar_equivalencias_francesas(texto: str) -> str:
     return " ".join(texto.split())
 
 
+def distancia(a: str, b: str) -> int:
+    linha = list(range(len(b) + 1))
+    for indice_a, letra_a in enumerate(a, 1):
+        anterior = linha[0]
+        linha[0] = indice_a
+        for indice_b, letra_b in enumerate(b, 1):
+            atual = linha[indice_b]
+            linha[indice_b] = min(
+                linha[indice_b] + 1,
+                linha[indice_b - 1] + 1,
+                anterior + (letra_a != letra_b),
+            )
+            anterior = atual
+    return linha[-1]
+
+
+def erro_de_digitacao(recebida: str, certa: str) -> bool:
+    """Uma letra trocada no meio de palavra longa. Palavra curta, começo e final contam como gramática."""
+    return (
+        len(certa) >= 5
+        and recebida[:1] == certa[:1]
+        and recebida[-2:] == certa[-2:]
+        and distancia(recebida, certa) <= 1
+    )
+
+
+def so_erros_de_digitacao(recebidas: list[str], certas: list[str]) -> bool:
+    """Mesmas palavras, na mesma ordem; só passam poucas letras trocadas em palavras longas."""
+    if len(recebidas) != len(certas):
+        return False
+    diferentes = [(r, c) for r, c in zip(recebidas, certas) if r != c]
+    limite = max(1, int(len(" ".join(certas)) * 0.07))
+    return len(diferentes) <= limite and all(erro_de_digitacao(r, c) for r, c in diferentes)
+
+
 def avaliar_resposta(resposta: str, esperado: str) -> dict:
     resposta_normalizada = normalizar_equivalencias_francesas(resposta)
     esperado_normalizado = normalizar_equivalencias_francesas(esperado)
@@ -66,7 +101,9 @@ def avaliar_resposta(resposta: str, esperado: str) -> dict:
     total = max(sum(palavras_esperadas.values()), 1)
     precisao_palavras = 1 - (len(faltaram) + len(sobraram)) / total
 
-    if resposta_normalizada == esperado_normalizado or (similaridade >= 0.9 and precisao_palavras >= 0.8):
+    recebidas, certas = resposta_normalizada.split(), esperado_normalizado.split()
+    # em resposta curta uma letra já muda a palavra: "casado" não é "cansado"
+    if recebidas == certas or (len(certas) >= 3 and so_erros_de_digitacao(recebidas, certas)):
         status = "certo"
     elif similaridade >= 0.62 or precisao_palavras >= 0.55:
         status = "quase"
@@ -79,6 +116,15 @@ def avaliar_resposta(resposta: str, esperado: str) -> dict:
         "faltaram": faltaram,
         "sobraram": sobraram,
     }
+
+
+def explicar_diferenca(resultado: dict) -> str:
+    detalhes = []
+    if resultado["faltaram"]:
+        detalhes.append("faltou: " + ", ".join(resultado["faltaram"]))
+    if resultado["sobraram"]:
+        detalhes.append("a mais: " + ", ".join(resultado["sobraram"]))
+    return " • ".join(detalhes) or "confira a ordem das palavras."
 
 
 def parece_frances(texto: str) -> bool:
@@ -146,7 +192,9 @@ def fim_do_trecho(linhas: list[dict], indice: int, duracao_audio: float = 0.0) -
     inicio = float(linhas[indice]["tempo"])
     if indice + 1 < len(linhas):
         proximo = float(linhas[indice + 1]["tempo"])
-        return max(inicio + 1.2, proximo - 0.08)
+        # depois da frase pode vir um solo longo: 6 s + 1,5 s por palavra cobre até verso bem lento
+        maximo = inicio + 6 + 1.5 * len(linhas[indice].get("fr", "").split())
+        return min(max(inicio + 1.2, proximo - 0.08), maximo)
     if duracao_audio:
         return min(duracao_audio, inicio + 8.0)
     return inicio + 6.0

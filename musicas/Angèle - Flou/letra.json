@@ -294,7 +294,7 @@
       "en": "cool"
     },
     "j'avais": {
-      "pt": "Eu tive",
+      "pt": "eu tinha",
       "en": "I had"
     },
     "un": {
@@ -326,7 +326,7 @@
       "en": "In"
     },
     "des": {
-      "pt": "do",
+      "pt": "dos",
       "en": "of the"
     },
     "bars": {
@@ -338,7 +338,7 @@
       "en": "empty"
     },
     "ma": {
-      "pt": "meu",
+      "pt": "minha",
       "en": "my"
     },
     "baby-sitter": {
@@ -346,24 +346,24 @@
       "en": "baby-sitter"
     },
     "la": {
-      "pt": "lá",
-      "en": "there"
+      "pt": "a",
+      "en": "the"
     },
     "première": {
       "pt": "primeiro",
       "en": "first"
     },
     "à": {
-      "pt": "tem",
-      "en": "has"
+      "pt": "a",
+      "en": "to"
     },
     "m'suivre": {
       "pt": "me siga",
       "en": "follow me"
     },
     "ensuite": {
-      "pt": "Próximo",
-      "en": "Next"
+      "pt": "depois",
+      "en": "next"
     },
     "tout": {
       "pt": "Todos",
@@ -382,8 +382,8 @@
       "en": "quickly"
     },
     "même": {
-      "pt": "até",
-      "en": "even"
+      "pt": "mesmo",
+      "en": "same"
     },
     "mes": {
       "pt": "meu",
@@ -402,8 +402,8 @@
       "en": "have"
     },
     "est": {
-      "pt": "Leste",
-      "en": "East"
+      "pt": "é",
+      "en": "is"
     },
     "devenu": {
       "pt": "tornou-se",
@@ -434,8 +434,8 @@
       "en": "to return"
     },
     "les": {
-      "pt": "O",
-      "en": "THE"
+      "pt": "os",
+      "en": "the"
     },
     "soirées": {
       "pt": "noites",
@@ -490,8 +490,8 @@
       "en": "It is"
     },
     "qu'une": {
-      "pt": "Aquele",
-      "en": "that one"
+      "pt": "que uma",
+      "en": "that a"
     },
     "impression": {
       "pt": "impressão",
@@ -522,7 +522,7 @@
       "en": "THE"
     },
     "te": {
-      "pt": "você",
+      "pt": "te",
       "en": "you"
     },
     "trouve": {
@@ -550,15 +550,15 @@
       "en": "Nothing"
     },
     "fait": {
-      "pt": "fazer",
-      "en": "do"
+      "pt": "faz",
+      "en": "does"
     },
     "flou": {
       "pt": "vago",
       "en": "vague"
     },
     "peu": {
-      "pt": "pequeno",
+      "pt": "pouco",
       "en": "little"
     },
     "trop": {
@@ -570,8 +570,8 @@
       "en": "mad"
     },
     "moi": {
-      "pt": "Meu",
-      "en": "Me"
+      "pt": "eu",
+      "en": "me"
     },
     "et": {
       "pt": "E",
@@ -586,7 +586,7 @@
       "en": "ai"
     },
     "peur": {
-      "pt": "temer",
+      "pt": "medo",
       "en": "fear"
     },
     "suite": {
@@ -602,8 +602,8 @@
       "en": "if"
     },
     "ça": {
-      "pt": "Que",
-      "en": "That"
+      "pt": "isso",
+      "en": "that"
     },
     "s'trouve": {
       "pt": "é encontrado",
@@ -678,8 +678,8 @@
       "en": "alone"
     },
     "au": {
-      "pt": "No",
-      "en": "At"
+      "pt": "ao",
+      "en": "to the"
     },
     "perdre": {
       "pt": "perder",
@@ -710,8 +710,8 @@
       "en": "a lot"
     },
     "bien": {
-      "pt": "BOM",
-      "en": "GOOD"
+      "pt": "bem",
+      "en": "well"
     },
     "oh": {
       "pt": "Oh",

@@ -326,8 +326,8 @@
       "en": "given"
     },
     "la": {
-      "pt": "lá",
-      "en": "there"
+      "pt": "a",
+      "en": "the"
     },
     "vie": {
       "pt": "vida",
@@ -386,16 +386,16 @@
       "en": "love"
     },
     "j'te": {
-      "pt": "EU",
-      "en": "I"
+      "pt": "eu te",
+      "en": "I you"
     },
     "connais": {
       "pt": "saber",
       "en": "know"
     },
     "à": {
-      "pt": "tem",
-      "en": "has"
+      "pt": "a",
+      "en": "to"
     },
     "peine": {
       "pt": "pena",
@@ -406,7 +406,7 @@
       "en": "must"
     },
     "une": {
-      "pt": "um",
+      "pt": "uma",
       "en": "a"
     },
     "première": {
@@ -494,15 +494,15 @@
       "en": "time"
     },
     "faire": {
-      "pt": "PENDÊNCIA",
-      "en": "TO DO"
+      "pt": "fazer",
+      "en": "to do"
     },
     "qu'une": {
-      "pt": "Aquele",
-      "en": "that one"
+      "pt": "que uma",
+      "en": "that a"
     },
     "seule": {
-      "pt": "sozinho",
+      "pt": "sozinha",
       "en": "alone"
     },
     "fois": {
@@ -558,12 +558,12 @@
       "en": "joy"
     },
     "y": {
-      "pt": "sim",
-      "en": "y"
+      "pt": "lá",
+      "en": "there"
     },
     "les": {
-      "pt": "O",
-      "en": "THE"
+      "pt": "os",
+      "en": "the"
     },
     "couches": {
       "pt": "fraldas",
@@ -606,7 +606,7 @@
       "en": "that"
     },
     "me": {
-      "pt": "meu",
+      "pt": "me",
       "en": "me"
     },
     "méprises": {
@@ -626,7 +626,7 @@
       "en": "piqueras"
     },
     "des": {
-      "pt": "do",
+      "pt": "dos",
       "en": "of the"
     },
     "crises": {
@@ -634,8 +634,8 @@
       "en": "crises"
     },
     "ensuite": {
-      "pt": "Próximo",
-      "en": "Next"
+      "pt": "depois",
+      "en": "next"
     },
     "ben": {
       "pt": "bem",
@@ -686,7 +686,7 @@
       "en": "take"
     },
     "toutes": {
-      "pt": "todos",
+      "pt": "todas",
       "en": "all"
     },
     "crasses": {
@@ -746,7 +746,7 @@
       "en": "if he"
     },
     "te": {
-      "pt": "você",
+      "pt": "te",
       "en": "you"
     },
     "plait": {
@@ -830,8 +830,8 @@
       "en": "if"
     },
     "est": {
-      "pt": "Leste",
-      "en": "East"
+      "pt": "é",
+      "en": "is"
     },
     "en": {
       "pt": "em",
@@ -862,12 +862,12 @@
       "en": "will laugh"
     },
     "bien": {
-      "pt": "BOM",
-      "en": "GOOD"
+      "pt": "bem",
+      "en": "well"
     },
     "ça": {
-      "pt": "Que",
-      "en": "That"
+      "pt": "isso",
+      "en": "that"
     },
     "t'arrivera": {
       "pt": "vai acontecer com você",

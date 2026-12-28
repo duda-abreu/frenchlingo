@@ -5,9 +5,16 @@ from pathlib import Path
 from criar_musica import (
     analisar_texto_lrc,
     montar_vocabulario,
-    tentar_traduzir,
+    traduzir_linhas,
 )
-from utilidades import buscar_letra_sincronizada, duracao_do_audio, extrair_titulo_e_artista, salvar_json
+from utilidades import (
+    buscar_letra_sincronizada,
+    carregar_lista_de_musicas,
+    duracao_do_audio,
+    extrair_titulo_e_artista,
+    salvar_json,
+    vocabulario_conhecido,
+)
 
 PASTA_MUSICAS = Path(__file__).parent / "musicas"
 
@@ -44,11 +51,10 @@ def processar_todas_as_pastas(traduzir_automaticamente: bool = False):
             continue
 
         linhas = analisar_texto_lrc(texto_lrc)
-        for linha in linhas:
-            linha["pt"] = tentar_traduzir(linha["fr"], "pt") if traduzir_automaticamente else ""
-            linha["en"] = tentar_traduzir(linha["fr"], "en") if traduzir_automaticamente else ""
-
-        vocabulario = montar_vocabulario(linhas, traduzir_automaticamente)
+        traduzir_linhas(linhas, traduzir_automaticamente)
+        vocabulario = montar_vocabulario(
+            linhas, traduzir_automaticamente, vocabulario_conhecido(carregar_lista_de_musicas())
+        )
         print(f"   achei {len(linhas)} linhas.")
 
         dados = {

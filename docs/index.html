@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body class="escuro">
 <div class="fundo-decorativo" aria-hidden="true"></div>
@@ -122,6 +122,7 @@
         <button class="botao-modo" data-modo="estudar">modo estudo</button>
         <button class="botao-modo" data-modo="ditado">ditado</button>
         <button class="botao-modo" data-modo="traduzir">inglês → francês</button>
+        <button class="botao-modo" data-modo="revisar">palavras aprendidas</button>
       </nav>
 
       <div id="painel-ouvir" class="painel-ouvir">
@@ -148,6 +149,16 @@
         </div>
         <p id="texto-placar" class="texto-placar">acertos: 0 / 0</p>
         <div id="lista-letra-estudo" class="lista-letra-estudo"></div>
+      </div>
+
+      <div id="painel-revisar" class="painel-revisar" hidden>
+        <div class="seletor-idioma">
+          <span>praticar em:</span>
+          <button class="botao-idioma ativo" data-idioma="pt">português</button>
+          <button class="botao-idioma" data-idioma="en">english</button>
+        </div>
+        <input id="busca-palavras" type="text" placeholder="pesquisar palavra..." aria-label="pesquisar palavra" autocomplete="off">
+        <div id="lista-revisao" class="lista-revisao"></div>
       </div>
 
       <div id="painel-ditado" class="painel-ditado" hidden>
@@ -212,7 +223,7 @@
 </div>
 
     <script src="defi-data.js?v=3"></script>
-    <script src="app.js?v=12"></script>
-    <script src="defi.js?v=5"></script>
+    <script src="app.js?v=13"></script>
+    <script src="defi.js?v=6"></script>
 </body>
 </html>

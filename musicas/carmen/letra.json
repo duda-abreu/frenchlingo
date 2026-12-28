@@ -358,8 +358,8 @@
       "en": "we"
     },
     "est": {
-      "pt": "Leste",
-      "en": "East"
+      "pt": "é",
+      "en": "is"
     },
     "bleu": {
       "pt": "azul",
@@ -398,8 +398,8 @@
       "en": "affiliates"
     },
     "ensuite": {
-      "pt": "Próximo",
-      "en": "Next"
+      "pt": "depois",
+      "en": "next"
     },
     "se": {
       "pt": "se",
@@ -442,8 +442,8 @@
       "en": "guard"
     },
     "à": {
-      "pt": "tem",
-      "en": "has"
+      "pt": "a",
+      "en": "to"
     },
     "toi": {
       "pt": "Você",
@@ -470,8 +470,8 @@
       "en": "like"
     },
     "les": {
-      "pt": "O",
-      "en": "THE"
+      "pt": "os",
+      "en": "the"
     },
     "sourires": {
       "pt": "sorri",
@@ -490,7 +490,7 @@
       "en": "often"
     },
     "des": {
-      "pt": "do",
+      "pt": "dos",
       "en": "of the"
     },
     "coups": {
@@ -538,8 +538,8 @@
       "en": "just"
     },
     "la": {
-      "pt": "lá",
-      "en": "there"
+      "pt": "a",
+      "en": "the"
     },
     "cote": {
       "pt": "lado",
@@ -558,8 +558,8 @@
       "en": "you love"
     },
     "moi": {
-      "pt": "Meu",
-      "en": "Me"
+      "pt": "eu",
+      "en": "me"
     },
     "je": {
       "pt": "EU",
@@ -598,8 +598,8 @@
       "en": "as"
     },
     "ça": {
-      "pt": "Que",
-      "en": "That"
+      "pt": "isso",
+      "en": "that"
     },
     "qu'on": {
       "pt": "que nós",
@@ -682,7 +682,7 @@
       "en": "unique"
     },
     "seule": {
-      "pt": "sozinho",
+      "pt": "sozinha",
       "en": "alone"
     },
     "loi": {
@@ -750,7 +750,7 @@
       "en": "I will go"
     },
     "me": {
-      "pt": "meu",
+      "pt": "me",
       "en": "me"
     },
     "venger": {

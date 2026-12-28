@@ -604,8 +604,8 @@
       "en": "all"
     },
     "les": {
-      "pt": "O",
-      "en": "THE"
+      "pt": "os",
+      "en": "the"
     },
     "matins": {
       "pt": "manhãs",
@@ -640,7 +640,7 @@
       "en": "And"
     },
     "une": {
-      "pt": "um",
+      "pt": "uma",
       "en": "a"
     },
     "tasse": {
@@ -652,8 +652,8 @@
       "en": "Also"
     },
     "ensuite": {
-      "pt": "Próximo",
-      "en": "Next"
+      "pt": "depois",
+      "en": "next"
     },
     "j'enfile": {
       "pt": "eu coloquei",
@@ -680,8 +680,8 @@
       "en": "in"
     },
     "la": {
-      "pt": "lá",
-      "en": "there"
+      "pt": "a",
+      "en": "the"
     },
     "do": {
       "pt": "fazer",
@@ -692,7 +692,7 @@
       "en": "if"
     },
     "me": {
-      "pt": "meu",
+      "pt": "me",
       "en": "me"
     },
     "dépêche": {
@@ -736,7 +736,7 @@
       "en": "In"
     },
     "ma": {
-      "pt": "meu",
+      "pt": "minha",
       "en": "my"
     },
     "caisse": {
@@ -744,8 +744,8 @@
       "en": "box"
     },
     "à": {
-      "pt": "tem",
-      "en": "has"
+      "pt": "a",
+      "en": "to"
     },
     "infra-basses": {
       "pt": "sub-grave",
@@ -788,7 +788,7 @@
       "en": "mix"
     },
     "des": {
-      "pt": "do",
+      "pt": "dos",
       "en": "of the"
     },
     "coups": {
@@ -828,8 +828,8 @@
       "en": "of"
     },
     "son": {
-      "pt": "dela",
-      "en": "her"
+      "pt": "seu",
+      "en": "his"
     },
     "boîte": {
       "pt": "caixa",
@@ -996,20 +996,20 @@
       "en": "Or"
     },
     "bien": {
-      "pt": "BOM",
-      "en": "GOOD"
+      "pt": "bem",
+      "en": "well"
     },
     "crie": {
       "pt": "gritar",
       "en": "shout"
     },
     "qu'elle": {
-      "pt": "o que",
-      "en": "what"
+      "pt": "que ela",
+      "en": "that she"
     },
     "est": {
-      "pt": "Leste",
-      "en": "East"
+      "pt": "é",
+      "en": "is"
     },
     "pressée": {
       "pt": "com pressa",
@@ -1024,7 +1024,7 @@
       "en": "part"
     },
     "cette": {
-      "pt": "esse",
+      "pt": "essa",
       "en": "this"
     },
     "fois-là": {
@@ -1064,8 +1064,8 @@
       "en": "tempo"
     },
     "au": {
-      "pt": "No",
-      "en": "At"
+      "pt": "ao",
+      "en": "to the"
     },
     "rythme": {
       "pt": "ritmo",
@@ -1112,8 +1112,8 @@
       "en": "I hope"
     },
     "j'me": {
-      "pt": "EU",
-      "en": "I"
+      "pt": "eu me",
+      "en": "I myself"
     },
     "lèverai": {
       "pt": "vai levantar",

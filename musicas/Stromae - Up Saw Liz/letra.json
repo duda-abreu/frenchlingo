@@ -406,8 +406,8 @@
       "en": "of"
     },
     "son": {
-      "pt": "dela",
-      "en": "her"
+      "pt": "seu",
+      "en": "his"
     },
     "que": {
       "pt": "que",
@@ -422,7 +422,7 @@
       "en": "And"
     },
     "peu": {
-      "pt": "pequeno",
+      "pt": "pouco",
       "en": "little"
     },
     "importe": {
@@ -446,8 +446,8 @@
       "en": "Or"
     },
     "ne": {
-      "pt": "nascer",
-      "en": "born"
+      "pt": "não",
+      "en": "not"
     },
     "pas": {
       "pt": "não",
@@ -466,8 +466,8 @@
       "en": "Nothing"
     },
     "à": {
-      "pt": "tem",
-      "en": "has"
+      "pt": "a",
+      "en": "to"
     },
     "battre": {
       "pt": "bater",
@@ -490,7 +490,7 @@
       "en": "It is"
     },
     "des": {
-      "pt": "do",
+      "pt": "dos",
       "en": "of the"
     },
     "années": {
@@ -510,16 +510,16 @@
       "en": "debates"
     },
     "j'me": {
-      "pt": "EU",
-      "en": "I"
+      "pt": "eu me",
+      "en": "I myself"
     },
     "répète": {
       "pt": "repetido",
       "en": "repeated"
     },
     "j'te": {
-      "pt": "EU",
-      "en": "I"
+      "pt": "eu te",
+      "en": "I you"
     },
     "refasse": {
       "pt": "refazer",
@@ -530,8 +530,8 @@
       "en": "Exactly"
     },
     "même": {
-      "pt": "até",
-      "en": "even"
+      "pt": "mesmo",
+      "en": "same"
     },
     "couplet": {
       "pt": "verso",
@@ -542,7 +542,7 @@
       "en": "all"
     },
     "façon": {
-      "pt": "caminho",
+      "pt": "maneira",
       "en": "way"
     },
     "t'en": {
@@ -666,8 +666,8 @@
       "en": "balls"
     },
     "as": {
-      "pt": "ás",
-      "en": "ace"
+      "pt": "tem",
+      "en": "have"
     },
     "qu'c'est": {
       "pt": "o que é",

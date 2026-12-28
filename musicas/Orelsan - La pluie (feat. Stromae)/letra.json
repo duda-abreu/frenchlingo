@@ -312,8 +312,8 @@
       "en": "France"
     },
     "où": {
-      "pt": "Ou",
-      "en": "Or"
+      "pt": "onde",
+      "en": "where"
     },
     "on": {
       "pt": "nós",
@@ -324,8 +324,8 @@
       "en": "dance"
     },
     "la": {
-      "pt": "lá",
-      "en": "there"
+      "pt": "a",
+      "en": "the"
     },
     "chenille": {
       "pt": "lagarta",
@@ -352,7 +352,7 @@
       "en": "that"
     },
     "des": {
-      "pt": "do",
+      "pt": "dos",
       "en": "of the"
     },
     "crash": {
@@ -432,8 +432,8 @@
       "en": "In"
     },
     "les": {
-      "pt": "O",
-      "en": "THE"
+      "pt": "os",
+      "en": "the"
     },
     "rues": {
       "pt": "ruas",
@@ -488,7 +488,7 @@
       "en": "be"
     },
     "ma": {
-      "pt": "meu",
+      "pt": "minha",
       "en": "my"
     },
     "mère": {
@@ -496,16 +496,16 @@
       "en": "mother"
     },
     "est": {
-      "pt": "Leste",
-      "en": "East"
+      "pt": "é",
+      "en": "is"
     },
     "ménagère": {
       "pt": "dona de casa",
       "en": "housewife"
     },
     "à": {
-      "pt": "tem",
-      "en": "has"
+      "pt": "a",
+      "en": "to"
     },
     "publicitaires": {
       "pt": "anúncio",
@@ -544,12 +544,12 @@
       "en": "clogs"
     },
     "ça": {
-      "pt": "Que",
-      "en": "That"
+      "pt": "isso",
+      "en": "that"
     },
     "vole": {
-      "pt": "roubado",
-      "en": "stolen"
+      "pt": "voa",
+      "en": "flies"
     },
     "haut": {
       "pt": "alto",
@@ -580,8 +580,8 @@
       "en": "at the house of"
     },
     "moi": {
-      "pt": "Meu",
-      "en": "Me"
+      "pt": "eu",
+      "en": "me"
     },
     "mais": {
       "pt": "mas",
@@ -592,16 +592,16 @@
       "en": "he"
     },
     "fait": {
-      "pt": "fazer",
-      "en": "do"
+      "pt": "faz",
+      "en": "does"
     },
     "quand": {
       "pt": "Quando",
       "en": "When"
     },
     "même": {
-      "pt": "até",
-      "en": "even"
+      "pt": "mesmo",
+      "en": "same"
     },
     "beau": {
       "pt": "lindo",
@@ -616,8 +616,8 @@
       "en": "medium"
     },
     "y": {
-      "pt": "sim",
-      "en": "y"
+      "pt": "lá",
+      "en": "there"
     },
     "plein": {
       "pt": "completo",
@@ -716,7 +716,7 @@
       "en": "look for"
     },
     "une": {
-      "pt": "um",
+      "pt": "uma",
       "en": "a"
     },
     "place": {
@@ -768,7 +768,7 @@
       "en": "featuring"
     },
     "toutes": {
-      "pt": "todos",
+      "pt": "todas",
       "en": "all"
     },
     "mes": {
@@ -856,8 +856,8 @@
       "en": "go"
     },
     "faire": {
-      "pt": "PENDÊNCIA",
-      "en": "TO DO"
+      "pt": "fazer",
+      "en": "to do"
     },
     "rampe": {
       "pt": "rampa",
@@ -896,11 +896,11 @@
       "en": "because"
     },
     "j'avais": {
-      "pt": "Eu tive",
+      "pt": "eu tinha",
       "en": "I had"
     },
     "peur": {
-      "pt": "temer",
+      "pt": "medo",
       "en": "fear"
     },
     "rouiller": {
@@ -932,7 +932,7 @@
       "en": "would end"
     },
     "me": {
-      "pt": "meu",
+      "pt": "me",
       "en": "me"
     },
     "manquer": {

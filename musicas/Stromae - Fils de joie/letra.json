@@ -438,15 +438,15 @@
       "en": "there"
     },
     "ça": {
-      "pt": "Que",
-      "en": "That"
+      "pt": "isso",
+      "en": "that"
     },
     "fait": {
-      "pt": "fazer",
-      "en": "do"
+      "pt": "faz",
+      "en": "does"
     },
     "des": {
-      "pt": "do",
+      "pt": "dos",
       "en": "of the"
     },
     "années": {
@@ -514,8 +514,8 @@
       "en": "it was"
     },
     "la": {
-      "pt": "lá",
-      "en": "there"
+      "pt": "a",
+      "en": "the"
     },
     "première": {
       "pt": "primeiro",
@@ -558,7 +558,7 @@
       "en": "A"
     },
     "peu": {
-      "pt": "pequeno",
+      "pt": "pouco",
       "en": "little"
     },
     "d'tendresse": {
@@ -574,7 +574,7 @@
       "en": "in"
     },
     "cette": {
-      "pt": "esse",
+      "pt": "essa",
       "en": "this"
     },
     "fois-ci": {
@@ -602,8 +602,8 @@
       "en": "All"
     },
     "est": {
-      "pt": "Leste",
-      "en": "East"
+      "pt": "é",
+      "en": "is"
     },
     "négociable": {
       "pt": "negociável",
@@ -630,8 +630,8 @@
       "en": "certainly"
     },
     "son": {
-      "pt": "dela",
-      "en": "her"
+      "pt": "seu",
+      "en": "his"
     },
     "meilleur": {
       "pt": "melhor",
@@ -658,7 +658,7 @@
       "en": "SO"
     },
     "ma": {
-      "pt": "meu",
+      "pt": "minha",
       "en": "my"
     },
     "maman": {
@@ -674,8 +674,8 @@
       "en": "know"
     },
     "qu'elle": {
-      "pt": "o que",
-      "en": "what"
+      "pt": "que ela",
+      "en": "that she"
     },
     "n'est": {
       "pt": "não é",
@@ -774,7 +774,7 @@
       "en": "mother"
     },
     "te": {
-      "pt": "você",
+      "pt": "te",
       "en": "you"
     },
     "déshumanisent": {
@@ -782,8 +782,8 @@
       "en": "dehumanize"
     },
     "les": {
-      "pt": "O",
-      "en": "THE"
+      "pt": "os",
+      "en": "the"
     },
     "mêmes": {
       "pt": "mesmo",
@@ -814,7 +814,7 @@
       "en": "world"
     },
     "me": {
-      "pt": "meu",
+      "pt": "me",
       "en": "me"
     },
     "déteste": {
@@ -830,8 +830,8 @@
       "en": "what is it"
     },
     "moi": {
-      "pt": "Meu",
-      "en": "Me"
+      "pt": "eu",
+      "en": "me"
     },
     "qui": {
       "pt": "Quem",
@@ -854,8 +854,8 @@
       "en": "would be"
     },
     "bien": {
-      "pt": "BOM",
-      "en": "GOOD"
+      "pt": "bem",
+      "en": "well"
     },
     "modestes": {
       "pt": "modesto",
@@ -922,8 +922,8 @@
       "en": "accuse me"
     },
     "faire": {
-      "pt": "PENDÊNCIA",
-      "en": "TO DO"
+      "pt": "fazer",
+      "en": "to do"
     },
     "traite": {
       "pt": "ordenha",

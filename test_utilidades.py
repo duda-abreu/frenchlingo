@@ -5,12 +5,13 @@ from pathlib import Path
 from unittest.mock import patch
 
 import utilidades
-from criar_musica import analisar_texto_lrc
+from criar_musica import analisar_texto_lrc, montar_vocabulario, traduzir_linhas
 from utilidades import (
     carregar_lista_de_musicas,
     escolher_letra,
     excluir_pasta_da_musica,
     pastas_pendentes,
+    vocabulario_conhecido,
     salvar_json,
 )
 
@@ -73,6 +74,23 @@ class LetraTest(unittest.TestCase):
     def test_lrc_troca_cirilico_disfarcado_mas_preserva_russo(self):
         linhas = analisar_texto_lrc("[00:01.00]j\u0435 veux\n[00:02.00]\u043f\u0440\u0438\u0432\u0435\u0442")
         self.assertEqual(["je veux", "\u043f\u0440\u0438\u0432\u0435\u0442"], [linha["fr"] for linha in linhas])
+
+    def test_vocabulario_reaproveita_a_traducao_mais_usada(self):
+        def musica(pt, en):
+            return {"vocabulario": {"mais": {"pt": pt, "en": en}, "vide": {"pt": "vazio", "en": ""}}}
+        conhecidas = vocabulario_conhecido([musica("mas", "but"), musica("mais", "more"), musica("mas", "but")])
+        self.assertEqual({"mais": {"pt": "mas", "en": "but"}}, conhecidas)
+        with patch("criar_musica.tentar_traduzir", return_value="novo") as traduzir:
+            vocabulario = montar_vocabulario([{"fr": "mais oui"}], True, conhecidas)
+        self.assertEqual({"mais": {"pt": "mas", "en": "but"}, "oui": {"pt": "novo", "en": "novo"}}, vocabulario)
+        self.assertEqual(2, traduzir.call_count)
+
+    def test_refrao_repetido_e_traduzido_uma_vez(self):
+        linhas = [{"fr": "la la"}, {"fr": "oui"}, {"fr": "la la"}]
+        with patch("criar_musica.tentar_traduzir", side_effect=lambda t, i: f"{t}-{i}") as traduzir:
+            traduzir_linhas(linhas, True)
+        self.assertEqual(4, traduzir.call_count)
+        self.assertEqual({"fr": "la la", "pt": "la la-pt", "en": "la la-en"}, linhas[2])
 
     def test_escolhe_versao_com_duracao_do_audio(self):
         versoes = [

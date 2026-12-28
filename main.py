@@ -1,6 +1,7 @@
 import asyncio
 import dataclasses
 import json
+import os
 import random
 import shutil
 import subprocess
@@ -12,12 +13,13 @@ import flet as ft
 import pygame
 from mutagen.id3 import ID3
 
-from criar_musica import analisar_texto_lrc, montar_vocabulario, tentar_traduzir
+from criar_musica import analisar_texto_lrc, montar_vocabulario, tentar_traduzir, traduzir_linhas
 from defi_desktop import PainelDefi
 from estudo import (
     ProgressoEstudo,
     avaliar_resposta,
     exercicios_ingles_para_frances,
+    explicar_diferenca,
     fim_do_trecho,
     indices_validos_para_ditado,
 )
@@ -37,6 +39,7 @@ from utilidades import (
     salvar_json,
     salvar_metadados_no_arquivo,
     salvar_vocabulario_no_arquivo,
+    vocabulario_conhecido,
 )
 
 PALETA = {
@@ -119,6 +122,7 @@ async def main(pagina: ft.Page):
         "reproducao_iniciada": False,
         "offset_pygame": 0.0,
         "duracao_audio": 0.0,
+        "audio_carregado": False,
         "modo": MODO_DEFI,
         "idioma_de_estudo": "pt",
         "acertos": 0,
@@ -178,11 +182,19 @@ async def main(pagina: ft.Page):
             ),
         )
 
-    pygame.mixer.init()
+    try:
+        pygame.mixer.init()
+        aviso_sem_som = ""
+    except pygame.error as erro:
+        print(f"sem saída de som: {erro}", flush=True)
+        os.environ["SDL_AUDIODRIVER"] = "dummy"  # toca em silêncio, mas o app abre e a letra anda
+        pygame.mixer.init()
+        aviso_sem_som = "nenhuma saída de som encontrada — conecte uma e reabra o app."
     pagina.on_disconnect = lambda e: pygame.mixer.music.stop()
 
     titulo_musica_texto = ft.Text("selecione uma música", size=32, font_family=FONTE_CORPO, color=cor("texto_principal"))
     artista_musica_texto = ft.Text("", size=16, color=cor("texto_secundario"))
+    aviso_audio_texto = ft.Text(aviso_sem_som, size=13, color=cor("erro"), visible=bool(aviso_sem_som))
 
     capa_musica_cabecalho = ft.Container(
         width=80, height=80, bgcolor=cor("cartao_claro"), border_radius=22, alignment=ft.Alignment.CENTER,
@@ -447,6 +459,11 @@ async def main(pagina: ft.Page):
             pygame.mixer.music.pause()
             estado["tocando"] = False
             botao_play_pause.icon = ft.Icons.PLAY_ARROW_ROUNDED
+        if estado["fim_trecho_ditado"] is not None and novo_modo != MODO_DITADO:
+            pygame.mixer.music.pause()
+            estado["fim_trecho_ditado"] = None
+            estado["tocando"] = False
+            botao_play_pause.icon = ft.Icons.PLAY_ARROW_ROUNDED
         estado["modo"] = novo_modo
         redesenhar_seletores()
         atualizar_letra_na_tela()
@@ -460,6 +477,7 @@ async def main(pagina: ft.Page):
     def mudar_idioma_de_estudo(novo_idioma: str):
         estado["idioma_de_estudo"] = novo_idioma
         redesenhar_seletores()
+        atualizar_letra_na_tela()
         atualizar_lista_de_palavras_aprendidas()
         pagina.update()
 
@@ -551,9 +569,15 @@ async def main(pagina: ft.Page):
             pagina.update()
 
             traducao_referencia = await asyncio.to_thread(tentar_traduzir, chave, idioma)
-            referencia_normalizada = normalizar_para_comparar(traducao_referencia) if traducao_referencia else ""
+            if not traducao_referencia:
+                # sem referência não dá pra saber se está certo: gravar o palpite estragaria o gabarito
+                if not dialogo_mudou(musica, chave):
+                    texto_feedback_dialogo.value = "não consegui conferir agora (tradutor fora do ar). nada foi salvo."
+                    texto_feedback_dialogo.color = cor("erro")
+                pagina.update()
+                return
 
-            corrigir = traducao_referencia and referencia_normalizada != normalizar_para_comparar(resposta_do_usuario)
+            corrigir = normalizar_para_comparar(traducao_referencia) != normalizar_para_comparar(resposta_do_usuario)
             vocabulario[chave] = vocabulario.get(chave, {"pt": "", "en": ""})
             vocabulario[chave][idioma] = traducao_referencia if corrigir else resposta_do_usuario
             if Path(musica["caminho_do_json"]).exists():
@@ -562,9 +586,7 @@ async def main(pagina: ft.Page):
             if dialogo_mudou(musica, chave):
                 pagina.update()
                 return
-            if traducao_referencia:
-                pontuar(not corrigir, traducao_referencia)
-            estado_dialogo["pontuada"] = True
+            pontuar(not corrigir, traducao_referencia)
 
             if corrigir:
                 texto_feedback_dialogo.value = f"você disse '{resposta_do_usuario}' — a tradução mais comum é '{traducao_referencia}', salvei essa"
@@ -768,8 +790,11 @@ async def main(pagina: ft.Page):
         musica = next(
             (m for m in lista_de_musicas if m["vocabulario"].get(item["palavra"], {}).get(item["idioma"])), None
         )
-        if musica:
-            abrir_dialogo_da_palavra(item["palavra"], musica)
+        # música excluída: o próprio ponto fraco guarda a tradução, então ainda dá pra praticar
+        abrir_dialogo_da_palavra(item["palavra"], musica or {
+            "titulo": item["musica"],
+            "vocabulario": {item["palavra"]: {item["idioma"]: item["traducao"]}},
+        })
 
     def praticar_frase(frase: dict):
         mudar_modo(MODO_TRADUZIR)
@@ -874,11 +899,19 @@ async def main(pagina: ft.Page):
             capa_musica_cabecalho.content = icone_capa_padrao(32)
             capa_mini.content = icone_capa_padrao(22)
 
+        estado["audio_carregado"] = False
+        estado["duracao_audio"] = 0.0
+        aviso = aviso_sem_som
         if caminho_audio_absoluto:
-            pygame.mixer.music.load(caminho_audio_absoluto)
-            estado["duracao_audio"] = duracao_do_audio(caminho_audio_absoluto)
-        else:
-            estado["duracao_audio"] = 0.0
+            try:
+                pygame.mixer.music.load(caminho_audio_absoluto)
+                estado["audio_carregado"] = True
+                estado["duracao_audio"] = duracao_do_audio(caminho_audio_absoluto)
+            except pygame.error as erro:
+                print(f"não consegui abrir {caminho_audio_absoluto}: {erro}", flush=True)
+                aviso = "não consegui abrir o áudio dessa música — o mp3 pode estar corrompido."
+        aviso_audio_texto.value = aviso
+        aviso_audio_texto.visible = bool(aviso)
 
         slider_progresso.max = estado["duracao_audio"] or 100
         texto_tempo_total.value = formatar_tempo(estado["duracao_audio"])
@@ -905,6 +938,13 @@ async def main(pagina: ft.Page):
             preparar_traducao()
         pagina.update()
 
+    def musica_vizinha(passo: int) -> dict:
+        # a busca filtra só a tela: o player segue pela lista completa, na ordem em que ela aparece
+        musicas = ordenar_musicas(lista_de_musicas)
+        atual = estado["musica_selecionada"]["caminho_do_json"]
+        indice = next((i for i, m in enumerate(musicas) if m["caminho_do_json"] == atual), -1)
+        return musicas[(indice + passo) % len(musicas)]
+
     def escolher_proxima_musica():
         if not lista_de_musicas or estado["musica_selecionada"] is None:
             return None
@@ -916,21 +956,12 @@ async def main(pagina: ft.Page):
             ]
             return random.choice(candidatas) if candidatas else lista_de_musicas[0]
 
-        indice_atual = next(
-            (i for i, m in enumerate(lista_de_musicas) if m["caminho_do_json"] == estado["musica_selecionada"]["caminho_do_json"]),
-            -1,
-        )
-        return lista_de_musicas[(indice_atual + 1) % len(lista_de_musicas)]
+        return musica_vizinha(1)
 
     def escolher_musica_anterior():
         if not lista_de_musicas or estado["musica_selecionada"] is None:
             return None
-
-        indice_atual = next(
-            (i for i, m in enumerate(lista_de_musicas) if m["caminho_do_json"] == estado["musica_selecionada"]["caminho_do_json"]),
-            -1,
-        )
-        return lista_de_musicas[(indice_atual - 1) % len(lista_de_musicas)]
+        return musica_vizinha(-1)
 
     async def ao_clicar_proximo(e):
         proxima = escolher_proxima_musica()
@@ -951,9 +982,7 @@ async def main(pagina: ft.Page):
             pagina.run_task(ao_clicar_proximo, None)
 
     def tem_audio_carregado() -> bool:
-        return bool(
-            estado["musica_selecionada"] and estado["musica_selecionada"].get("caminho_audio_absoluto")
-        )
+        return bool(estado["musica_selecionada"] and estado["audio_carregado"])
 
     async def ao_clicar_play_pause(e):
         if not tem_audio_carregado():
@@ -1026,7 +1055,7 @@ async def main(pagina: ft.Page):
         linha = obter_linha_ditado()
         musica = estado["musica_selecionada"]
         if not linha or not musica or not tem_audio_carregado():
-            texto_feedback_ditado.value = "selecione o arquivo de áudio para praticar."
+            texto_feedback_ditado.value = "essa música está sem áudio para praticar."
             pagina.update()
             return
 
@@ -1088,12 +1117,7 @@ async def main(pagina: ft.Page):
             texto_feedback_ditado.value = "certo! você ouviu muito bem. 🌸"
             texto_feedback_ditado.color = cor("acerto")
         elif resultado["status"] == "quase":
-            detalhes = []
-            if resultado["faltaram"]:
-                detalhes.append("faltou: " + ", ".join(resultado["faltaram"]))
-            if resultado["sobraram"]:
-                detalhes.append("a mais: " + ", ".join(resultado["sobraram"]))
-            texto_feedback_ditado.value = "quase! " + " • ".join(detalhes)
+            texto_feedback_ditado.value = "quase! " + explicar_diferenca(resultado)
             texto_feedback_ditado.color = cor("erro")
         else:
             texto_feedback_ditado.value = "ainda não. compare sua resposta com a letra."
@@ -1174,12 +1198,7 @@ async def main(pagina: ft.Page):
             texto_feedback_traducao.value = "certo! 🌸"
             texto_feedback_traducao.color = cor("acerto")
         elif resultado["status"] == "quase":
-            detalhes = []
-            if resultado["faltaram"]:
-                detalhes.append("faltou: " + ", ".join(resultado["faltaram"]))
-            if resultado["sobraram"]:
-                detalhes.append("a mais: " + ", ".join(resultado["sobraram"]))
-            texto_feedback_traducao.value = "quase, mas ainda está errado. " + " • ".join(detalhes)
+            texto_feedback_traducao.value = "quase, mas ainda está errado. " + explicar_diferenca(resultado)
             texto_feedback_traducao.color = cor("erro")
         else:
             texto_feedback_traducao.value = "errado. compare com a resposta correta."
@@ -1474,6 +1493,11 @@ async def main(pagina: ft.Page):
             content=corpo,
         )
 
+    def ordenar_musicas(musicas: list[dict]) -> list[dict]:
+        if estado["ordenar_alfabeticamente"]:
+            return sorted(musicas, key=lambda m: normalizar_para_comparar(m["titulo"]))
+        return sorted(musicas, key=lambda m: (not m["favorito"], m["ordem"]))
+
     def obter_musicas_exibidas() -> list[dict]:
         filtro = normalizar_para_comparar(estado["filtro_busca"])
         musicas_filtradas = [
@@ -1483,12 +1507,7 @@ async def main(pagina: ft.Page):
             or filtro in normalizar_para_comparar(musica["artista"])
         ]
 
-        if estado["ordenar_alfabeticamente"]:
-            musicas_filtradas.sort(key=lambda m: normalizar_para_comparar(m["titulo"]))
-        else:
-            musicas_filtradas.sort(key=lambda m: (not m["favorito"], m["ordem"]))
-
-        return musicas_filtradas
+        return ordenar_musicas(musicas_filtradas)
 
     def redesenhar_lista_de_musicas():
         musicas_exibidas = obter_musicas_exibidas()
@@ -1547,10 +1566,9 @@ async def main(pagina: ft.Page):
             return False
 
         linhas = analisar_texto_lrc(texto_lrc)
-        for linha in linhas:
-            linha["pt"] = tentar_traduzir(linha["fr"], "pt")
-            linha["en"] = tentar_traduzir(linha["fr"], "en")
-        vocabulario = montar_vocabulario(linhas, traduzir_automaticamente=True)
+        traduzir_linhas(linhas, traduzir_automaticamente=True)
+        # relê a cada música: num álbum, as palavras da faixa anterior já contam
+        vocabulario = montar_vocabulario(linhas, True, vocabulario_conhecido(carregar_lista_de_musicas()))
 
         dados_da_musica = {
             "titulo": titulo,
@@ -1561,6 +1579,10 @@ async def main(pagina: ft.Page):
         }
         salvar_json(caminho_json, dados_da_musica)
         return True
+
+    def traducao_completa(pasta: Path) -> bool:
+        linhas = json.loads((pasta / "letra.json").read_text(encoding="utf-8"))["linhas"]
+        return all(linha.get("pt") and linha.get("en") for linha in linhas)
 
     def executar_download(url: str):
         pasta_destino = PASTA_MUSICAS
@@ -1585,10 +1607,12 @@ async def main(pagina: ft.Page):
 
                 sucesso = 0
                 falhas = 0
+                sem_traducao = 0
                 for nome_da_pasta in pastas_novas | pastas_pendentes(pasta_destino, musicas_do_link):
                     pasta = pasta_destino / nome_da_pasta
                     if criar_letra_json_se_necessario(pasta):
                         sucesso += 1
+                        sem_traducao += not traducao_completa(pasta)
                     else:
                         falhas += 1
                         if nome_da_pasta in pastas_novas:
@@ -1596,7 +1620,9 @@ async def main(pagina: ft.Page):
 
                 partes_mensagem = []
                 if sucesso:
-                    partes_mensagem.append(f"{sucesso} música(s) baixada(s) e traduzida(s)!")
+                    partes_mensagem.append(f"{sucesso} música(s) baixada(s){'' if sem_traducao else ' e traduzida(s)'}!")
+                if sem_traducao:
+                    partes_mensagem.append(f"tradução incompleta em {sem_traducao}: rode traduzir_musicas.py depois.")
                 if falhas:
                     partes_mensagem.append(f"{falhas} sem letra encontrada.")
                 texto_status_download.value = " ".join(partes_mensagem) if partes_mensagem else "download concluído!"
@@ -1806,7 +1832,7 @@ async def main(pagina: ft.Page):
     janela_palavras_aprendidas.visible = False
 
     cabecalho_musica = ft.Row(
-        [capa_musica_cabecalho, ft.Column([titulo_musica_texto, artista_musica_texto], spacing=2)], spacing=16
+        [capa_musica_cabecalho, ft.Column([titulo_musica_texto, artista_musica_texto, aviso_audio_texto], spacing=2)], spacing=16
     )
     linha_auxiliar_estudo = ft.Row([linha_seletor_de_idioma, ft.Container(expand=True), texto_placar])
     linha_switch_seguir = ft.Row([switch_seguir_letra])

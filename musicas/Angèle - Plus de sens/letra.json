@@ -316,8 +316,8 @@
       "en": "as"
     },
     "la": {
-      "pt": "lá",
-      "en": "there"
+      "pt": "a",
+      "en": "the"
     },
     "météo": {
       "pt": "boletim meteorológico",
@@ -332,7 +332,7 @@
       "en": "november"
     },
     "une": {
-      "pt": "um",
+      "pt": "uma",
       "en": "a"
     },
     "étincelle": {
@@ -348,8 +348,8 @@
       "en": "pump"
     },
     "à": {
-      "pt": "tem",
-      "en": "has"
+      "pt": "a",
+      "en": "to"
     },
     "essence": {
       "pt": "essência",
@@ -372,8 +372,8 @@
       "en": "Nothing"
     },
     "n'a": {
-      "pt": "n / D",
-      "en": "n / A"
+      "pt": "não tem",
+      "en": "has not"
     },
     "plus": {
       "pt": "mais",
@@ -464,7 +464,7 @@
       "en": "that"
     },
     "peur": {
-      "pt": "temer",
+      "pt": "medo",
       "en": "fear"
     },
     "l'avenir": {
@@ -492,7 +492,7 @@
       "en": "Sometimes"
     },
     "des": {
-      "pt": "do",
+      "pt": "dos",
       "en": "of the"
     },
     "regrets": {
@@ -508,8 +508,8 @@
       "en": "All"
     },
     "est": {
-      "pt": "Leste",
-      "en": "East"
+      "pt": "é",
+      "en": "is"
     },
     "l'arrêt": {
       "pt": "a parada",
@@ -520,8 +520,8 @@
       "en": "I"
     },
     "ne": {
-      "pt": "nascer",
-      "en": "born"
+      "pt": "não",
+      "en": "not"
     },
     "vais": {
       "pt": "ir",
@@ -616,7 +616,7 @@
       "en": "She"
     },
     "me": {
-      "pt": "meu",
+      "pt": "me",
       "en": "me"
     },
     "manque": {

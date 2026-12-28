@@ -358,8 +358,8 @@
       "en": "delighted"
     },
     "moi": {
-      "pt": "Meu",
-      "en": "Me"
+      "pt": "eu",
+      "en": "me"
     },
     "c'est": {
       "pt": "Isso é",
@@ -430,8 +430,8 @@
       "en": "Then"
     },
     "j'te": {
-      "pt": "EU",
-      "en": "I"
+      "pt": "eu te",
+      "en": "I you"
     },
     "ramène": {
       "pt": "traz de volta",
@@ -514,7 +514,7 @@
       "en": "will be"
     },
     "une": {
-      "pt": "um",
+      "pt": "uma",
       "en": "a"
     },
     "autre": {
@@ -522,8 +522,8 @@
       "en": "other"
     },
     "les": {
-      "pt": "O",
-      "en": "THE"
+      "pt": "os",
+      "en": "the"
     },
     "plans": {
       "pt": "planos",
@@ -582,7 +582,7 @@
       "en": "someone"
     },
     "me": {
-      "pt": "meu",
+      "pt": "me",
       "en": "me"
     },
     "conseiller": {
@@ -598,8 +598,8 @@
       "en": "issue"
     },
     "la": {
-      "pt": "lá",
-      "en": "there"
+      "pt": "a",
+      "en": "the"
     },
     "routine": {
       "pt": "rotina",
@@ -646,8 +646,8 @@
       "en": "celibacy"
     },
     "fait": {
-      "pt": "fazer",
-      "en": "do"
+      "pt": "faz",
+      "en": "does"
     },
     "souffrir": {
       "pt": "sofrer",
@@ -674,8 +674,8 @@
       "en": "love"
     },
     "ça": {
-      "pt": "Que",
-      "en": "That"
+      "pt": "isso",
+      "en": "that"
     },
     "8": {
       "pt": "8",
@@ -726,8 +726,8 @@
       "en": "In"
     },
     "même": {
-      "pt": "até",
-      "en": "even"
+      "pt": "mesmo",
+      "en": "same"
     },
     "lit": {
       "pt": "cama",
@@ -742,8 +742,8 @@
       "en": "little"
     },
     "à": {
-      "pt": "tem",
-      "en": "has"
+      "pt": "a",
+      "en": "to"
     },
     "l'impression": {
       "pt": "impressão",
@@ -838,8 +838,8 @@
       "en": ""
     },
     "qu'elle": {
-      "pt": "o que",
-      "en": "what"
+      "pt": "que ela",
+      "en": "that she"
     },
     "est": {
       "pt": "",
@@ -910,8 +910,8 @@
       "en": "I stop"
     },
     "au": {
-      "pt": "No",
-      "en": "At"
+      "pt": "ao",
+      "en": "to the"
     }
   },
   "ordem": 47

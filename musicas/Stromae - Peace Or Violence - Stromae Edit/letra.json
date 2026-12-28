@@ -440,7 +440,7 @@
       "en": "seen"
     },
     "des": {
-      "pt": "do",
+      "pt": "dos",
       "en": "of the"
     },
     "gens": {
@@ -452,8 +452,8 @@
       "en": "tender"
     },
     "les": {
-      "pt": "O",
-      "en": "THE"
+      "pt": "os",
+      "en": "the"
     },
     "bras": {
       "pt": "braço",
@@ -536,31 +536,31 @@
       "en": "mean"
     },
     "bien": {
-      "pt": "BOM",
-      "en": "GOOD"
+      "pt": "bem",
+      "en": "well"
     },
     "personne": {
       "pt": "pessoa",
       "en": "person"
     },
     "au": {
-      "pt": "No",
-      "en": "At"
+      "pt": "ao",
+      "en": "to the"
     },
     "grand": {
       "pt": "grande",
       "en": "big"
     },
     "n'a": {
-      "pt": "n / D",
-      "en": "n / A"
+      "pt": "não tem",
+      "en": "has not"
     },
     "pu": {
       "pt": "poderia",
       "en": "could"
     },
     "me": {
-      "pt": "meu",
+      "pt": "me",
       "en": "me"
     },
     "l'expliquer": {
@@ -608,8 +608,8 @@
       "en": "advance"
     },
     "fait": {
-      "pt": "fazer",
-      "en": "do"
+      "pt": "faz",
+      "en": "does"
     },
     "qu'est-ce": {
       "pt": "quem é",
@@ -624,8 +624,8 @@
       "en": "know"
     },
     "moi": {
-      "pt": "Meu",
-      "en": "Me"
+      "pt": "eu",
+      "en": "me"
     },
     "je": {
       "pt": "EU",
@@ -644,12 +644,12 @@
       "en": "it was"
     },
     "la": {
-      "pt": "lá",
-      "en": "there"
+      "pt": "a",
+      "en": "the"
     },
     "même": {
-      "pt": "até",
-      "en": "even"
+      "pt": "mesmo",
+      "en": "same"
     },
     "parce": {
       "pt": "porque",
@@ -660,8 +660,8 @@
       "en": "had to"
     },
     "faire": {
-      "pt": "PENDÊNCIA",
-      "en": "TO DO"
+      "pt": "fazer",
+      "en": "to do"
     },
     "idée": {
       "pt": "ideia",
@@ -692,8 +692,8 @@
       "en": "words"
     },
     "à": {
-      "pt": "tem",
-      "en": "has"
+      "pt": "a",
+      "en": "to"
     },
     "suicider": {
       "pt": "cometer suicídio",
@@ -740,8 +740,8 @@
       "en": "express"
     },
     "ça": {
-      "pt": "Que",
-      "en": "That"
+      "pt": "isso",
+      "en": "that"
     },
     "prendra": {
       "pt": "vai levar",

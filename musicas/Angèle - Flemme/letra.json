@@ -264,7 +264,7 @@
   ],
   "vocabulario": {
     "une": {
-      "pt": "um",
+      "pt": "uma",
       "en": "a"
     },
     "soirée": {
@@ -280,8 +280,8 @@
       "en": "Again"
     },
     "la": {
-      "pt": "lá",
-      "en": "there"
+      "pt": "a",
+      "en": "the"
     },
     "flemme": {
       "pt": "preguiça",
@@ -352,12 +352,12 @@
       "en": "some"
     },
     "part": {
-      "pt": "folhas",
+      "pt": "parte",
       "en": "leaves"
     },
     "les": {
-      "pt": "O",
-      "en": "THE"
+      "pt": "os",
+      "en": "the"
     },
     "rues": {
       "pt": "ruas",
@@ -416,8 +416,8 @@
       "en": "who"
     },
     "the": {
-      "pt": "chá",
-      "en": "tea"
+      "pt": "o",
+      "en": "the"
     },
     "hell": {
       "pt": "inferno",
@@ -496,7 +496,7 @@
       "en": "of all"
     },
     "façon": {
-      "pt": "caminho",
+      "pt": "maneira",
       "en": "way"
     },
     "j'ai": {
@@ -524,12 +524,12 @@
       "en": "with"
     },
     "moi": {
-      "pt": "Meu",
-      "en": "Me"
+      "pt": "eu",
+      "en": "me"
     },
     "même": {
-      "pt": "até",
-      "en": "even"
+      "pt": "mesmo",
+      "en": "same"
     },
     "et": {
       "pt": "E",
@@ -584,7 +584,7 @@
       "en": "portable"
     },
     "ma": {
-      "pt": "meu",
+      "pt": "minha",
       "en": "my"
     },
     "dignité": {

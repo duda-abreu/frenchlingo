@@ -424,7 +424,7 @@
       "en": "had"
     },
     "peur": {
-      "pt": "temer",
+      "pt": "medo",
       "en": "fear"
     },
     "mais": {
@@ -440,8 +440,8 @@
       "en": "he"
     },
     "est": {
-      "pt": "Leste",
-      "en": "East"
+      "pt": "é",
+      "en": "is"
     },
     "absent": {
       "pt": "ausente",
@@ -452,8 +452,8 @@
       "en": "And"
     },
     "ça": {
-      "pt": "Que",
-      "en": "That"
+      "pt": "isso",
+      "en": "that"
     },
     "c'est": {
       "pt": "Isso é",
@@ -472,8 +472,8 @@
       "en": "This"
     },
     "même": {
-      "pt": "até",
-      "en": "even"
+      "pt": "mesmo",
+      "en": "same"
     },
     "sifflement": {
       "pt": "assobio",
@@ -512,12 +512,12 @@
       "en": "grief"
     },
     "à": {
-      "pt": "tem",
-      "en": "has"
+      "pt": "a",
+      "en": "to"
     },
     "faire": {
-      "pt": "PENDÊNCIA",
-      "en": "TO DO"
+      "pt": "fazer",
+      "en": "to do"
     },
     "celui": {
       "pt": "aquele",
@@ -632,8 +632,8 @@
       "en": "leave"
     },
     "j'me": {
-      "pt": "EU",
-      "en": "I"
+      "pt": "eu me",
+      "en": "I myself"
     },
     "dis": {
       "pt": "dizer",
@@ -652,7 +652,7 @@
       "en": "can"
     },
     "me": {
-      "pt": "meu",
+      "pt": "me",
       "en": "me"
     },
     "tue": {
@@ -708,8 +708,8 @@
       "en": "too much"
     },
     "y": {
-      "pt": "sim",
-      "en": "y"
+      "pt": "lá",
+      "en": "there"
     },
     "penser": {
       "pt": "pensar",
@@ -720,7 +720,7 @@
       "en": "worth"
     },
     "mieux": {
-      "pt": "melhorar",
+      "pt": "melhor",
       "en": "better"
     },
     "d'ailleurs": {
@@ -784,8 +784,8 @@
       "en": "no"
     },
     "fait": {
-      "pt": "fazer",
-      "en": "do"
+      "pt": "faz",
+      "en": "does"
     },
     "existe": {
       "pt": "existe",
@@ -836,12 +836,12 @@
       "en": "try"
     },
     "toutes": {
-      "pt": "todos",
+      "pt": "todas",
       "en": "all"
     },
     "les": {
-      "pt": "O",
-      "en": "THE"
+      "pt": "os",
+      "en": "the"
     },
     "pierres": {
       "pt": "pedras",

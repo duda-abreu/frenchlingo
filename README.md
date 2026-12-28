@@ -23,15 +23,15 @@ Os dois métodos chamam o `pip` do próprio Python e não exigem conta no Safety
 
 **ouvir** — a barra lateral lista as músicas que já estão em `musicas/`. Clica, dá play, e a linha que está tocando fica destacada. Clicar em qualquer linha da letra pula o áudio pra aquele trecho e mostra a tradução no painel de baixo. Tem um switch pra decidir se quer que a tradução acompanhe sozinha enquanto toca, ou só apareça quando você clicar manualmente.
 
-**modo estudo** — cada palavra da letra vira um botão. Clica, digita o que acha que significa, o app confere (ignora acento e maiúscula/minúscula, então "coração" e "coracao" contam igual). Se a palavra ainda não tem tradução cadastrada pra ela, o que você digitar vira a resposta oficial dali pra frente — assim o vocabulário de cada música vai crescendo com o uso. Só a primeira tentativa de cada palavra entra no placar.
+**modo estudo** — cada palavra da letra vira um botão. Clica, digita o que acha que significa, o app confere (ignora acento e maiúscula/minúscula, então "coração" e "coracao" contam igual). Se a palavra ainda não tem tradução cadastrada, o app busca uma no Google e guarda — assim o vocabulário de cada música vai crescendo com o uso. Sem internet ele avisa e não salva nada. Só a primeira tentativa de cada palavra entra no placar.
 
-**ditado** — o app sorteia uma frase em francês, toca só aquele trecho e espera você escrever o que ouviu. A correção tolera acentos, pontuação e pequenos erros, mostra palavras que faltaram ou sobraram e permite repetir, revelar ou pular sem marcar erro.
+**ditado** — o app sorteia uma frase em francês, toca só aquele trecho e espera você escrever o que ouviu. A correção ignora acentos e pontuação e perdoa uma letra trocada em palavra longa, mas palavra faltando, sobrando ou fora de ordem conta como erro. Ela mostra palavras que faltaram ou sobraram e deixa repetir, revelar ou pular sem marcar erro.
 
-**inglês → francês** — mostra uma frase em inglês, tirada das traduções das músicas ou do banco de prática, e pede a versão em francês. A correção aceita respostas quase certas (mostra "quase lá" quando falta pouco) e ignora acentos, pontuação e contrações.
+**inglês → francês** — mostra uma frase em inglês, tirada das traduções das músicas ou do banco de prática, e pede a versão em francês. A correção segue a mesma regra do ditado: mostra "quase" quando falta pouco, mas só conta como certa a frase completa.
 
 **palavras aprendidas** — reúne o vocabulário já acertado para busca e revisão, junto com os pontos fracos: frases e palavras em que você errou. Clicar num ponto fraco abre ele pra praticar de novo; acertou, sai da lista. Tudo fica salvo em `progresso_palavras.json`, só no seu computador.
 
-**parcours défi** — curso à parte, separado das músicas, acessível pelo card na barra lateral. Tem 22 unidades e 288 atividades de compreensão, escuta, escrita, tradução, associação e produção, organizadas por nível (A2.1, A2.2, passerelle B1) e uma seção extra de conversação pra viagem — pedir informação na rua, pedir comida num restaurante, pegar o metrô, ir à farmácia, resolver um imprevisto.
+**parcours défi** — curso à parte, separado das músicas, acessível pelo card na barra lateral. Tem 22 unidades e 288 atividades de compreensão, escuta, escrita, tradução, associação e produção, organizadas por nível (A2.1, A2.2, passerelle B1) e uma seção extra de conversação pra viagem — pedir informação na rua, pedir comida num restaurante, pegar o metrô, ir à farmácia, resolver um imprevisto. O app reabre na última unidade que você viu, e cada áudio é gerado uma vez só e fica guardado em `cache_audio/`.
 
 ## adicionando música
 
@@ -46,7 +46,7 @@ O `criar_musica.py` traduz sozinho; passe `--sem-traducao` se preferir preencher
 
 ## sobre as traduções
 
-A tradução automática usa o Google Translate (via `deep-translator`), que não tem API oficial gratuita — então cada palavra e cada linha vira uma requisição separada com uma pausa no meio pra não ser bloqueado. Pra uma música de 3 minutos com umas 100 palavras diferentes, isso demora. Baixando pelo app isso já acontece sozinho; pra traduzir o que ainda ficou pendente em `musicas/` (por exemplo, músicas adicionadas na mão), roda:
+A tradução automática usa o Google Translate (via `deep-translator`), que não tem API oficial gratuita — então cada palavra e cada linha vira uma requisição separada com uma pausa no meio pra não ser bloqueado. Pra uma música de 3 minutos com umas 100 palavras diferentes, isso demora. Palavras que já têm tradução em outra música são reaproveitadas, sem passar pelo Google de novo. Baixando pelo app isso já acontece sozinho; pra traduzir o que ainda ficou pendente em `musicas/` (por exemplo, músicas adicionadas na mão), roda:
 
 ```bash
 python traduzir_musicas.py
@@ -56,21 +56,17 @@ Ele só preenche o que ainda está vazio (então dá pra rodar de novo se cair n
 
 ## versão web
 
-Tem uma versão bem mais simples rodando direto no navegador, em `docs/` — dá pra publicar como GitHub Pages. Ela mostra a letra sincronizada, a tradução e o modo de estudo, mas não guarda nem baixa áudio nenhum: você escolhe o mp3 do seu computador toda vez que for ouvir, ele nunca sai da sua máquina.
+Tem uma versão bem mais simples rodando direto no navegador, em `docs/` — dá pra publicar como GitHub Pages. Ela tem os mesmos modos de estudo, incluindo palavras aprendidas e pontos fracos (salvos no próprio navegador), mas não guarda nem baixa áudio nenhum: você escolhe o mp3 do seu computador toda vez que for ouvir, ele nunca sai da sua máquina.
 
 Se você quiser só o parcours défi, sem nada de música, `docs/defi-standalone.html` é uma página separada só com o curso — é nela que o `estudar.bat` abre direto (duplo clique nele pra estudar sem precisar mexer em nada).
 
 Pra atualizar os dados que a versão web usa (depois de adicionar música nova ou mudar uma unidade do défi):
 
 ```bash
-python curso_defi.py
-```
-
-Isso lê `defi_data.json`, `defi_viagem.json` e `defi_pratica.json`, junta tudo e gera `docs/defi-data.js`. Pra atualizar a lista de músicas do site, roda também:
-
-```bash
 python gerar_site.py
 ```
+
+Isso gera `docs/dados.json` (músicas) e `docs/defi-data.js` (junta `defi_data.json`, `defi_viagem.json` e `defi_pratica.json`).
 
 Pra publicar: nas configurações do repositório no GitHub, em Pages, escolhe a branch `main` e a pasta `/docs` como fonte.
 
@@ -96,7 +92,7 @@ defi_data.json                 # unidades principais do parcours défi
 defi_viagem.json               # unidades de conversação pra viagem
 defi_pratica.json              # atividades extras de cada unidade do défi
 curso_defi.py                  # junta os três defi_*.json e gera docs/defi-data.js
-gerar_site.py                  # gera os dados que a versão web usa (músicas)
+gerar_site.py                  # gera os dados que a versão web usa (músicas e défi)
 docs/                          # versão web (HTML/CSS/JS puro, sem áudio)
 docs/defi-standalone.html      # só o parcours défi, sem nada de música
 estudar.bat                    # abre o parcours défi direto, sem precisar rodar nada na mão

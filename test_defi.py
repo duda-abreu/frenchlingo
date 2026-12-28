@@ -23,10 +23,29 @@ class DefiTest(unittest.TestCase):
         return PainelDefi(PaginaTeste(), lambda _: "#888888", caminho_progresso=self.arquivo)
 
     def test_audio_frances_usa_internet_quando_windows_nao_tem_voz(self):
-        with patch.object(PainelDefi, "_falar_windows", return_value=False), \
-             patch.object(PainelDefi, "_falar_online", return_value=True) as falar_online:
+        with patch("defi_desktop.PASTA_AUDIOS", Path(self.pasta.name) / "audios"), \
+             patch.object(PainelDefi, "_gerar_windows", return_value=False), \
+             patch.object(PainelDefi, "_gerar_online", side_effect=lambda _, d: d.write_bytes(b"mp3")) as online, \
+             patch.object(PainelDefi, "_tocar", return_value=True) as tocar:
             self.assertTrue(PainelDefi._falar_frances("Bonjour"))
-            falar_online.assert_called_once_with("Bonjour")
+            self.assertTrue(PainelDefi._falar_frances("Bonjour"))
+            online.assert_called_once()  # no segundo clique usa o arquivo guardado
+            self.assertEqual(2, tocar.call_count)
+
+    def test_falha_ao_gerar_audio_nao_deixa_arquivo_guardado(self):
+        audios = Path(self.pasta.name) / "audios"
+        def parar_no_meio(_, destino):
+            destino.write_bytes(b"x")
+            raise OSError("sem internet")
+        with patch("defi_desktop.PASTA_AUDIOS", audios), \
+             patch.object(PainelDefi, "_gerar_windows", return_value=False), \
+             patch.object(PainelDefi, "_gerar_online", side_effect=parar_no_meio):
+            self.assertFalse(PainelDefi._falar_frances("Bonjour"))
+        self.assertEqual([], list(audios.iterdir()))
+
+    def test_reabre_na_ultima_unidade(self):
+        self.painel._selecionar_unidade(5)
+        self.assertEqual(5, self.abrir().unidade_atual)
 
     def test_erros_persistem_e_revisao_abre_questao_original(self):
         painel = self.painel

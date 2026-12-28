@@ -556,8 +556,8 @@
       "en": "thread"
     },
     "les": {
-      "pt": "O",
-      "en": "THE"
+      "pt": "os",
+      "en": "the"
     },
     "années": {
       "pt": "anos",
@@ -636,8 +636,8 @@
       "en": "how"
     },
     "ça": {
-      "pt": "Que",
-      "en": "That"
+      "pt": "isso",
+      "en": "that"
     },
     "marche": {
       "pt": "andar",
@@ -648,7 +648,7 @@
       "en": "all"
     },
     "façon": {
-      "pt": "caminho",
+      "pt": "maneira",
       "en": "way"
     },
     "rangs": {
@@ -684,7 +684,7 @@
       "en": "has"
     },
     "une": {
-      "pt": "um",
+      "pt": "uma",
       "en": "a"
     },
     "valeur": {
@@ -712,8 +712,8 @@
       "en": "age"
     },
     "au": {
-      "pt": "No",
-      "en": "At"
+      "pt": "ao",
+      "en": "to the"
     },
     "linceul": {
       "pt": "mortalha",
@@ -728,24 +728,24 @@
       "en": "but"
     },
     "à": {
-      "pt": "tem",
-      "en": "has"
+      "pt": "a",
+      "en": "to"
     },
     "l'envers": {
       "pt": "o inverso",
       "en": "the reverse"
     },
     "ne": {
-      "pt": "nascer",
-      "en": "born"
+      "pt": "não",
+      "en": "not"
     },
     "business": {
       "pt": "negócios",
       "en": "business"
     },
     "la": {
-      "pt": "lá",
-      "en": "there"
+      "pt": "a",
+      "en": "the"
     },
     "santé": {
       "pt": "saúde",
@@ -808,7 +808,7 @@
       "en": "happy"
     },
     "me": {
-      "pt": "meu",
+      "pt": "me",
       "en": "me"
     },
     "demande": {
@@ -820,7 +820,7 @@
       "en": "After"
     },
     "toutes": {
-      "pt": "todos",
+      "pt": "todas",
       "en": "all"
     },
     "encore": {
@@ -828,16 +828,16 @@
       "en": "Again"
     },
     "bien": {
-      "pt": "BOM",
-      "en": "GOOD"
+      "pt": "bem",
+      "en": "well"
     },
     "là": {
       "pt": "lá",
       "en": "there"
     },
     "où": {
-      "pt": "Ou",
-      "en": "Or"
+      "pt": "onde",
+      "en": "where"
     },
     "vais": {
       "pt": "ir",
@@ -900,16 +900,16 @@
       "en": "I could"
     },
     "même": {
-      "pt": "até",
-      "en": "even"
+      "pt": "mesmo",
+      "en": "same"
     },
     "m'arrêter": {
       "pt": "pare-me",
       "en": "stop me"
     },
     "faire": {
-      "pt": "PENDÊNCIA",
-      "en": "TO DO"
+      "pt": "fazer",
+      "en": "to do"
     },
     "machine": {
       "pt": "máquina",
@@ -948,7 +948,7 @@
       "en": "I have"
     },
     "peur": {
-      "pt": "temer",
+      "pt": "medo",
       "en": "fear"
     },
     "d'être": {
@@ -1000,23 +1000,23 @@
       "en": "there was"
     },
     "qu'une": {
-      "pt": "Aquele",
-      "en": "that one"
+      "pt": "que uma",
+      "en": "that a"
     },
     "arrivée": {
       "pt": "chegada",
       "en": "arrival"
     },
     "qu'un": {
-      "pt": "Aquele",
-      "en": "that one"
+      "pt": "que um",
+      "en": "that a"
     },
     "endroit": {
       "pt": "lugar",
       "en": "place"
     },
     "seule": {
-      "pt": "sozinho",
+      "pt": "sozinha",
       "en": "alone"
     },
     "route": {
@@ -1056,8 +1056,8 @@
       "en": "head"
     },
     "son": {
-      "pt": "dela",
-      "en": "her"
+      "pt": "seu",
+      "en": "his"
     },
     "téléphone": {
       "pt": "telefone",
@@ -1144,7 +1144,7 @@
       "en": "was learning"
     },
     "des": {
-      "pt": "do",
+      "pt": "dos",
       "en": "of the"
     },
     "beaux": {
@@ -1160,7 +1160,7 @@
       "en": "For"
     },
     "mieux": {
-      "pt": "melhorar",
+      "pt": "melhor",
       "en": "better"
     },
     "démarrer": {
@@ -1176,8 +1176,8 @@
       "en": "go"
     },
     "est": {
-      "pt": "Leste",
-      "en": "East"
+      "pt": "é",
+      "en": "is"
     },
     "finirait": {
       "pt": "acabaria",
@@ -1212,8 +1212,8 @@
       "en": "money"
     },
     "fait": {
-      "pt": "fazer",
-      "en": "do"
+      "pt": "faz",
+      "en": "does"
     },
     "bonheur": {
       "pt": "felicidade",
@@ -1240,7 +1240,7 @@
       "en": "bombs"
     },
     "belle": {
-      "pt": "lindo",
+      "pt": "linda",
       "en": "beautiful"
     },
     "quand": {

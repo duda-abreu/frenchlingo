@@ -144,15 +144,15 @@
   ],
   "vocabulario": {
     "les": {
-      "pt": "O",
-      "en": "THE"
+      "pt": "os",
+      "en": "the"
     },
     "rêves": {
       "pt": "sonhos",
       "en": "dreams"
     },
     "des": {
-      "pt": "do",
+      "pt": "dos",
       "en": "of the"
     },
     "amoureux": {
@@ -192,8 +192,8 @@
       "en": "of"
     },
     "la": {
-      "pt": "lá",
-      "en": "there"
+      "pt": "a",
+      "en": "the"
     },
     "joie": {
       "pt": "alegria",
@@ -204,8 +204,8 @@
       "en": "Or"
     },
     "bien": {
-      "pt": "BOM",
-      "en": "GOOD"
+      "pt": "bem",
+      "en": "well"
     },
     "du": {
       "pt": "de",
@@ -296,8 +296,8 @@
       "en": "hope"
     },
     "est": {
-      "pt": "Leste",
-      "en": "East"
+      "pt": "é",
+      "en": "is"
     },
     "un": {
       "pt": "UM",
@@ -320,8 +320,8 @@
       "en": "consumes"
     },
     "à": {
-      "pt": "tem",
-      "en": "has"
+      "pt": "a",
+      "en": "to"
     },
     "sauter": {
       "pt": "pular",
@@ -368,8 +368,8 @@
       "en": "bitter"
     },
     "ne": {
-      "pt": "nascer",
-      "en": "born"
+      "pt": "não",
+      "en": "not"
     },
     "réussir": {
       "pt": "ter sucesso",
@@ -384,7 +384,7 @@
       "en": "we"
     },
     "me": {
-      "pt": "meu",
+      "pt": "me",
       "en": "me"
     },
     "dira": {
@@ -404,8 +404,8 @@
       "en": "stars"
     },
     "ça": {
-      "pt": "Que",
-      "en": "That"
+      "pt": "isso",
+      "en": "that"
     },
     "pas": {
       "pt": "não",
@@ -416,8 +416,8 @@
       "en": "For"
     },
     "moi": {
-      "pt": "Meu",
-      "en": "Me"
+      "pt": "eu",
+      "en": "me"
     },
     "laissez-moi": {
       "pt": "deixe-me",
@@ -500,7 +500,7 @@
       "en": "table"
     },
     "ma": {
-      "pt": "meu",
+      "pt": "minha",
       "en": "my"
     },
     "nouvelle": {
@@ -524,7 +524,7 @@
       "en": "fate"
     },
     "une": {
-      "pt": "um",
+      "pt": "uma",
       "en": "a"
     },
     "cacher": {

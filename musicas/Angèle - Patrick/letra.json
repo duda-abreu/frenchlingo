@@ -440,12 +440,12 @@
       "en": "women"
     },
     "qu'elle": {
-      "pt": "o que",
-      "en": "what"
+      "pt": "que ela",
+      "en": "that she"
     },
     "son": {
-      "pt": "dela",
-      "en": "her"
+      "pt": "seu",
+      "en": "his"
     },
     "amant": {
       "pt": "amante",
@@ -572,8 +572,8 @@
       "en": "hate"
     },
     "à": {
-      "pt": "tem",
-      "en": "has"
+      "pt": "a",
+      "en": "to"
     },
     "prix": {
       "pt": "preço",
@@ -596,7 +596,7 @@
       "en": "of"
     },
     "façon": {
-      "pt": "caminho",
+      "pt": "maneira",
       "en": "way"
     },
     "changement": {
@@ -652,8 +652,8 @@
       "en": "will understand"
     },
     "est": {
-      "pt": "Leste",
-      "en": "East"
+      "pt": "é",
+      "en": "is"
     },
     "complot": {
       "pt": "conspiração",
@@ -664,7 +664,7 @@
       "en": "it was"
     },
     "mieux": {
-      "pt": "melhorar",
+      "pt": "melhor",
       "en": "better"
     },
     "avant": {
@@ -680,20 +680,20 @@
       "en": "reason"
     },
     "ne": {
-      "pt": "nascer",
-      "en": "born"
+      "pt": "não",
+      "en": "not"
     },
     "s'en": {
       "pt": "vá embora",
       "en": "go away"
     },
     "fait": {
-      "pt": "fazer",
-      "en": "do"
+      "pt": "faz",
+      "en": "does"
     },
     "y": {
-      "pt": "sim",
-      "en": "y"
+      "pt": "lá",
+      "en": "there"
     },
     "va": {
       "pt": "ir",
@@ -712,8 +712,8 @@
       "en": "leaves"
     },
     "la": {
-      "pt": "lá",
-      "en": "there"
+      "pt": "a",
+      "en": "the"
     },
     "maison": {
       "pt": "Casa",
@@ -768,8 +768,8 @@
       "en": "drop"
     },
     "les": {
-      "pt": "O",
-      "en": "THE"
+      "pt": "os",
+      "en": "the"
     },
     "armes": {
       "pt": "armas",
@@ -804,7 +804,7 @@
       "en": "complicated"
     },
     "une": {
-      "pt": "um",
+      "pt": "uma",
       "en": "a"
     },
     "fois": {
@@ -832,7 +832,7 @@
       "en": "all"
     },
     "des": {
-      "pt": "do",
+      "pt": "dos",
       "en": "of the"
     },
     "moutons": {
@@ -884,8 +884,8 @@
       "en": "that"
     },
     "même": {
-      "pt": "até",
-      "en": "even"
+      "pt": "mesmo",
+      "en": "same"
     },
     "s'il": {
       "pt": "se ele",
@@ -920,12 +920,12 @@
       "en": "wrong"
     },
     "faire": {
-      "pt": "PENDÊNCIA",
-      "en": "TO DO"
+      "pt": "fazer",
+      "en": "to do"
     },
     "ça": {
-      "pt": "Que",
-      "en": "That"
+      "pt": "isso",
+      "en": "that"
     },
     "trouve": {
       "pt": "encontrar",

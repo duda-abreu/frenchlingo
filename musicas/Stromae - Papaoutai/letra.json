@@ -532,8 +532,8 @@
       "en": "will know"
     },
     "où": {
-      "pt": "Ou",
-      "en": "Or"
+      "pt": "onde",
+      "en": "where"
     },
     "vais": {
       "pt": "ir",
@@ -560,8 +560,8 @@
       "en": "look for"
     },
     "bien": {
-      "pt": "BOM",
-      "en": "GOOD"
+      "pt": "bem",
+      "en": "well"
     },
     "on": {
       "pt": "nós",
@@ -608,7 +608,7 @@
       "en": "far"
     },
     "part": {
-      "pt": "folhas",
+      "pt": "parte",
       "en": "leaves"
     },
     "souvent": {
@@ -624,7 +624,7 @@
       "en": "It is"
     },
     "mieux": {
-      "pt": "melhorar",
+      "pt": "melhor",
       "en": "better"
     },
     "qu'être": {
@@ -648,8 +648,8 @@
       "en": "TRUE"
     },
     "est": {
-      "pt": "Leste",
-      "en": "East"
+      "pt": "é",
+      "en": "is"
     },
     "ton": {
       "pt": "seu",
@@ -668,8 +668,8 @@
       "en": "without"
     },
     "même": {
-      "pt": "até",
-      "en": "even"
+      "pt": "mesmo",
+      "en": "same"
     },
     "devoir": {
       "pt": "obrigação",
@@ -696,8 +696,8 @@
       "en": "Who"
     },
     "ne": {
-      "pt": "nascer",
-      "en": "born"
+      "pt": "não",
+      "en": "not"
     },
     "va": {
       "pt": "ir",
@@ -720,20 +720,20 @@
       "en": "hidden"
     },
     "ça": {
-      "pt": "Que",
-      "en": "That"
+      "pt": "isso",
+      "en": "that"
     },
     "doit": {
       "pt": "deve",
       "en": "must"
     },
     "faire": {
-      "pt": "PENDÊNCIA",
-      "en": "TO DO"
+      "pt": "fazer",
+      "en": "to do"
     },
     "au": {
-      "pt": "No",
-      "en": "At"
+      "pt": "ao",
+      "en": "to the"
     },
     "moins": {
       "pt": "menos",
@@ -768,8 +768,8 @@
       "en": "hey"
     },
     "t'es": {
-      "pt": "seu",
-      "en": "your"
+      "pt": "você é",
+      "en": "you are"
     },
     "papaoutai": {
       "pt": "papaoutai",
@@ -784,8 +784,8 @@
       "en": "that we"
     },
     "y": {
-      "pt": "sim",
-      "en": "y"
+      "pt": "lá",
+      "en": "there"
     },
     "croie": {
       "pt": "acreditar",
@@ -840,8 +840,8 @@
       "en": "of a"
     },
     "à": {
-      "pt": "tem",
-      "en": "has"
+      "pt": "a",
+      "en": "to"
     },
     "disparu": {
       "pt": "",
@@ -860,7 +860,7 @@
       "en": "admirable"
     },
     "des": {
-      "pt": "do",
+      "pt": "dos",
       "en": "of the"
     },
     "géniteurs": {
@@ -912,8 +912,8 @@
       "en": "how"
     },
     "fait": {
-      "pt": "fazer",
-      "en": "do"
+      "pt": "faz",
+      "en": "does"
     },
     "bébés": {
       "pt": "bebês",

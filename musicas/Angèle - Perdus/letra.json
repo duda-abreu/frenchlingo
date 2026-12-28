@@ -330,8 +330,8 @@
       "en": "And"
     },
     "moi": {
-      "pt": "Meu",
-      "en": "Me"
+      "pt": "eu",
+      "en": "me"
     },
     "loin": {
       "pt": "distante",
@@ -342,11 +342,11 @@
       "en": "We"
     },
     "où": {
-      "pt": "Ou",
-      "en": "Or"
+      "pt": "onde",
+      "en": "where"
     },
     "ni": {
-      "pt": "nenhum",
+      "pt": "nem",
       "en": "neither"
     },
     "l'un": {
@@ -382,8 +382,8 @@
       "en": "had"
     },
     "à": {
-      "pt": "tem",
-      "en": "has"
+      "pt": "a",
+      "en": "to"
     },
     "rester": {
       "pt": "ficar",
@@ -394,8 +394,8 @@
       "en": "proud"
     },
     "ne": {
-      "pt": "nascer",
-      "en": "born"
+      "pt": "não",
+      "en": "not"
     },
     "l'a": {
       "pt": "lá",
@@ -426,7 +426,7 @@
       "en": "lost"
     },
     "peur": {
-      "pt": "temer",
+      "pt": "medo",
       "en": "fear"
     },
     "du": {
@@ -530,8 +530,8 @@
       "en": "take"
     },
     "la": {
-      "pt": "lá",
-      "en": "there"
+      "pt": "a",
+      "en": "the"
     },
     "mesure": {
       "pt": "medir",
@@ -578,16 +578,16 @@
       "en": "take"
     },
     "bien": {
-      "pt": "BOM",
-      "en": "GOOD"
+      "pt": "bem",
+      "en": "well"
     },
     "plaisir": {
       "pt": "prazer",
       "en": "pleasure"
     },
     "même": {
-      "pt": "até",
-      "en": "even"
+      "pt": "mesmo",
+      "en": "same"
     },
     "si": {
       "pt": "se",
@@ -598,7 +598,7 @@
       "en": "lose"
     },
     "ma": {
-      "pt": "meu",
+      "pt": "minha",
       "en": "my"
     },
     "liberté": {
@@ -626,8 +626,8 @@
       "en": "success"
     },
     "les": {
-      "pt": "O",
-      "en": "THE"
+      "pt": "os",
+      "en": "the"
     },
     "autres": {
       "pt": "outros",
@@ -654,11 +654,11 @@
       "en": "become"
     },
     "ça": {
-      "pt": "Que",
-      "en": "That"
+      "pt": "isso",
+      "en": "that"
     },
     "me": {
-      "pt": "meu",
+      "pt": "me",
       "en": "me"
     },
     "manque": {

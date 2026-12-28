@@ -338,15 +338,15 @@
       "en": "that"
     },
     "ça": {
-      "pt": "Que",
-      "en": "That"
+      "pt": "isso",
+      "en": "that"
     },
     "reste": {
       "pt": "ficar",
       "en": "stay"
     },
     "une": {
-      "pt": "um",
+      "pt": "uma",
       "en": "a"
     },
     "quête": {
@@ -358,8 +358,8 @@
       "en": "I'm waiting"
     },
     "la": {
-      "pt": "lá",
-      "en": "there"
+      "pt": "a",
+      "en": "the"
     },
     "défaite": {
       "pt": "derrota",
@@ -382,7 +382,7 @@
       "en": "I'm writing to you"
     },
     "toutes": {
-      "pt": "todos",
+      "pt": "todas",
       "en": "all"
     },
     "ces": {
@@ -466,7 +466,7 @@
       "en": "lose"
     },
     "me": {
-      "pt": "meu",
+      "pt": "me",
       "en": "me"
     },
     "then": {
@@ -478,8 +478,8 @@
       "en": "love"
     },
     "as": {
-      "pt": "ás",
-      "en": "ace"
+      "pt": "tem",
+      "en": "have"
     },
     "hell": {
       "pt": "inferno",
@@ -538,8 +538,8 @@
       "en": "love me"
     },
     "moi": {
-      "pt": "Meu",
-      "en": "Me"
+      "pt": "eu",
+      "en": "me"
     },
     "j'ai": {
       "pt": "Eu tenho",
@@ -574,8 +574,8 @@
       "en": "do"
     },
     "don't": {
-      "pt": "dos quais",
-      "en": "of which"
+      "pt": "não",
+      "en": "don't"
     },
     "t'as": {
       "pt": "você tem",
@@ -646,8 +646,8 @@
       "en": "In"
     },
     "même": {
-      "pt": "até",
-      "en": "even"
+      "pt": "mesmo",
+      "en": "same"
     },
     "chambre": {
       "pt": "quarto",
@@ -694,8 +694,8 @@
       "en": "cross"
     },
     "the": {
-      "pt": "chá",
-      "en": "tea"
+      "pt": "o",
+      "en": "the"
     },
     "line": {
       "pt": "linha",
