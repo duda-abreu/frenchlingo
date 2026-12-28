@@ -324,7 +324,7 @@
   ],
   "vocabulario": {
     "ni": {
-      "pt": "nenhum",
+      "pt": "nem",
       "en": "neither"
     },
     "l'un": {
@@ -356,12 +356,12 @@
       "en": "will stay"
     },
     "moi": {
-      "pt": "Meu",
-      "en": "Me"
+      "pt": "eu",
+      "en": "me"
     },
     "t'es": {
-      "pt": "seu",
-      "en": "your"
+      "pt": "você é",
+      "en": "you are"
     },
     "de": {
       "pt": "de",
@@ -408,8 +408,8 @@
       "en": "man"
     },
     "bien": {
-      "pt": "BOM",
-      "en": "GOOD"
+      "pt": "bem",
+      "en": "well"
     },
     "tu": {
       "pt": "você",
@@ -432,8 +432,8 @@
       "en": "feminist"
     },
     "la": {
-      "pt": "lá",
-      "en": "there"
+      "pt": "a",
+      "en": "the"
     },
     "ferme": {
       "pt": "fazenda",
@@ -508,8 +508,8 @@
       "en": "following"
     },
     "au": {
-      "pt": "No",
-      "en": "At"
+      "pt": "ao",
+      "en": "to the"
     },
     "indécis": {
       "pt": "indeciso",
@@ -608,8 +608,8 @@
       "en": "Sir"
     },
     "ne": {
-      "pt": "nascer",
-      "en": "born"
+      "pt": "não",
+      "en": "not"
     },
     "prend": {
       "pt": "leva",
@@ -628,8 +628,8 @@
       "en": "is not"
     },
     "même": {
-      "pt": "até",
-      "en": "even"
+      "pt": "mesmo",
+      "en": "same"
     },
     "vu": {
       "pt": "visto",
@@ -640,8 +640,8 @@
       "en": "that"
     },
     "n'a": {
-      "pt": "n / D",
-      "en": "n / A"
+      "pt": "não tem",
+      "en": "has not"
     },
     "racines": {
       "pt": "raízes",
@@ -668,16 +668,16 @@
       "en": "Aryan"
     },
     "est": {
-      "pt": "Leste",
-      "en": "East"
+      "pt": "é",
+      "en": "is"
     },
     "mieux": {
-      "pt": "melhorar",
+      "pt": "melhor",
       "en": "better"
     },
     "ça": {
-      "pt": "Que",
-      "en": "That"
+      "pt": "isso",
+      "en": "that"
     },
     "bah": {
       "pt": "Bem",
@@ -688,24 +688,24 @@
       "en": "serves"
     },
     "à": {
-      "pt": "tem",
-      "en": "has"
+      "pt": "a",
+      "en": "to"
     },
     "vaut": {
       "pt": "valor",
       "en": "worth"
     },
     "faire": {
-      "pt": "PENDÊNCIA",
-      "en": "TO DO"
+      "pt": "fazer",
+      "en": "to do"
     },
     "mal": {
       "pt": "errado",
       "en": "wrong"
     },
     "les": {
-      "pt": "O",
-      "en": "THE"
+      "pt": "os",
+      "en": "the"
     },
     "mains": {
       "pt": "mãos",
@@ -756,8 +756,8 @@
       "en": "high"
     },
     "son": {
-      "pt": "dela",
-      "en": "her"
+      "pt": "seu",
+      "en": "his"
     },
     "d'balle": {
       "pt": "bola",

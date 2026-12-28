@@ -392,8 +392,8 @@
       "en": "Or"
     },
     "bien": {
-      "pt": "BOM",
-      "en": "GOOD"
+      "pt": "bem",
+      "en": "well"
     },
     "l'avoir": {
       "pt": "tenha isso",
@@ -404,8 +404,8 @@
       "en": "person"
     },
     "n'a": {
-      "pt": "n / D",
-      "en": "n / A"
+      "pt": "não tem",
+      "en": "has not"
     },
     "jamais": {
       "pt": "Nunca",
@@ -424,8 +424,8 @@
       "en": "Yet"
     },
     "ne": {
-      "pt": "nascer",
-      "en": "born"
+      "pt": "não",
+      "en": "not"
     },
     "rien": {
       "pt": "Nada",
@@ -484,7 +484,7 @@
       "en": "but"
     },
     "une": {
-      "pt": "um",
+      "pt": "uma",
       "en": "a"
     },
     "chose": {
@@ -492,12 +492,12 @@
       "en": "thing"
     },
     "à": {
-      "pt": "tem",
-      "en": "has"
+      "pt": "a",
+      "en": "to"
     },
     "la": {
-      "pt": "lá",
-      "en": "there"
+      "pt": "a",
+      "en": "the"
     },
     "fois": {
       "pt": "vezes",
@@ -524,8 +524,8 @@
       "en": "count"
     },
     "les": {
-      "pt": "O",
-      "en": "THE"
+      "pt": "os",
+      "en": "the"
     },
     "étoiles": {
       "pt": "estrelas",
@@ -556,8 +556,8 @@
       "en": "pass"
     },
     "ça": {
-      "pt": "Que",
-      "en": "That"
+      "pt": "isso",
+      "en": "that"
     },
     "donne": {
       "pt": "dado",
@@ -608,8 +608,8 @@
       "en": "lucidity"
     },
     "même": {
-      "pt": "até",
-      "en": "even"
+      "pt": "mesmo",
+      "en": "same"
     },
     "ce": {
       "pt": "Esse",
@@ -644,8 +644,8 @@
       "en": "alone"
     },
     "t'es": {
-      "pt": "seu",
-      "en": "your"
+      "pt": "você é",
+      "en": "you are"
     },
     "fatigué": {
       "pt": "fadiga",
@@ -668,16 +668,16 @@
       "en": "Oh"
     },
     "où": {
-      "pt": "Ou",
-      "en": "Or"
+      "pt": "onde",
+      "en": "where"
     },
     "tu": {
       "pt": "você",
       "en": "you"
     },
     "as": {
-      "pt": "ás",
-      "en": "ace"
+      "pt": "tem",
+      "en": "have"
     },
     "mal": {
       "pt": "errado",
@@ -716,7 +716,7 @@
       "en": "what do you have"
     },
     "peur": {
-      "pt": "temer",
+      "pt": "medo",
       "en": "fear"
     },
     "futur": {
@@ -800,8 +800,8 @@
       "en": "listen"
     },
     "son": {
-      "pt": "dela",
-      "en": "her"
+      "pt": "seu",
+      "en": "his"
     },
     "instinct": {
       "pt": "instinto",
@@ -820,8 +820,8 @@
       "en": "manifest"
     },
     "au": {
-      "pt": "No",
-      "en": "At"
+      "pt": "ao",
+      "en": "to the"
     },
     "destin": {
       "pt": "destino",

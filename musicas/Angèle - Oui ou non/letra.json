@@ -366,7 +366,7 @@
   ],
   "vocabulario": {
     "ma": {
-      "pt": "meu",
+      "pt": "minha",
       "en": "my"
     },
     "journée": {
@@ -374,19 +374,19 @@
       "en": "daytime"
     },
     "est": {
-      "pt": "Leste",
-      "en": "East"
+      "pt": "é",
+      "en": "is"
     },
     "passée": {
       "pt": "passado",
       "en": "past"
     },
     "à": {
-      "pt": "tem",
-      "en": "has"
+      "pt": "a",
+      "en": "to"
     },
     "une": {
-      "pt": "um",
+      "pt": "uma",
       "en": "a"
     },
     "de": {
@@ -442,8 +442,8 @@
       "en": "oh"
     },
     "ça": {
-      "pt": "Que",
-      "en": "That"
+      "pt": "isso",
+      "en": "that"
     },
     "je": {
       "pt": "EU",
@@ -482,19 +482,19 @@
       "en": "than to"
     },
     "moi": {
-      "pt": "Meu",
-      "en": "Me"
+      "pt": "eu",
+      "en": "me"
     },
     "j'voulais": {
       "pt": "eu queria",
       "en": "I wanted"
     },
     "faire": {
-      "pt": "PENDÊNCIA",
-      "en": "TO DO"
+      "pt": "fazer",
+      "en": "to do"
     },
     "des": {
-      "pt": "do",
+      "pt": "dos",
       "en": "of the"
     },
     "stories": {
@@ -518,7 +518,7 @@
       "en": "I know"
     },
     "te": {
-      "pt": "você",
+      "pt": "te",
       "en": "you"
     },
     "dire": {
@@ -606,8 +606,8 @@
       "en": "but"
     },
     "au": {
-      "pt": "No",
-      "en": "At"
+      "pt": "ao",
+      "en": "to the"
     },
     "plus": {
       "pt": "mais",
@@ -618,8 +618,8 @@
       "en": "laugh"
     },
     "j'te": {
-      "pt": "EU",
-      "en": "I"
+      "pt": "eu te",
+      "en": "I you"
     },
     "donne": {
       "pt": "dado",
@@ -646,8 +646,8 @@
       "en": "Or"
     },
     "bien": {
-      "pt": "BOM",
-      "en": "GOOD"
+      "pt": "bem",
+      "en": "well"
     },
     "hier": {
       "pt": "ontem",
@@ -658,7 +658,7 @@
       "en": "you"
     },
     "me": {
-      "pt": "meu",
+      "pt": "me",
       "en": "me"
     },
     "voulais": {
@@ -742,27 +742,27 @@
       "en": "Short"
     },
     "la": {
-      "pt": "lá",
-      "en": "there"
+      "pt": "a",
+      "en": "the"
     },
     "nuit": {
       "pt": "noite",
       "en": "night"
     },
     "n'a": {
-      "pt": "n / D",
-      "en": "n / A"
+      "pt": "não tem",
+      "en": "has not"
     },
     "duré": {
       "pt": "duro",
       "en": "hard"
     },
     "qu'une": {
-      "pt": "Aquele",
-      "en": "that one"
+      "pt": "que uma",
+      "en": "that a"
     },
     "seule": {
-      "pt": "sozinho",
+      "pt": "sozinha",
       "en": "alone"
     },
     "soirée": {
@@ -830,8 +830,8 @@
       "en": "others"
     },
     "même": {
-      "pt": "até",
-      "en": "even"
+      "pt": "mesmo",
+      "en": "same"
     },
     "eux": {
       "pt": "eles",
@@ -858,8 +858,8 @@
       "en": "dawn"
     },
     "j'me": {
-      "pt": "EU",
-      "en": "I"
+      "pt": "eu me",
+      "en": "I myself"
     },
     "mens": {
       "pt": "masculino",
@@ -894,7 +894,7 @@
       "en": "am"
     },
     "belle": {
-      "pt": "lindo",
+      "pt": "linda",
       "en": "beautiful"
     },
     "finalement": {

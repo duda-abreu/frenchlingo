@@ -6,4 +6,5 @@ debug_*.log
 progresso_defi.json
 progresso_defi.tmp
 progresso_palavras.json
+cache_audio/
 *.json.tmp

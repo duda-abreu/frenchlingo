@@ -314,16 +314,17 @@
       && distancia(recebida, certa) <= 1;
   }
 
+  // Mesmas palavras, na mesma ordem; só passam poucas letras trocadas em palavras longas.
+  function soErrosDeDigitacao(recebidas, certas) {
+    if (recebidas.length !== certas.length) return false;
+    const diferentes = certas.map((palavra, i) => [recebidas[i], palavra]).filter(([r, c]) => r !== c);
+    return diferentes.length <= Math.max(1, Math.floor(certas.join(" ").length * 0.07))
+      && diferentes.every(([r, c]) => erroDeDigitacao(r, c));
+  }
+
   function respostaAceita(resposta, respostas) {
     const recebidas = normalizar(resposta).split(" ");
-    return respostas.some((esperada) => {
-      const certa = normalizar(esperada);
-      const certas = certa.split(" ");
-      if (recebidas.length !== certas.length) return false;
-      const diferentes = certas.map((palavra, i) => [recebidas[i], palavra]).filter(([r, c]) => r !== c);
-      return diferentes.length <= Math.max(1, Math.floor(certa.length * 0.07))
-        && diferentes.every(([r, c]) => erroDeDigitacao(r, c));
-    });
+    return respostas.some((esperada) => soErrosDeDigitacao(recebidas, normalizar(esperada).split(" ")));
   }
 
   function marcarConcluida() {
@@ -461,6 +462,7 @@
   }
 
   window.fecharCursoDefi = fecharCurso;
+  window.soErrosDeDigitacao = soErrosDeDigitacao; // app.js usa a mesma regra no ditado e na tradução
   el.abrir.addEventListener("click", abrirCurso);
   el.fechar.addEventListener("click", fecharCurso);
   el.conferir.addEventListener("click", conferir);

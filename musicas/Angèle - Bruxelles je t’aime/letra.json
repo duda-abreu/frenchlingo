@@ -346,16 +346,16 @@
       "en": "we"
     },
     "n'a": {
-      "pt": "n / D",
-      "en": "n / A"
+      "pt": "não tem",
+      "en": "has not"
     },
     "pas": {
       "pt": "não",
       "en": "not"
     },
     "les": {
-      "pt": "O",
-      "en": "THE"
+      "pt": "os",
+      "en": "the"
     },
     "tours": {
       "pt": "torres",
@@ -406,12 +406,12 @@
       "en": "beaubourg"
     },
     "ni": {
-      "pt": "nenhum",
+      "pt": "nem",
       "en": "neither"
     },
     "la": {
-      "pt": "lá",
-      "en": "there"
+      "pt": "a",
+      "en": "the"
     },
     "seine": {
       "pt": "Sena",
@@ -482,7 +482,7 @@
       "en": "will cover"
     },
     "une": {
-      "pt": "um",
+      "pt": "uma",
       "en": "a"
     },
     "tempête": {
@@ -502,7 +502,7 @@
       "en": "with"
     },
     "des": {
-      "pt": "do",
+      "pt": "dos",
       "en": "of the"
     },
     "bières": {
@@ -546,11 +546,11 @@
       "en": "lack"
     },
     "t'es": {
-      "pt": "seu",
-      "en": "your"
+      "pt": "você é",
+      "en": "you are"
     },
     "ma": {
-      "pt": "meu",
+      "pt": "minha",
       "en": "my"
     },
     "préférée": {
@@ -562,7 +562,7 @@
       "en": "more"
     },
     "belle": {
-      "pt": "lindo",
+      "pt": "linda",
       "en": "beautiful"
     },
     "oui": {
@@ -594,8 +594,8 @@
       "en": "at the house of"
     },
     "moi": {
-      "pt": "Meu",
-      "en": "Me"
+      "pt": "eu",
+      "en": "me"
     },
     "gris": {
       "pt": "cinza",
@@ -606,7 +606,7 @@
       "en": "rain"
     },
     "me": {
-      "pt": "meu",
+      "pt": "me",
       "en": "me"
     },
     "manquent": {
@@ -618,11 +618,11 @@
       "en": "go"
     },
     "mieux": {
-      "pt": "melhorar",
+      "pt": "melhor",
       "en": "better"
     },
     "te": {
-      "pt": "você",
+      "pt": "te",
       "en": "you"
     },
     "vois": {
@@ -642,8 +642,8 @@
       "en": "beautiful"
     },
     "ne": {
-      "pt": "nascer",
-      "en": "born"
+      "pt": "não",
+      "en": "not"
     },
     "pense": {
       "pt": "pensar",
@@ -674,7 +674,7 @@
       "en": "long"
     },
     "toutes": {
-      "pt": "todos",
+      "pt": "todas",
       "en": "all"
     },
     "histoires": {
@@ -706,8 +706,8 @@
       "en": "the attitude"
     },
     "même": {
-      "pt": "até",
-      "en": "even"
+      "pt": "mesmo",
+      "en": "same"
     },
     "si": {
       "pt": "se",
@@ -750,8 +750,8 @@
       "en": "laeken"
     },
     "à": {
-      "pt": "tem",
-      "en": "has"
+      "pt": "a",
+      "en": "to"
     },
     "qui": {
       "pt": "Quem",
@@ -766,8 +766,8 @@
       "en": "name"
     },
     "j'te": {
-      "pt": "EU",
-      "en": "I"
+      "pt": "eu te",
+      "en": "I you"
     },
     "un": {
       "pt": "UM",
@@ -818,8 +818,8 @@
       "en": "All"
     },
     "ça": {
-      "pt": "Que",
-      "en": "That"
+      "pt": "isso",
+      "en": "that"
     },
     "pour": {
       "pt": "Para",

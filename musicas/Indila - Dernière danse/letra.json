@@ -256,7 +256,7 @@
       "en": "Oh"
     },
     "ma": {
-      "pt": "meu",
+      "pt": "minha",
       "en": "my"
     },
     "douce": {
@@ -288,16 +288,16 @@
       "en": "I"
     },
     "ne": {
-      "pt": "nascer",
-      "en": "born"
+      "pt": "não",
+      "en": "not"
     },
     "suis": {
       "pt": "sou",
       "en": "am"
     },
     "qu'un": {
-      "pt": "Aquele",
-      "en": "that one"
+      "pt": "que um",
+      "en": "that a"
     },
     "être": {
       "pt": "ser",
@@ -320,7 +320,7 @@
       "en": "A"
     },
     "peu": {
-      "pt": "pequeno",
+      "pt": "pouco",
       "en": "little"
     },
     "paro": {
@@ -332,7 +332,7 @@
       "en": "wanders"
     },
     "seule": {
-      "pt": "sozinho",
+      "pt": "sozinha",
       "en": "alone"
     },
     "dans": {
@@ -348,7 +348,7 @@
       "en": "metro"
     },
     "une": {
-      "pt": "um",
+      "pt": "uma",
       "en": "a"
     },
     "dernière": {
@@ -408,8 +408,8 @@
       "en": "day"
     },
     "la": {
-      "pt": "lá",
-      "en": "there"
+      "pt": "a",
+      "en": "the"
     },
     "nuit": {
       "pt": "noite",
@@ -460,7 +460,7 @@
       "en": "I have"
     },
     "peur": {
-      "pt": "temer",
+      "pt": "medo",
       "en": "fear"
     },
     "est-ce": {
@@ -496,8 +496,8 @@
       "en": "fly away"
     },
     "vole": {
-      "pt": "roubado",
-      "en": "stolen"
+      "pt": "voa",
+      "en": "flies"
     },
     "d'espérance": {
       "pt": "de esperança",
@@ -568,7 +568,7 @@
       "en": "sense"
     },
     "cette": {
-      "pt": "esse",
+      "pt": "essa",
       "en": "this"
     },
     "dont": {
@@ -580,12 +580,12 @@
       "en": "paid"
     },
     "toutes": {
-      "pt": "todos",
+      "pt": "todas",
       "en": "all"
     },
     "les": {
-      "pt": "O",
-      "en": "THE"
+      "pt": "os",
+      "en": "the"
     },
     "offenses": {
       "pt": "ofensas",
@@ -604,8 +604,8 @@
       "en": "heart"
     },
     "est": {
-      "pt": "Leste",
-      "en": "East"
+      "pt": "é",
+      "en": "is"
     },
     "enfant": {
       "pt": "criança",

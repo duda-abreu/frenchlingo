@@ -45,9 +45,13 @@ def carregar_curso():
     return curso
 
 
-if __name__ == "__main__":
+def gerar_dados_do_site():
     curso = carregar_curso()
     conteudo = "// Gerado por python curso_defi.py.\nwindow.CURSO_DEFI = "
     conteudo += json.dumps(curso, ensure_ascii=False, separators=(",", ":")) + ";\n"
     (RAIZ / "docs" / "defi-data.js").write_text(conteudo, encoding="utf-8")
     print(f"{len(curso)} unidades, {sum(len(u['atividades']) for u in curso)} atividades")
+
+
+if __name__ == "__main__":
+    gerar_dados_do_site()

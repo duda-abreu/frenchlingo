@@ -320,16 +320,16 @@
       "en": "knows"
     },
     "bien": {
-      "pt": "BOM",
-      "en": "GOOD"
+      "pt": "bem",
+      "en": "well"
     },
     "t'as": {
       "pt": "você tem",
       "en": "you have"
     },
     "même": {
-      "pt": "até",
-      "en": "even"
+      "pt": "mesmo",
+      "en": "same"
     },
     "voulu": {
       "pt": "desejado",
@@ -340,7 +340,7 @@
       "en": "do you"
     },
     "ma": {
-      "pt": "meu",
+      "pt": "minha",
       "en": "my"
     },
     "mère": {
@@ -384,8 +384,8 @@
       "en": "lung"
     },
     "à": {
-      "pt": "tem",
-      "en": "has"
+      "pt": "a",
+      "en": "to"
     },
     "mon": {
       "pt": "Meu",
@@ -428,8 +428,8 @@
       "en": "Who"
     },
     "est": {
-      "pt": "Leste",
-      "en": "East"
+      "pt": "é",
+      "en": "is"
     },
     "le": {
       "pt": "O",
@@ -448,8 +448,8 @@
       "en": "love"
     },
     "les": {
-      "pt": "O",
-      "en": "THE"
+      "pt": "os",
+      "en": "the"
     },
     "petits": {
       "pt": "pequeno",
@@ -468,8 +468,8 @@
       "en": "Nothing"
     },
     "ne": {
-      "pt": "nascer",
-      "en": "born"
+      "pt": "não",
+      "en": "not"
     },
     "t'arrête": {
       "pt": "parar",
@@ -488,8 +488,8 @@
       "en": "of"
     },
     "faire": {
-      "pt": "PENDÊNCIA",
-      "en": "TO DO"
+      "pt": "fazer",
+      "en": "to do"
     },
     "ton": {
       "pt": "seu",
@@ -560,16 +560,16 @@
       "en": "is this"
     },
     "y": {
-      "pt": "sim",
-      "en": "y"
+      "pt": "lá",
+      "en": "there"
     },
     "penses": {
       "pt": "pensar",
       "en": "think"
     },
     "ça": {
-      "pt": "Que",
-      "en": "That"
+      "pt": "isso",
+      "en": "that"
     },
     "nous": {
       "pt": "Nós",
@@ -580,7 +580,7 @@
       "en": "will do"
     },
     "des": {
-      "pt": "do",
+      "pt": "dos",
       "en": "of the"
     }
   },

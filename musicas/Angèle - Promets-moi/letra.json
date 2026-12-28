@@ -302,8 +302,8 @@
       "en": "fallen"
     },
     "la": {
-      "pt": "lá",
-      "en": "there"
+      "pt": "a",
+      "en": "the"
     },
     "nuit": {
       "pt": "noite",
@@ -318,11 +318,11 @@
       "en": "will be"
     },
     "ma": {
-      "pt": "meu",
+      "pt": "minha",
       "en": "my"
     },
     "seule": {
-      "pt": "sozinho",
+      "pt": "sozinha",
       "en": "alone"
     },
     "amie": {
@@ -386,11 +386,11 @@
       "en": "I"
     },
     "ne": {
-      "pt": "nascer",
-      "en": "born"
+      "pt": "não",
+      "en": "not"
     },
     "te": {
-      "pt": "você",
+      "pt": "te",
       "en": "you"
     },
     "fais": {
@@ -402,7 +402,7 @@
       "en": "not"
     },
     "peur": {
-      "pt": "temer",
+      "pt": "medo",
       "en": "fear"
     },
     "tu": {
@@ -410,8 +410,8 @@
       "en": "you"
     },
     "as": {
-      "pt": "ás",
-      "en": "ace"
+      "pt": "tem",
+      "en": "have"
     },
     "pris": {
       "pt": "levado",
@@ -446,7 +446,7 @@
       "en": "feelings"
     },
     "me": {
-      "pt": "meu",
+      "pt": "me",
       "en": "me"
     },
     "fuis": {
@@ -458,7 +458,7 @@
       "en": "during"
     },
     "des": {
-      "pt": "do",
+      "pt": "dos",
       "en": "of the"
     },
     "heures": {
@@ -494,8 +494,8 @@
       "en": "will see again"
     },
     "les": {
-      "pt": "O",
-      "en": "THE"
+      "pt": "os",
+      "en": "the"
     },
     "arbres": {
       "pt": "árvores",
@@ -522,8 +522,8 @@
       "en": "say"
     },
     "moi": {
-      "pt": "Meu",
-      "en": "Me"
+      "pt": "eu",
+      "en": "me"
     },
     "si": {
       "pt": "se",
@@ -542,8 +542,8 @@
       "en": "do"
     },
     "à": {
-      "pt": "tem",
-      "en": "has"
+      "pt": "a",
+      "en": "to"
     },
     "l'idée": {
       "pt": "a ideia",

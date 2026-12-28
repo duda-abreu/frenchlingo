@@ -404,8 +404,8 @@
       "en": "goodbye"
     },
     "à": {
-      "pt": "tem",
-      "en": "has"
+      "pt": "a",
+      "en": "to"
     },
     "deux": {
       "pt": "dois",
@@ -416,7 +416,7 @@
       "en": "as"
     },
     "des": {
-      "pt": "do",
+      "pt": "dos",
       "en": "of the"
     },
     "amis": {
@@ -508,7 +508,7 @@
       "en": "trovare"
     },
     "te": {
-      "pt": "você",
+      "pt": "te",
       "en": "you"
     },
     "stavo": {
@@ -580,8 +580,8 @@
       "en": "know"
     },
     "la": {
-      "pt": "lá",
-      "en": "there"
+      "pt": "a",
+      "en": "the"
     },
     "tua": {
       "pt": "tua",
@@ -644,7 +644,7 @@
       "en": "senza"
     },
     "me": {
-      "pt": "meu",
+      "pt": "me",
       "en": "me"
     },
     "stai": {
@@ -724,7 +724,7 @@
       "en": "It is"
     },
     "ma": {
-      "pt": "meu",
+      "pt": "minha",
       "en": "my"
     },
     "faute": {
@@ -820,20 +820,20 @@
       "en": "loved it"
     },
     "toutes": {
-      "pt": "todos",
+      "pt": "todas",
       "en": "all"
     },
     "les": {
-      "pt": "O",
-      "en": "THE"
+      "pt": "os",
+      "en": "the"
     },
     "fois": {
       "pt": "vezes",
       "en": "times"
     },
     "où": {
-      "pt": "Ou",
-      "en": "Or"
+      "pt": "onde",
+      "en": "where"
     },
     "l'on": {
       "pt": "nós",

@@ -294,7 +294,7 @@
       "en": "A"
     },
     "peu": {
-      "pt": "pequeno",
+      "pt": "pouco",
       "en": "little"
     },
     "comme": {
@@ -314,7 +314,7 @@
       "en": "too much"
     },
     "belle": {
-      "pt": "lindo",
+      "pt": "linda",
       "en": "beautiful"
     },
     "ou": {
@@ -362,8 +362,8 @@
       "en": "Yeah"
     },
     "qu'elle": {
-      "pt": "o que",
-      "en": "what"
+      "pt": "que ela",
+      "en": "that she"
     },
     "belge": {
       "pt": "Belga",
@@ -378,8 +378,8 @@
       "en": "Romanian"
     },
     "même": {
-      "pt": "até",
-      "en": "even"
+      "pt": "mesmo",
+      "en": "same"
     },
     "si": {
       "pt": "se",

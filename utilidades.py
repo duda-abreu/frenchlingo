@@ -4,6 +4,7 @@ import shutil
 import unicodedata
 import urllib.parse
 import urllib.request
+from collections import Counter
 from pathlib import Path
 
 from mutagen.mp3 import MP3
@@ -48,6 +49,18 @@ def carregar_lista_de_musicas() -> list[dict]:
         })
 
     return lista_de_musicas
+
+
+def vocabulario_conhecido(musicas: list[dict]) -> dict:
+    """A tradução mais usada de cada palavra que já tem pt e en em alguma música."""
+    contagem = {}
+    for musica in musicas:
+        for palavra, entrada in musica["vocabulario"].items():
+            if entrada.get("pt") and entrada.get("en"):
+                contagem.setdefault(palavra, Counter())[(entrada["pt"], entrada["en"])] += 1
+    return {
+        palavra: dict(zip(("pt", "en"), opcoes.most_common(1)[0][0])) for palavra, opcoes in contagem.items()
+    }
 
 
 def salvar_json(caminho: str | Path, dados: dict) -> None:

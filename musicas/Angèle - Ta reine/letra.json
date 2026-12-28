@@ -264,8 +264,8 @@
       "en": "you"
     },
     "la": {
-      "pt": "lá",
-      "en": "there"
+      "pt": "a",
+      "en": "the"
     },
     "regardais": {
       "pt": "visto",
@@ -320,7 +320,7 @@
       "en": "give"
     },
     "une": {
-      "pt": "um",
+      "pt": "uma",
       "en": "a"
     },
     "chance": {
@@ -380,8 +380,8 @@
       "en": "would like"
     },
     "qu'elle": {
-      "pt": "o que",
-      "en": "what"
+      "pt": "que ela",
+      "en": "that she"
     },
     "soit": {
       "pt": "qualquer",
@@ -404,8 +404,8 @@
       "en": "evening"
     },
     "même": {
-      "pt": "até",
-      "en": "even"
+      "pt": "mesmo",
+      "en": "same"
     },
     "deux": {
       "pt": "dois",
@@ -432,8 +432,8 @@
       "en": "You"
     },
     "les": {
-      "pt": "O",
-      "en": "THE"
+      "pt": "os",
+      "en": "the"
     },
     "rois": {
       "pt": "reis",
@@ -452,7 +452,7 @@
       "en": "Who"
     },
     "te": {
-      "pt": "você",
+      "pt": "te",
       "en": "you"
     },
     "plaît": {
@@ -464,8 +464,8 @@
       "en": "was considering it"
     },
     "t'es": {
-      "pt": "seu",
-      "en": "your"
+      "pt": "você é",
+      "en": "you are"
     },
     "fille": {
       "pt": "garota",
@@ -496,8 +496,8 @@
       "en": "maybe"
     },
     "qu'un": {
-      "pt": "Aquele",
-      "en": "that one"
+      "pt": "que um",
+      "en": "that a"
     },
     "jour": {
       "pt": "dia",
@@ -516,8 +516,8 @@
       "en": "love"
     },
     "moi": {
-      "pt": "Meu",
-      "en": "Me"
+      "pt": "eu",
+      "en": "me"
     },
     "je": {
       "pt": "EU",
@@ -544,8 +544,8 @@
       "en": "Sometimes"
     },
     "bien": {
-      "pt": "BOM",
-      "en": "GOOD"
+      "pt": "bem",
+      "en": "well"
     },
     "se": {
       "pt": "se",
@@ -576,7 +576,7 @@
       "en": "A"
     },
     "peu": {
-      "pt": "pequeno",
+      "pt": "pouco",
       "en": "little"
     },
     "fort": {
@@ -592,8 +592,8 @@
       "en": "others"
     },
     "ne": {
-      "pt": "nascer",
-      "en": "born"
+      "pt": "não",
+      "en": "not"
     },
     "croient": {
       "pt": "acreditar",

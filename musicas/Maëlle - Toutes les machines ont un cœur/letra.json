@@ -380,12 +380,12 @@
       "en": "beat"
     },
     "toutes": {
-      "pt": "todos",
+      "pt": "todas",
       "en": "all"
     },
     "les": {
-      "pt": "O",
-      "en": "THE"
+      "pt": "os",
+      "en": "the"
     },
     "machines": {
       "pt": "máquinas",
@@ -444,15 +444,15 @@
       "en": "foreseen"
     },
     "ça": {
-      "pt": "Que",
-      "en": "That"
+      "pt": "isso",
+      "en": "that"
     },
     "d'avoir": {
       "pt": "ter",
       "en": "to have"
     },
     "des": {
-      "pt": "do",
+      "pt": "dos",
       "en": "of the"
     },
     "doigts": {
@@ -544,8 +544,8 @@
       "en": "color"
     },
     "ne": {
-      "pt": "nascer",
-      "en": "born"
+      "pt": "não",
+      "en": "not"
     },
     "sait": {
       "pt": "sabe",
@@ -576,8 +576,8 @@
       "en": "world"
     },
     "la": {
-      "pt": "lá",
-      "en": "there"
+      "pt": "a",
+      "en": "the"
     },
     "gueule": {
       "pt": "boca",
@@ -600,16 +600,16 @@
       "en": "him"
     },
     "fait": {
-      "pt": "fazer",
-      "en": "do"
+      "pt": "faz",
+      "en": "does"
     },
     "nous": {
       "pt": "Nós",
       "en": "We"
     },
     "moi": {
-      "pt": "Meu",
-      "en": "Me"
+      "pt": "eu",
+      "en": "me"
     },
     "bruit": {
       "pt": "barulho",
@@ -668,8 +668,8 @@
       "en": "that"
     },
     "est": {
-      "pt": "Leste",
-      "en": "East"
+      "pt": "é",
+      "en": "is"
     },
     "portable": {
       "pt": "portátil",
@@ -684,8 +684,8 @@
       "en": "say"
     },
     "à": {
-      "pt": "tem",
-      "en": "has"
+      "pt": "a",
+      "en": "to"
     },
     "quoi": {
       "pt": "O que",
@@ -704,12 +704,12 @@
       "en": "Nothing"
     },
     "mieux": {
-      "pt": "melhorar",
+      "pt": "melhor",
       "en": "better"
     },
     "faire": {
-      "pt": "PENDÊNCIA",
-      "en": "TO DO"
+      "pt": "fazer",
+      "en": "to do"
     },
     "sais-tu": {
       "pt": "você sabe",
@@ -748,8 +748,8 @@
       "en": "thousand"
     },
     "au": {
-      "pt": "No",
-      "en": "At"
+      "pt": "ao",
+      "en": "to the"
     },
     "bout": {
       "pt": "fim",
@@ -792,7 +792,7 @@
       "en": "My"
     },
     "me": {
-      "pt": "meu",
+      "pt": "me",
       "en": "me"
     },
     "bats": {

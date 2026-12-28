@@ -308,8 +308,8 @@
       "en": "at the house of"
     },
     "moi": {
-      "pt": "Meu",
-      "en": "Me"
+      "pt": "eu",
+      "en": "me"
     },
     "ces": {
       "pt": "esses",
@@ -360,7 +360,7 @@
       "en": "bic"
     },
     "des": {
-      "pt": "do",
+      "pt": "dos",
       "en": "of the"
     },
     "feuilles": {
@@ -368,8 +368,8 @@
       "en": "leaves"
     },
     "à": {
-      "pt": "tem",
-      "en": "has"
+      "pt": "a",
+      "en": "to"
     },
     "moitié": {
       "pt": "metade",
@@ -468,8 +468,8 @@
       "en": "vulgar"
     },
     "la": {
-      "pt": "lá",
-      "en": "there"
+      "pt": "a",
+      "en": "the"
     },
     "fois": {
       "pt": "vezes",
@@ -540,7 +540,7 @@
       "en": "things"
     },
     "peu": {
-      "pt": "pequeno",
+      "pt": "pouco",
       "en": "little"
     },
     "livres": {
@@ -600,8 +600,8 @@
       "en": "he"
     },
     "y": {
-      "pt": "sim",
-      "en": "y"
+      "pt": "lá",
+      "en": "there"
     },
     "a": {
       "pt": "tem",
@@ -708,11 +708,11 @@
       "en": "good"
     },
     "faire": {
-      "pt": "PENDÊNCIA",
-      "en": "TO DO"
+      "pt": "fazer",
+      "en": "to do"
     },
     "toutes": {
-      "pt": "todos",
+      "pt": "todas",
       "en": "all"
     },
     "imbéciles": {
@@ -720,8 +720,8 @@
       "en": "fools"
     },
     "bien": {
-      "pt": "BOM",
-      "en": "GOOD"
+      "pt": "bem",
+      "en": "well"
     },
     "cours": {
       "pt": "curso",
@@ -736,8 +736,8 @@
       "en": "It is"
     },
     "ça": {
-      "pt": "Que",
-      "en": "That"
+      "pt": "isso",
+      "en": "that"
     },
     "l'amour": {
       "pt": "amor",

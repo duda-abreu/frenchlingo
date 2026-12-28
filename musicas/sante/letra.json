@@ -282,8 +282,8 @@
   ],
   "vocabulario": {
     "à": {
-      "pt": "tem",
-      "en": "has"
+      "pt": "a",
+      "en": "to"
     },
     "ceux": {
       "pt": "aqueles",
@@ -358,8 +358,8 @@
       "en": "pick up"
     },
     "les": {
-      "pt": "O",
-      "en": "THE"
+      "pt": "os",
+      "en": "the"
     },
     "verres": {
       "pt": "copos",
@@ -378,7 +378,7 @@
       "en": "you take"
     },
     "des": {
-      "pt": "do",
+      "pt": "dos",
       "en": "of the"
     },
     "vestes": {
@@ -386,8 +386,8 @@
       "en": "jackets"
     },
     "au": {
-      "pt": "No",
-      "en": "At"
+      "pt": "ao",
+      "en": "to the"
     },
     "vestiaire": {
       "pt": "vestiário",
@@ -402,8 +402,8 @@
       "en": "stop"
     },
     "la": {
-      "pt": "lá",
-      "en": "there"
+      "pt": "a",
+      "en": "the"
     },
     "fête": {
       "pt": "festa",
@@ -430,8 +430,8 @@
       "en": "celebrated"
     },
     "ne": {
-      "pt": "nascer",
-      "en": "born"
+      "pt": "não",
+      "en": "not"
     },
     "célèbrent": {
       "pt": "comemorar",
@@ -442,7 +442,7 @@
       "en": "For"
     },
     "une": {
-      "pt": "um",
+      "pt": "uma",
       "en": "a"
     },
     "fois": {
@@ -494,7 +494,7 @@
       "en": "of all"
     },
     "façon": {
-      "pt": "caminho",
+      "pt": "maneira",
       "en": "way"
     },
     "elle": {
@@ -502,19 +502,19 @@
       "en": "She"
     },
     "est": {
-      "pt": "Leste",
-      "en": "East"
+      "pt": "é",
+      "en": "is"
     },
     "payée": {
       "pt": "pago",
       "en": "paid"
     },
     "faire": {
-      "pt": "PENDÊNCIA",
-      "en": "TO DO"
+      "pt": "fazer",
+      "en": "to do"
     },
     "ma": {
-      "pt": "meu",
+      "pt": "minha",
       "en": "my"
     },
     "mère": {
@@ -554,8 +554,8 @@
       "en": "can"
     },
     "y": {
-      "pt": "sim",
-      "en": "y"
+      "pt": "lá",
+      "en": "there"
     },
     "manger": {
       "pt": "comer",
@@ -650,8 +650,8 @@
       "en": "as"
     },
     "ça": {
-      "pt": "Que",
-      "en": "That"
+      "pt": "isso",
+      "en": "that"
     },
     "ta": {
       "pt": "seu",
@@ -678,7 +678,7 @@
       "en": "rub"
     },
     "mieux": {
-      "pt": "melhorar",
+      "pt": "melhor",
       "en": "better"
     },
     "vaut": {
@@ -710,11 +710,11 @@
       "en": "always"
     },
     "te": {
-      "pt": "você",
+      "pt": "te",
       "en": "you"
     },
     "me": {
-      "pt": "meu",
+      "pt": "me",
       "en": "me"
     },
     "respectes": {

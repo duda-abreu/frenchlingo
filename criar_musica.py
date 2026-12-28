@@ -5,7 +5,13 @@ import unicodedata
 from pathlib import Path
 
 from deep_translator import GoogleTranslator
-from utilidades import dividir_linha_em_palavras, normalizar_chave_de_palavra, salvar_json
+from utilidades import (
+    carregar_lista_de_musicas,
+    dividir_linha_em_palavras,
+    normalizar_chave_de_palavra,
+    salvar_json,
+    vocabulario_conhecido,
+)
 
 PASTA_MUSICAS = Path(__file__).parent / "musicas"
 
@@ -61,13 +67,24 @@ def tentar_traduzir(texto, idioma_destino):
         return ""
     try:
         time.sleep(0.5)
-        return GoogleTranslator(source="fr", target=idioma_destino).translate(texto)
+        return GoogleTranslator(source="fr", target=idioma_destino).translate(texto) or ""
     except Exception as e:
         print(f"Erro ao traduzir: {e}")
         return ""
 
 
-def montar_vocabulario(linhas: list[dict], traduzir_automaticamente: bool) -> dict:
+def traduzir_linhas(linhas: list[dict], traduzir_automaticamente: bool) -> None:
+    prontas = {}  # refrão repetido só é traduzido uma vez
+    for linha in linhas:
+        texto = linha["fr"]
+        if texto not in prontas:
+            prontas[texto] = [tentar_traduzir(texto, i) if traduzir_automaticamente else "" for i in ("pt", "en")]
+        linha["pt"], linha["en"] = prontas[texto]
+
+
+def montar_vocabulario(linhas: list[dict], traduzir_automaticamente: bool, conhecidas: dict | None = None) -> dict:
+    """`conhecidas` são palavras já traduzidas em outras músicas: essas não voltam ao Google."""
+    conhecidas = conhecidas or {}
     vocabulario = {}
 
     for linha in linhas:
@@ -76,7 +93,9 @@ def montar_vocabulario(linhas: list[dict], traduzir_automaticamente: bool) -> di
             if not chave or chave in vocabulario or chave.isdigit():
                 continue
 
-            if traduzir_automaticamente:
+            if traduzir_automaticamente and chave in conhecidas:
+                vocabulario[chave] = dict(conhecidas[chave])
+            elif traduzir_automaticamente:
                 vocabulario[chave] = {
                     "pt": tentar_traduzir(chave, "pt"),
                     "en": tentar_traduzir(chave, "en"),
@@ -94,15 +113,8 @@ def criar_arquivo_da_musica(caminho_do_lrc: str, titulo: str, artista: str, trad
         print("Nenhuma linha com timestamp foi encontrada nesse .lrc. Confira o arquivo.")
         return
 
-    for linha in linhas:
-        if traduzir_automaticamente:
-            linha["pt"] = tentar_traduzir(linha["fr"], "pt")
-            linha["en"] = tentar_traduzir(linha["fr"], "en")
-        else:
-            linha["pt"] = ""
-            linha["en"] = ""
-
-    vocabulario = montar_vocabulario(linhas, traduzir_automaticamente)
+    traduzir_linhas(linhas, traduzir_automaticamente)
+    vocabulario = montar_vocabulario(linhas, traduzir_automaticamente, vocabulario_conhecido(carregar_lista_de_musicas()))
 
     dados_da_musica = {
         "titulo": titulo,

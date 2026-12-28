@@ -262,8 +262,8 @@
       "en": "usually"
     },
     "don't": {
-      "pt": "dos quais",
-      "en": "of which"
+      "pt": "não",
+      "en": "don't"
     },
     "pay": {
       "pt": "pagar",
@@ -378,7 +378,7 @@
       "en": "touch"
     },
     "me": {
-      "pt": "meu",
+      "pt": "me",
       "en": "me"
     },
     "baby": {
@@ -410,8 +410,8 @@
       "en": "time"
     },
     "ça": {
-      "pt": "Que",
-      "en": "That"
+      "pt": "isso",
+      "en": "that"
     },
     "partira": {
       "pt": "vai embora",
@@ -430,8 +430,8 @@
       "en": "I"
     },
     "ne": {
-      "pt": "nascer",
-      "en": "born"
+      "pt": "não",
+      "en": "not"
     },
     "m'y": {
       "pt": "eu lá",
@@ -458,8 +458,8 @@
       "en": "medicine"
     },
     "moi": {
-      "pt": "Meu",
-      "en": "Me"
+      "pt": "eu",
+      "en": "me"
     },
     "suis": {
       "pt": "sou",
@@ -522,8 +522,8 @@
       "en": "see"
     },
     "la": {
-      "pt": "lá",
-      "en": "there"
+      "pt": "a",
+      "en": "the"
     },
     "fièvre": {
       "pt": "febre",
@@ -582,8 +582,8 @@
       "en": "think"
     },
     "à": {
-      "pt": "tem",
-      "en": "has"
+      "pt": "a",
+      "en": "to"
     },
     "amour": {
       "pt": "amor",
@@ -630,8 +630,8 @@
       "en": "cool"
     },
     "les": {
-      "pt": "O",
-      "en": "THE"
+      "pt": "os",
+      "en": "the"
     }
   },
   "ordem": 28

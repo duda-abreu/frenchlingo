@@ -312,16 +312,16 @@
   ],
   "vocabulario": {
     "la": {
-      "pt": "lá",
-      "en": "there"
+      "pt": "a",
+      "en": "the"
     },
     "mélo": {
       "pt": "melodrama",
       "en": "melodrama"
     },
     "est": {
-      "pt": "Leste",
-      "en": "East"
+      "pt": "é",
+      "en": "is"
     },
     "gangx": {
       "pt": "gangx",
@@ -364,7 +364,7 @@
       "en": "In"
     },
     "une": {
-      "pt": "um",
+      "pt": "uma",
       "en": "a"
     },
     "autre": {
@@ -432,8 +432,8 @@
       "en": "It is"
     },
     "moi": {
-      "pt": "Meu",
-      "en": "Me"
+      "pt": "eu",
+      "en": "me"
     },
     "number": {
       "pt": "número",
@@ -468,8 +468,8 @@
       "en": "glocked"
     },
     "où": {
-      "pt": "Ou",
-      "en": "Or"
+      "pt": "onde",
+      "en": "where"
     },
     "j'aille": {
       "pt": "eu vou",
@@ -484,8 +484,8 @@
       "en": "if"
     },
     "j'te": {
-      "pt": "EU",
-      "en": "I"
+      "pt": "eu te",
+      "en": "I you"
     },
     "dis": {
       "pt": "dizer",
@@ -496,8 +496,8 @@
       "en": "ready"
     },
     "à": {
-      "pt": "tem",
-      "en": "has"
+      "pt": "a",
+      "en": "to"
     },
     "die": {
       "pt": "morrer",
@@ -508,12 +508,12 @@
       "en": "For"
     },
     "me": {
-      "pt": "meu",
+      "pt": "me",
       "en": "me"
     },
     "faire": {
-      "pt": "PENDÊNCIA",
-      "en": "TO DO"
+      "pt": "fazer",
+      "en": "to do"
     },
     "pardonner": {
       "pt": "perdoar",
@@ -536,7 +536,7 @@
       "en": "You"
     },
     "ma": {
-      "pt": "meu",
+      "pt": "minha",
       "en": "my"
     },
     "et": {
@@ -572,7 +572,7 @@
       "en": "will come out"
     },
     "des": {
-      "pt": "do",
+      "pt": "dos",
       "en": "of the"
     },
     "flammes": {
@@ -588,8 +588,8 @@
       "en": "as"
     },
     "ça": {
-      "pt": "Que",
-      "en": "That"
+      "pt": "isso",
+      "en": "that"
     },
     "depuis": {
       "pt": "Desde",
@@ -608,8 +608,8 @@
       "en": "game"
     },
     "même": {
-      "pt": "até",
-      "en": "even"
+      "pt": "mesmo",
+      "en": "same"
     },
     "temps": {
       "pt": "tempo",
@@ -644,8 +644,8 @@
       "en": "speak"
     },
     "au": {
-      "pt": "No",
-      "en": "At"
+      "pt": "ao",
+      "en": "to the"
     },
     "tel": {
       "pt": "tal",
@@ -692,8 +692,8 @@
       "en": "only"
     },
     "t'es": {
-      "pt": "seu",
-      "en": "your"
+      "pt": "você é",
+      "en": "you are"
     },
     "open": {
       "pt": "abrir",
@@ -796,7 +796,7 @@
       "en": "pay"
     },
     "j'avais": {
-      "pt": "Eu tive",
+      "pt": "eu tinha",
       "en": "I had"
     },
     "d'poids": {
@@ -832,7 +832,7 @@
       "en": "seen"
     },
     "peu": {
-      "pt": "pequeno",
+      "pt": "pouco",
       "en": "little"
     },
     "d'fois": {
@@ -864,15 +864,15 @@
       "en": "rollie"
     },
     "j'me": {
-      "pt": "EU",
-      "en": "I"
+      "pt": "eu me",
+      "en": "I myself"
     },
     "voyais": {
       "pt": "serra",
       "en": "saw"
     },
     "part": {
-      "pt": "folhas",
+      "pt": "parte",
       "en": "leaves"
     },
     "ville": {
@@ -1004,7 +1004,7 @@
       "en": "God"
     },
     "te": {
-      "pt": "você",
+      "pt": "te",
       "en": "you"
     },
     "pardonne": {
@@ -1016,7 +1016,7 @@
       "en": "best"
     },
     "façon": {
-      "pt": "caminho",
+      "pt": "maneira",
       "en": "way"
     },
     "meilleur": {
@@ -1040,8 +1040,8 @@
       "en": "from yesterday"
     },
     "as": {
-      "pt": "ás",
-      "en": "ace"
+      "pt": "tem",
+      "en": "have"
     },
     "commencé": {
       "pt": "começar",
@@ -1128,7 +1128,7 @@
       "en": "lessons-lessons-lessons"
     },
     "cette": {
-      "pt": "esse",
+      "pt": "essa",
       "en": "this"
     },
     "fois": {

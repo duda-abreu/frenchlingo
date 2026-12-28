@@ -328,7 +328,7 @@
       "en": "above"
     },
     "des": {
-      "pt": "do",
+      "pt": "dos",
       "en": "of the"
     },
     "vieux": {
@@ -404,16 +404,16 @@
       "en": "from equator"
     },
     "vole": {
-      "pt": "roubado",
-      "en": "stolen"
+      "pt": "voa",
+      "en": "flies"
     },
     "dans": {
       "pt": "Em",
       "en": "In"
     },
     "les": {
-      "pt": "O",
-      "en": "THE"
+      "pt": "os",
+      "en": "the"
     },
     "hauteurs": {
       "pt": "alturas",
@@ -452,8 +452,8 @@
       "en": "that"
     },
     "la": {
-      "pt": "lá",
-      "en": "there"
+      "pt": "a",
+      "en": "the"
     },
     "nuit": {
       "pt": "noite",
@@ -508,8 +508,8 @@
       "en": "Never"
     },
     "ne": {
-      "pt": "nascer",
-      "en": "born"
+      "pt": "não",
+      "en": "not"
     },
     "reviens": {
       "pt": "voltar",
@@ -568,8 +568,8 @@
       "en": "fiji"
     },
     "au": {
-      "pt": "No",
-      "en": "At"
+      "pt": "ao",
+      "en": "to the"
     },
     "fuji-yama": {
       "pt": "fuji-yama",

@@ -232,7 +232,7 @@
       "en": "free"
     },
     "me": {
-      "pt": "meu",
+      "pt": "me",
       "en": "me"
     },
     "voilà": {
@@ -244,7 +244,7 @@
       "en": "It is"
     },
     "ma": {
-      "pt": "meu",
+      "pt": "minha",
       "en": "my"
     },
     "voix": {
@@ -256,8 +256,8 @@
       "en": "there"
     },
     "la": {
-      "pt": "lá",
-      "en": "there"
+      "pt": "a",
+      "en": "the"
     },
     "suite": {
       "pt": "seguindo",
@@ -308,11 +308,11 @@
       "en": "balance"
     },
     "j'avais": {
-      "pt": "Eu tive",
+      "pt": "eu tinha",
       "en": "I had"
     },
     "peur": {
-      "pt": "temer",
+      "pt": "medo",
       "en": "fear"
     },
     "avant": {
@@ -360,8 +360,8 @@
       "en": "I have"
     },
     "bien": {
-      "pt": "BOM",
-      "en": "GOOD"
+      "pt": "bem",
+      "en": "well"
     },
     "changé": {
       "pt": "intercâmbio",
@@ -380,8 +380,8 @@
       "en": "attention"
     },
     "à": {
-      "pt": "tem",
-      "en": "has"
+      "pt": "a",
+      "en": "to"
     },
     "ton": {
       "pt": "seu",
@@ -412,12 +412,12 @@
       "en": "And"
     },
     "ça": {
-      "pt": "Que",
-      "en": "That"
+      "pt": "isso",
+      "en": "that"
     },
     "ne": {
-      "pt": "nascer",
-      "en": "born"
+      "pt": "não",
+      "en": "not"
     },
     "changera": {
       "pt": "vai mudar",
@@ -456,7 +456,7 @@
       "en": "trap"
     },
     "des": {
-      "pt": "do",
+      "pt": "dos",
       "en": "of the"
     },
     "fous": {
@@ -524,8 +524,8 @@
       "en": "What"
     },
     "moi": {
-      "pt": "Meu",
-      "en": "Me"
+      "pt": "eu",
+      "en": "me"
     },
     "j'oublie": {
       "pt": "eu esqueço",
@@ -556,7 +556,7 @@
       "en": "wash"
     },
     "toutes": {
-      "pt": "todos",
+      "pt": "todas",
       "en": "all"
     },
     "armes": {
@@ -576,7 +576,7 @@
       "en": "eh"
     },
     "te": {
-      "pt": "você",
+      "pt": "te",
       "en": "you"
     },
     "dérange": {

@@ -6,7 +6,6 @@ const estado = {
   indiceAtual: -1,
   acertos: 0,
   tentativas: 0,
-  palavrasAprendidas: new Set(JSON.parse(localStorage.getItem("songlingo-palavras") || "[]")),
   palavraAtualModal: null,
   musicaAleatoria: false,
   indiceDitado: null,
@@ -14,6 +13,50 @@ const estado = {
   questoesDitado: 0,
   exercicioTraducao: null,
 };
+
+// palavras acertadas e pontos fracos: mesmo formato do progresso_palavras.json do app
+const CHAVE_PROGRESSO = "songlingo-progresso";
+const progresso = { palavras: {}, frases: {}, ...lerDoNavegador(CHAVE_PROGRESSO, {}) };
+
+function lerDoNavegador(chave, padrao) {
+  try {
+    return JSON.parse(localStorage.getItem(chave)) ?? padrao;
+  } catch {
+    return padrao;
+  }
+}
+
+function registrar(grupo, chave, acertou, dados) {
+  const item = grupo[chave] || { erros: 0 };
+  grupo[chave] = { ...item, ...dados, erros: item.erros + (acertou ? 0 : 1), revisar: !acertou };
+  localStorage.setItem(CHAVE_PROGRESSO, JSON.stringify(progresso));
+}
+
+function registrarPalavra(palavra, idioma, traducao, musica, acertou) {
+  registrar(progresso.palavras, `${idioma}:${palavra}`, acertou, { palavra, idioma, traducao, musica });
+}
+
+function registrarFrase({ fr, pt = "", en = "" }, acertou) {
+  if (acertou && !progresso.frases[fr]) return; // frase só entra na revisão depois de um erro
+  registrar(progresso.frases, fr, acertou, { fr, pt, en });
+}
+
+function foiAprendida(palavra) {
+  const item = progresso.palavras[`${estado.idioma}:${palavra}`];
+  return Boolean(item) && !item.revisar;
+}
+
+// até a versão 12 o site guardava só a lista de palavras, sem idioma nem tradução
+function migrarPalavrasAntigas() {
+  lerDoNavegador("songlingo-palavras", []).forEach((palavra) => {
+    ["pt", "en"].forEach((idioma) => {
+      const musica = estado.musicas.find((m) => m.vocabulario[palavra]?.[idioma]);
+      if (!musica || progresso.palavras[`${idioma}:${palavra}`]) return;
+      registrarPalavra(palavra, idioma, musica.vocabulario[palavra][idioma], musica.titulo, true);
+    });
+  });
+  localStorage.removeItem("songlingo-palavras");
+}
 
 const FRASES_EXTRAS = [
   { en: "I am learning French every day", fr: "J'apprends le français tous les jours" },
@@ -43,6 +86,9 @@ const elementos = {
   painelEstudar: document.getElementById("painel-estudar"),
   painelDitado: document.getElementById("painel-ditado"),
   painelTraduzir: document.getElementById("painel-traduzir"),
+  painelRevisar: document.getElementById("painel-revisar"),
+  buscaPalavras: document.getElementById("busca-palavras"),
+  listaRevisao: document.getElementById("lista-revisao"),
   switchSeguir: document.getElementById("switch-seguir"),
   janelaLetra: document.getElementById("janela-letra"),
   painelTraducao: document.getElementById("painel-traducao"),
@@ -125,13 +171,20 @@ function avaliarResposta(resposta, esperado) {
     restantes.splice(indice, 1);
     return false;
   });
+  // em resposta curta uma letra já muda a palavra: "casado" não é "cansado"
+  if (certas.length >= 3 && window.soErrosDeDigitacao(recebidas, certas)) {
+    return { status: "certo", faltaram: [], sobraram: [] };
+  }
   const erros = faltaram.length + restantes.length;
   const proporcao = 1 - erros / Math.max(certas.length, 1);
-  return {
-    status: proporcao >= 0.8 ? "certo" : proporcao >= 0.5 ? "quase" : "errado",
-    faltaram,
-    sobraram: restantes,
-  };
+  return { status: proporcao >= 0.5 ? "quase" : "errado", faltaram, sobraram: restantes };
+}
+
+function explicarDiferenca(resultado) {
+  const detalhes = [];
+  if (resultado.faltaram.length) detalhes.push(`faltou: ${resultado.faltaram.join(", ")}`);
+  if (resultado.sobraram.length) detalhes.push(`a mais: ${resultado.sobraram.join(", ")}`);
+  return detalhes.join(" • ") || "confira a ordem das palavras.";
 }
 
 function dividirLinhaEmPalavras(linha) {
@@ -141,6 +194,7 @@ function dividirLinhaEmPalavras(linha) {
 async function carregarDados() {
   const resposta = await fetch("dados.json");
   estado.musicas = await resposta.json();
+  migrarPalavrasAntigas();
   renderizarListaMusicas();
 }
 
@@ -290,9 +344,9 @@ function montarPainelEstudo() {
       }
 
       const entrada = musica.vocabulario[chave];
-      const traduzida = estado.palavrasAprendidas.has(chave) && entrada && entrada[estado.idioma];
+      const traduzida = foiAprendida(chave) && entrada && entrada[estado.idioma];
       chip.className = "palavra-chip" + (traduzida ? " traduzida" : "");
-      chip.addEventListener("click", () => abrirModalPalavra(palavra, chave, entrada));
+      chip.addEventListener("click", () => abrirModalPalavra(palavra, chave, entrada, musica.titulo));
       linhaDiv.appendChild(chip);
     });
 
@@ -300,8 +354,8 @@ function montarPainelEstudo() {
   });
 }
 
-function abrirModalPalavra(palavra, chave, entrada) {
-  estado.palavraAtualModal = { palavra, chave, entrada, pontuada: false };
+function abrirModalPalavra(palavra, chave, entrada, musica) {
+  estado.palavraAtualModal = { palavra, chave, entrada, musica, pontuada: false };
   elementos.textoPalavraModal.textContent = palavra;
   elementos.campoResposta.value = "";
   elementos.resultadoModal.textContent = "";
@@ -321,7 +375,9 @@ function pontuar(alvo, acertou) {
   alvo.pontuada = true;
   estado.tentativas++;
   if (acertou) estado.acertos++;
+  registrarPalavra(alvo.chave, estado.idioma, alvo.entrada[estado.idioma], alvo.musica, acertou);
   atualizarPlacar();
+  if (estado.modo === "revisar") montarPainelRevisao();
 }
 
 function conferirResposta() {
@@ -339,12 +395,9 @@ function conferirResposta() {
   }
 
   const avaliacao = avaliarResposta(elementos.campoResposta.value, alvo.entrada[estado.idioma]);
-  const jaViuResposta = alvo.pontuada;
   pontuar(alvo, avaliacao.status === "certo");
 
   if (avaliacao.status === "certo") {
-    if (!jaViuResposta) estado.palavrasAprendidas.add(alvo.chave);
-    localStorage.setItem("songlingo-palavras", JSON.stringify([...estado.palavrasAprendidas]));
     elementos.resultadoModal.textContent = "isso aí! 🌸";
     elementos.resultadoModal.className = "resultado-modal acerto";
     montarPainelEstudo();
@@ -417,7 +470,7 @@ function novaPerguntaDitado() {
   const candidatas = opcoes.length ? opcoes : validos;
   estado.indiceDitado = candidatas[Math.floor(Math.random() * candidatas.length)];
   estado.questoesDitado++;
-  estado.fimTrechoDitado = null;
+  pararTrechoDitado();
 
   elementos.etapaDitado.textContent = `trecho ${estado.questoesDitado}`;
   elementos.progressoDitado.value = (estado.questoesDitado - 1) % 10;
@@ -432,6 +485,20 @@ function novaPerguntaDitado() {
   elementos.proximoDitado.hidden = true;
 }
 
+function pararTrechoDitado() {
+  elementos.audio.pause();
+  estado.fimTrechoDitado = null;
+}
+
+// depois da frase pode vir um solo longo: 6 s + 1,5 s por palavra cobre até verso bem lento
+function fimDoTrecho(linhas, indice) {
+  const { tempo, fr } = linhas[indice];
+  const proxima = linhas[indice + 1];
+  if (!proxima) return Math.min(elementos.audio.duration || tempo + 8, tempo + 8);
+  const maximo = tempo + 6 + 1.5 * dividirLinhaEmPalavras(fr).length;
+  return Math.min(Math.max(tempo + 1.2, proxima.tempo - 0.08), maximo);
+}
+
 function tocarTrechoDitado() {
   const musica = estado.musicaSelecionada;
   const indice = estado.indiceDitado;
@@ -442,10 +509,7 @@ function tocarTrechoDitado() {
     return;
   }
   const linha = musica.linhas[indice];
-  const proxima = musica.linhas[indice + 1];
-  estado.fimTrechoDitado = proxima
-    ? Math.max(linha.tempo + 1.2, proxima.tempo - 0.08)
-    : Math.min(elementos.audio.duration || linha.tempo + 8, linha.tempo + 8);
+  estado.fimTrechoDitado = fimDoTrecho(musica.linhas, indice);
   elementos.audio.currentTime = linha.tempo;
   elementos.audio.play();
 }
@@ -473,16 +537,14 @@ function conferirDitado() {
     elementos.feedbackDitado.textContent = "certo! você ouviu muito bem. 🌸";
     elementos.feedbackDitado.className = "feedback-ditado acerto";
   } else if (resultado.status === "quase") {
-    const detalhes = [];
-    if (resultado.faltaram.length) detalhes.push(`faltou: ${resultado.faltaram.join(", ")}`);
-    if (resultado.sobraram.length) detalhes.push(`a mais: ${resultado.sobraram.join(", ")}`);
-    elementos.feedbackDitado.textContent = `quase! ${detalhes.join(" • ")}`;
+    elementos.feedbackDitado.textContent = `quase! ${explicarDiferenca(resultado)}`;
     elementos.feedbackDitado.className = "feedback-ditado erro";
   } else {
     elementos.feedbackDitado.textContent = "ainda não. compare sua resposta com a letra.";
     elementos.feedbackDitado.className = "feedback-ditado erro";
   }
 
+  registrarFrase(linha, resultado.status === "certo");
   elementos.gabaritoDitado.textContent = `resposta: ${linha.fr}\ntradução: ${linha[estado.idioma] || ""}`;
   terminarPerguntaDitado();
 }
@@ -509,7 +571,7 @@ function exerciciosTraducao() {
     const tamanho = normalizarParaComparar(fr).split(" ").filter(Boolean).length;
     if (en && fr && en !== fr && pareceFrances(fr) && tamanho >= 2 && tamanho <= 18 && !vistos.has(chave)) {
       vistos.add(chave);
-      exercicios.push({ en, fr, origem: "música" });
+      exercicios.push({ en, fr, pt: linha.pt, origem: "música" });
     }
   });
   FRASES_EXTRAS.forEach((frase) => {
@@ -522,12 +584,12 @@ function exerciciosTraducao() {
   return exercicios;
 }
 
-function novaTraducao() {
+function novaTraducao(exercicio = null) {
   const exercicios = exerciciosTraducao();
   const opcoes = exercicios.filter((item) => item.en !== estado.exercicioTraducao?.en);
   const candidatas = opcoes.length ? opcoes : exercicios;
   if (!candidatas.length) return;
-  estado.exercicioTraducao = candidatas[Math.floor(Math.random() * candidatas.length)];
+  estado.exercicioTraducao = exercicio || candidatas[Math.floor(Math.random() * candidatas.length)];
 
   elementos.origemTraducao.textContent = estado.exercicioTraducao.origem;
   elementos.fraseIngles.textContent = estado.exercicioTraducao.en;
@@ -564,15 +626,13 @@ function conferirTraducao() {
     elementos.feedbackTraducao.textContent = "certo! 🌸";
     elementos.feedbackTraducao.className = "feedback-ditado acerto";
   } else if (resultado.status === "quase") {
-    const detalhes = [];
-    if (resultado.faltaram.length) detalhes.push(`faltou: ${resultado.faltaram.join(", ")}`);
-    if (resultado.sobraram.length) detalhes.push(`a mais: ${resultado.sobraram.join(", ")}`);
-    elementos.feedbackTraducao.textContent = `quase, mas ainda está errado. ${detalhes.join(" • ")}`;
+    elementos.feedbackTraducao.textContent = `quase, mas ainda está errado. ${explicarDiferenca(resultado)}`;
     elementos.feedbackTraducao.className = "feedback-ditado erro";
   } else {
     elementos.feedbackTraducao.textContent = "errado. compare com a resposta correta.";
     elementos.feedbackTraducao.className = "feedback-ditado erro";
   }
+  registrarFrase(exercicio, resultado.status === "certo");
   elementos.gabaritoTraducao.textContent = `resposta: ${exercicio.fr}`;
   terminarTraducao();
 }
@@ -600,11 +660,79 @@ function tentarNovamenteTraducao() {
   elementos.respostaTraducao.focus();
 }
 
+function criarItemRevisao(principal, detalhe, origem, aoClicar) {
+  const item = document.createElement(aoClicar ? "button" : "div");
+  item.className = "item-revisao";
+  [["strong", principal], ["span", detalhe], ["small", origem]].forEach(([tag, texto]) => {
+    const parte = document.createElement(tag);
+    parte.textContent = texto;
+    item.appendChild(parte);
+  });
+  if (aoClicar) {
+    item.type = "button";
+    item.addEventListener("click", aoClicar);
+  }
+  return item;
+}
+
+function praticarFrase(frase) {
+  mudarModo("traduzir");
+  novaTraducao({ ...frase, en: frase.en || frase.pt, origem: "revisão" });
+}
+
+function montarPainelRevisao() {
+  const filtro = normalizarParaComparar(elementos.buscaPalavras.value);
+  const passa = (...textos) => !filtro || textos.some((texto) => normalizarParaComparar(texto || "").includes(filtro));
+  const rotuloErros = ({ erros }) => `${erros} erro${erros > 1 ? "s" : ""} · praticar`;
+  const porErros = (a, b) => b.erros - a.erros;
+  const palavras = Object.values(progresso.palavras).filter((p) => p.idioma === estado.idioma);
+
+  // a resposta dos pontos fracos fica escondida: a ideia é tentar de novo
+  const fracos = [
+    ...palavras.filter((p) => p.revisar && passa(p.palavra)).sort(porErros).map((p) => criarItemRevisao(
+      p.palavra, rotuloErros(p), p.musica,
+      () => abrirModalPalavra(p.palavra, p.palavra, { [p.idioma]: p.traducao }, p.musica),
+    )),
+    ...Object.values(progresso.frases).filter((f) => f.revisar && (f.en || f.pt) && passa(f.en, f.pt)).sort(porErros)
+      .map((f) => criarItemRevisao(f.en || f.pt, rotuloErros(f), "frase", () => praticarFrase(f))),
+  ];
+  const aprendidas = palavras
+    .filter((p) => !p.revisar && passa(p.palavra, p.traducao))
+    .sort((a, b) => a.palavra.localeCompare(b.palavra, "fr"))
+    .map((p) => criarItemRevisao(p.palavra, p.traducao, p.musica));
+
+  elementos.listaRevisao.innerHTML = "";
+  [["pontos fracos", fracos], ["aprendidas", aprendidas]].forEach(([titulo, itens]) => {
+    if (!itens.length) return;
+    const cabecalho = document.createElement("h3");
+    cabecalho.textContent = `${titulo} (${itens.length})`;
+    elementos.listaRevisao.append(cabecalho, ...itens);
+  });
+  if (!fracos.length && !aprendidas.length) {
+    const vazio = document.createElement("p");
+    vazio.className = "texto-vazio";
+    vazio.textContent = filtro
+      ? "nada encontrado."
+      : "nada por aqui ainda — acerte palavras no modo estudo e elas aparecem nesta lista.";
+    elementos.listaRevisao.appendChild(vazio);
+  }
+}
+
+function mudarModo(modo) {
+  // o trecho do ditado não segue tocando em outro modo, nem a música invade o ditado
+  if (modo !== estado.modo && (modo === "ditado" || estado.modo === "ditado")) pararTrechoDitado();
+  elementos.botoesModo.forEach((botao) => botao.classList.toggle("ativo", botao.dataset.modo === modo));
+  estado.modo = modo;
+  atualizarTelaConformeModo();
+}
+
 function atualizarTelaConformeModo() {
   elementos.painelOuvir.hidden = estado.modo !== "ouvir";
   elementos.painelEstudar.hidden = estado.modo !== "estudar";
   elementos.painelDitado.hidden = estado.modo !== "ditado";
   elementos.painelTraduzir.hidden = estado.modo !== "traduzir";
+  elementos.painelRevisar.hidden = estado.modo !== "revisar";
+  if (estado.modo === "revisar") montarPainelRevisao();
   if (estado.modo === "ouvir") montarJanelaLetra();
   else if (estado.modo === "estudar") {
     atualizarPlacar();
@@ -620,6 +748,7 @@ elementos.switchSeguir.addEventListener("change", () => {
 });
 
 elementos.campoBusca.addEventListener("input", renderizarListaMusicas);
+elementos.buscaPalavras.addEventListener("input", montarPainelRevisao);
 elementos.botaoMusicaAleatoria.addEventListener("click", alternarMusicaAleatoria);
 
 elementos.campoAudio.addEventListener("change", (e) => {
@@ -663,20 +792,15 @@ elementos.audio.addEventListener("seeked", () => {
 });
 
 elementos.botoesModo.forEach((botao) => {
-  botao.addEventListener("click", () => {
-    elementos.botoesModo.forEach((b) => b.classList.remove("ativo"));
-    botao.classList.add("ativo");
-    estado.modo = botao.dataset.modo;
-    atualizarTelaConformeModo();
-  });
+  botao.addEventListener("click", () => mudarModo(botao.dataset.modo));
 });
 
 elementos.botoesIdioma.forEach((botao) => {
   botao.addEventListener("click", () => {
-    elementos.botoesIdioma.forEach((b) => b.classList.remove("ativo"));
-    botao.classList.add("ativo");
     estado.idioma = botao.dataset.idioma;
+    elementos.botoesIdioma.forEach((b) => b.classList.toggle("ativo", b.dataset.idioma === estado.idioma));
     montarPainelEstudo();
+    montarPainelRevisao();
   });
 });
 
@@ -691,8 +815,8 @@ elementos.proximoDitado.addEventListener("click", novaPerguntaDitado);
 elementos.conferirTraducao.addEventListener("click", conferirTraducao);
 elementos.revelarTraducao.addEventListener("click", revelarTraducao);
 elementos.tentarNovamenteTraducao.addEventListener("click", tentarNovamenteTraducao);
-elementos.pularTraducao.addEventListener("click", novaTraducao);
-elementos.proximaTraducao.addEventListener("click", novaTraducao);
+elementos.pularTraducao.addEventListener("click", () => novaTraducao());
+elementos.proximaTraducao.addEventListener("click", () => novaTraducao());
 elementos.respostaTraducao.addEventListener("keydown", (e) => {
   if (e.key === "Enter" && !e.shiftKey) {
     e.preventDefault();

@@ -1,22 +1,24 @@
 import json
 import asyncio
+import hashlib
 import os
 import random
 import re
 import subprocess
-import tempfile
 import threading
 import unicodedata
 from pathlib import Path
 
 import flet as ft
 from curso_defi import carregar_curso
+from estudo import so_erros_de_digitacao
 from utilidades import separar_ligaduras
 
 
 FONTE_TITULO = "Baloo 2"
 FONTE_CORPO = "Nunito"
 AVISO_OUVINDO = "reproduzindo em francês…"
+PASTA_AUDIOS = Path(__file__).with_name("cache_audio")
 
 
 def _normalizar(texto: str) -> str:
@@ -33,43 +35,9 @@ def _partes_documento(texto: str) -> list[tuple[str, bool]]:
     ]
 
 
-def _distancia(a: str, b: str) -> int:
-    linha = list(range(len(b) + 1))
-    for indice_a, letra_a in enumerate(a, 1):
-        anterior = linha[0]
-        linha[0] = indice_a
-        for indice_b, letra_b in enumerate(b, 1):
-            atual = linha[indice_b]
-            linha[indice_b] = min(
-                linha[indice_b] + 1,
-                linha[indice_b - 1] + 1,
-                anterior + (letra_a != letra_b),
-            )
-            anterior = atual
-    return linha[-1]
-
-
-def _erro_de_digitacao(recebida: str, certa: str) -> bool:
-    """Uma letra trocada no meio de palavra longa. Palavra curta, começo e final contam como gramática."""
-    return (
-        len(certa) >= 5
-        and recebida[:1] == certa[:1]
-        and recebida[-2:] == certa[-2:]
-        and _distancia(recebida, certa) <= 1
-    )
-
-
 def _resposta_aceita(resposta: str, esperadas: list[str]) -> bool:
     recebidas = _normalizar(resposta).split()
-    for esperada in esperadas:
-        certas = _normalizar(esperada).split()
-        if len(recebidas) != len(certas):
-            continue
-        diferentes = [(r, c) for r, c in zip(recebidas, certas) if r != c]
-        limite = max(1, int(len(" ".join(certas)) * 0.07))
-        if len(diferentes) <= limite and all(_erro_de_digitacao(r, c) for r, c in diferentes):
-            return True
-    return False
+    return any(so_erros_de_digitacao(recebidas, _normalizar(esperada).split()) for esperada in esperadas)
 
 
 class PainelDefi:
@@ -85,7 +53,8 @@ class PainelDefi:
                 salvo = {}
         except (OSError, ValueError):
             salvo = {}
-        self.unidade_atual = 0
+        self.unidade_atual = next((i for i, u in enumerate(self.curso) if u["id"] == salvo.get("unidade")), 0)
+        self.unidade_salva = self.unidade_atual
         self.atividade_atual = 0
         self.concluidas = set(salvo.get("concluidas", []))
         self.erros = salvo.get("erros", {})
@@ -243,8 +212,13 @@ class PainelDefi:
     def _salvar(self):
         try:
             temporario = self.caminho_progresso.with_suffix(".tmp")
-            temporario.write_text(json.dumps({"concluidas": sorted(self.concluidas), "erros": self.erros}, ensure_ascii=False), encoding="utf-8")
+            temporario.write_text(json.dumps({
+                "unidade": self.curso[self.unidade_atual]["id"],
+                "concluidas": sorted(self.concluidas),
+                "erros": self.erros,
+            }, ensure_ascii=False), encoding="utf-8")
             temporario.replace(self.caminho_progresso)
+            self.unidade_salva = self.unidade_atual
             self.aviso_salvar.value = ""
         except OSError:
             self.aviso_salvar.value = "Não foi possível salvar a revisão neste computador."
@@ -326,6 +300,8 @@ class PainelDefi:
 
     def _renderizar(self, atualizar: bool = True):
         unidade = self.curso[self.unidade_atual]
+        if self.unidade_atual != self.unidade_salva:
+            self._salvar()
         self.nivel.value = unidade["nivel"]
         self.tema.value = unidade["tema"]
         self.titulo.value = unidade["titulo"]
@@ -507,20 +483,22 @@ class PainelDefi:
     async def _finalizar_audio(self, sucesso):
         if self.feedback.value != AVISO_OUVINDO:
             return  # já respondeu ou trocou de atividade: não apaga a correção
-        self.feedback.value = "Áudio concluído. Pode ouvir novamente." if sucesso else "Não foi possível reproduzir. Verifique sua conexão com a internet."
+        self.feedback.value = "Áudio concluído. Pode ouvir novamente." if sucesso else "Não foi possível reproduzir. Verifique a internet ou atualize com: python -m pip install -U edge-tts"
         self.feedback.color = self.cor("destaque") if sucesso else self.cor("erro")
         self.pagina.update()
 
     @staticmethod
-    def _falar_windows(texto: str):
+    def _gerar_windows(texto: str, destino: Path) -> bool:
         ambiente = os.environ.copy()
         ambiente["SONGLINGO_DEFI_TEXTO"] = texto
+        ambiente["SONGLINGO_DEFI_ARQUIVO"] = str(destino)
         script = (
             "Add-Type -AssemblyName System.Speech; "
             "$s=New-Object System.Speech.Synthesis.SpeechSynthesizer; "
             "$v=$s.GetInstalledVoices()|Where-Object {$_.VoiceInfo.Culture.Name -like 'fr-*'}|Select-Object -First 1; "
             "if(!$v){exit 2}; $s.SelectVoice($v.VoiceInfo.Name); "
-            "$s.Rate=-2; $s.Speak($env:SONGLINGO_DEFI_TEXTO); $s.Dispose()"
+            "$s.Rate=-2; $s.SetOutputToWaveFile($env:SONGLINGO_DEFI_ARQUIVO); "
+            "$s.Speak($env:SONGLINGO_DEFI_TEXTO); $s.Dispose()"
         )
         resultado = subprocess.run(["powershell", "-NoProfile", "-Command", script], env=ambiente,
                                    capture_output=True, timeout=120,
@@ -528,40 +506,52 @@ class PainelDefi:
         return resultado.returncode == 0
 
     @staticmethod
-    def _falar_online(texto: str):
+    def _gerar_online(texto: str, destino: Path) -> bool:
         import edge_tts
-        import pygame
 
-        caminho = None
-        try:
-            with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as arquivo:
-                caminho = Path(arquivo.name)
-            comunicacao = edge_tts.Communicate(texto, "fr-FR-DeniseNeural", rate="-15%")
-            asyncio.run(comunicacao.save(str(caminho)))
-            if not pygame.mixer.get_init():
-                pygame.mixer.init()
-            som = pygame.mixer.Sound(str(caminho))
-            canal = som.play()
-            if canal is None:
-                return False
-            relogio = pygame.time.Clock()
-            while canal.get_busy():
-                relogio.tick(20)
-            return True
-        finally:
-            if caminho:
-                caminho.unlink(missing_ok=True)
+        asyncio.run(edge_tts.Communicate(texto, "fr-FR-DeniseNeural", rate="-15%").save(str(destino)))
+        return True
 
     @classmethod
-    def _falar_frances(cls, texto: str):
+    def _obter_audio(cls, texto: str) -> Path | None:
+        """Gera a fala uma vez só; nos cliques seguintes usa o arquivo guardado."""
+        nome = hashlib.sha1(texto.encode("utf-8")).hexdigest()
+        for extensao in (".wav", ".mp3"):
+            pronto = PASTA_AUDIOS / (nome + extensao)
+            if pronto.exists():
+                return pronto
+        PASTA_AUDIOS.mkdir(exist_ok=True)
+        for extensao, gerar in ((".wav", cls._gerar_windows), (".mp3", cls._gerar_online)):
+            parcial = PASTA_AUDIOS / f"{nome}.parcial{extensao}"
+            try:
+                if gerar(texto, parcial) and parcial.stat().st_size:
+                    return parcial.replace(PASTA_AUDIOS / (nome + extensao))
+            except Exception as erro:
+                print(f"áudio do défi ({extensao}): {type(erro).__name__}: {str(erro)[:150]}", flush=True)
+            parcial.unlink(missing_ok=True)
+        return None
+
+    @staticmethod
+    def _tocar(caminho: Path) -> bool:
+        import pygame
+
+        if not pygame.mixer.get_init():
+            pygame.mixer.init()
+        canal = pygame.mixer.Sound(str(caminho)).play()
+        if canal is None:
+            return False
+        relogio = pygame.time.Clock()
+        while canal.get_busy():
+            relogio.tick(20)
+        return True
+
+    @classmethod
+    def _falar_frances(cls, texto: str) -> bool:
         try:
-            if cls._falar_windows(texto):
-                return True
-        except (OSError, subprocess.TimeoutExpired):
-            pass
-        try:
-            return cls._falar_online(texto)
-        except Exception:
+            caminho = cls._obter_audio(texto)
+            return bool(caminho) and cls._tocar(caminho)
+        except Exception as erro:
+            print(f"áudio do défi: {erro!r}", flush=True)
             return False
 
     def _conferir(self, e=None):

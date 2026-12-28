@@ -258,8 +258,8 @@
       "en": "without"
     },
     "son": {
-      "pt": "dela",
-      "en": "her"
+      "pt": "seu",
+      "en": "his"
     },
     "contraire": {
       "pt": "oposto",
@@ -282,8 +282,8 @@
       "en": "easy"
     },
     "à": {
-      "pt": "tem",
-      "en": "has"
+      "pt": "a",
+      "en": "to"
     },
     "trouver": {
       "pt": "encontrar",
@@ -350,7 +350,7 @@
       "en": "is this"
     },
     "une": {
-      "pt": "um",
+      "pt": "uma",
       "en": "a"
     },
     "envie": {
@@ -362,8 +362,8 @@
       "en": "Sometimes"
     },
     "j'me": {
-      "pt": "EU",
-      "en": "I"
+      "pt": "eu me",
+      "en": "I myself"
     },
     "sens": {
       "pt": "senso",
@@ -386,8 +386,8 @@
       "en": "more"
     },
     "la": {
-      "pt": "lá",
-      "en": "there"
+      "pt": "a",
+      "en": "the"
     },
     "mode": {
       "pt": "moda",
@@ -426,8 +426,8 @@
       "en": "forget"
     },
     "y": {
-      "pt": "sim",
-      "en": "y"
+      "pt": "lá",
+      "en": "there"
     },
     "croire": {
       "pt": "acreditar",
@@ -494,8 +494,8 @@
       "en": "boredom"
     },
     "est": {
-      "pt": "Leste",
-      "en": "East"
+      "pt": "é",
+      "en": "is"
     },
     "inconditionnel": {
       "pt": "incondicional",
@@ -514,7 +514,7 @@
       "en": "faintness"
     },
     "des": {
-      "pt": "do",
+      "pt": "dos",
       "en": "of the"
     },
     "gens": {
@@ -578,8 +578,8 @@
       "en": "neglected"
     },
     "ça": {
-      "pt": "Que",
-      "en": "That"
+      "pt": "isso",
+      "en": "that"
     },
     "s'est": {
       "pt": "é",
@@ -594,8 +594,8 @@
       "en": "After"
     },
     "les": {
-      "pt": "O",
-      "en": "THE"
+      "pt": "os",
+      "en": "the"
     },
     "soldes": {
       "pt": "vendas",
@@ -638,8 +638,8 @@
       "en": "always"
     },
     "qu'elle": {
-      "pt": "o que",
-      "en": "what"
+      "pt": "que ela",
+      "en": "that she"
     },
     "blessé": {
       "pt": "ferir",

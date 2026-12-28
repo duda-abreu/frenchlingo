@@ -434,7 +434,7 @@
       "en": "give"
     },
     "me": {
-      "pt": "meu",
+      "pt": "me",
       "en": "me"
     },
     "up": {
@@ -486,8 +486,8 @@
       "en": "toni"
     },
     "des": {
-      "pt": "do",
-      "en": "of the"
+      "pt": "umas",
+      "en": "some"
     },
     "fleurs": {
       "pt": "flores",
@@ -510,24 +510,24 @@
       "en": "not"
     },
     "m'jeter": {
-      "pt": "meu jeter",
-      "en": "m'jeter"
+      "pt": "me jogar",
+      "en": "throw myself"
     },
     "mais": {
-      "pt": "mais",
-      "en": "more"
+      "pt": "mas",
+      "en": "but"
     },
     "j'suis": {
       "pt": "Eu sou",
       "en": "I am"
     },
     "le": {
-      "pt": "o",
-      "en": "the"
+      "pt": "O",
+      "en": "THE"
     },
     "pire": {
-      "pt": "pirar",
-      "en": "pire"
+      "pt": "pior",
+      "en": "worse"
     },
     "amants": {
       "pt": "amantes",
@@ -538,12 +538,12 @@
       "en": "Besides"
     },
     "si": {
-      "pt": "e",
-      "en": "and"
+      "pt": "se",
+      "en": "if"
     },
     "j't": {
-      "pt": "não",
-      "en": "j't"
+      "pt": "eu te",
+      "en": "I you"
     },
     "en": {
       "pt": "em",
@@ -554,12 +554,12 @@
       "en": "do"
     },
     "une": {
-      "pt": "um",
+      "pt": "uma",
       "en": "a"
     },
     "non": {
       "pt": "não",
-      "en": "non"
+      "en": "no"
     },
     "c'est": {
       "pt": "Isso é",
@@ -570,12 +570,12 @@
       "en": "that I"
     },
     "ai": {
-      "pt": "ai",
-      "en": "ai"
+      "pt": "tenho",
+      "en": "have"
     },
     "sentiments": {
       "pt": "sentimentos",
-      "en": "sentiments"
+      "en": "feelings"
     },
     "juste": {
       "pt": "apenas",
@@ -583,19 +583,19 @@
     },
     "que": {
       "pt": "que",
-      "en": "what"
+      "en": "that"
     },
     "j'aime": {
       "pt": "Eu gosto",
       "en": "I like"
     },
     "ta": {
-      "pt": "enfrentando",
-      "en": "facing"
+      "pt": "seu",
+      "en": "your"
     },
     "fleur": {
       "pt": "flor",
-      "en": "fleur"
+      "en": "flower"
     },
     "j'voudrais": {
       "pt": "Gostaria",
@@ -607,38 +607,38 @@
     },
     "passe": {
       "pt": "passar",
-      "en": "passe"
+      "en": "pass"
     },
     "un": {
-      "pt": "e",
-      "en": "and"
+      "pt": "UM",
+      "en": "A"
     },
     "bon": {
-      "pt": "bom",
-      "en": "bon"
+      "pt": "Bom",
+      "en": "Good"
     },
     "moment": {
       "pt": "momento",
       "en": "moment"
     },
     "y": {
-      "pt": "sim",
-      "en": "y"
+      "pt": "lá",
+      "en": "there"
     },
     "met": {
-      "pt": "conheci",
-      "en": "met"
+      "pt": "coloca",
+      "en": "puts"
     },
     "les": {
-      "pt": "O",
-      "en": "THE"
+      "pt": "os",
+      "en": "the"
     },
     "formes": {
       "pt": "formas",
       "en": "shapes"
     },
     "peu": {
-      "pt": "pequeno",
+      "pt": "pouco",
       "en": "little"
     },
     "tout": {
@@ -646,8 +646,8 @@
       "en": "All"
     },
     "l'temps": {
-      "pt": "tempo",
-      "en": "time"
+      "pt": "o tempo",
+      "en": "the time"
     },
     "du": {
       "pt": "de",
@@ -655,31 +655,31 @@
     },
     "coup": {
       "pt": "golpe",
-      "en": "coup"
+      "en": "blow"
     },
     "ben": {
-      "pt": "Bem",
-      "en": "ben"
+      "pt": "bem",
+      "en": "well"
     },
     "tu": {
       "pt": "você",
-      "en": "tu"
+      "en": "you"
     },
     "sais": {
-      "pt": "sais",
-      "en": "sais"
+      "pt": "saber",
+      "en": "know"
     },
     "tes": {
-      "pt": "tes",
-      "en": "tes"
+      "pt": "seu",
+      "en": "your"
     },
     "oui": {
-      "pt": "sim",
-      "en": "oui"
+      "pt": "Sim",
+      "en": "Yes"
     },
     "ce": {
-      "pt": "ce",
-      "en": "ce"
+      "pt": "Esse",
+      "en": "This"
     },
     "qu'elles": {
       "pt": "que eles",
@@ -691,7 +691,7 @@
     },
     "hors": {
       "pt": "fora",
-      "en": "hors"
+      "en": "out"
     },
     "normes": {
       "pt": "padrões",
@@ -702,12 +702,12 @@
       "en": "simply"
     },
     "ça": {
-      "pt": "Que",
-      "en": "That"
+      "pt": "isso",
+      "en": "that"
     },
     "vole": {
-      "pt": "ratazana",
-      "en": "vole"
+      "pt": "voa",
+      "en": "flies"
     },
     "très": {
       "pt": "muito",
@@ -718,20 +718,20 @@
       "en": "high"
     },
     "je": {
-      "pt": "é",
-      "en": "is"
+      "pt": "EU",
+      "en": "I"
     },
     "n'suis": {
       "pt": "sou",
       "en": "am"
     },
     "qu'un": {
-      "pt": "Aquele",
-      "en": "that one"
+      "pt": "apenas um",
+      "en": "only a"
     },
     "homme": {
       "pt": "homem",
-      "en": "homme"
+      "en": "man"
     },
     "come": {
       "pt": "vir",

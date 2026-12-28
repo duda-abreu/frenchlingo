@@ -420,8 +420,8 @@
       "en": "duty"
     },
     "faire": {
-      "pt": "PENDÊNCIA",
-      "en": "TO DO"
+      "pt": "fazer",
+      "en": "to do"
     },
     "ces": {
       "pt": "esses",
@@ -484,8 +484,8 @@
       "en": "not"
     },
     "les": {
-      "pt": "O",
-      "en": "THE"
+      "pt": "os",
+      "en": "the"
     },
     "miens": {
       "pt": "meu",
@@ -524,8 +524,8 @@
       "en": "his"
     },
     "ensuite": {
-      "pt": "Próximo",
-      "en": "Next"
+      "pt": "depois",
+      "en": "next"
     },
     "enfin": {
       "pt": "Finalmente",
@@ -556,8 +556,8 @@
       "en": "imagine me"
     },
     "la": {
-      "pt": "lá",
-      "en": "there"
+      "pt": "a",
+      "en": "the"
     },
     "télé": {
       "pt": "TV",
@@ -588,8 +588,8 @@
       "en": "Then"
     },
     "ça": {
-      "pt": "Que",
-      "en": "That"
+      "pt": "isso",
+      "en": "that"
     },
     "je": {
       "pt": "EU",
@@ -600,8 +600,8 @@
       "en": "love him"
     },
     "à": {
-      "pt": "tem",
-      "en": "has"
+      "pt": "a",
+      "en": "to"
     },
     "mort": {
       "pt": "morto",
@@ -624,8 +624,8 @@
       "en": "will say"
     },
     "même": {
-      "pt": "até",
-      "en": "even"
+      "pt": "mesmo",
+      "en": "same"
     },
     "en": {
       "pt": "em",
@@ -652,8 +652,8 @@
       "en": "wrong"
     },
     "ne": {
-      "pt": "nascer",
-      "en": "born"
+      "pt": "não",
+      "en": "not"
     },
     "changera": {
       "pt": "vai mudar",
@@ -684,7 +684,7 @@
       "en": "until"
     },
     "te": {
-      "pt": "você",
+      "pt": "te",
       "en": "you"
     },
     "quiero": {
@@ -700,8 +700,8 @@
       "en": "be"
     },
     "son": {
-      "pt": "dela",
-      "en": "her"
+      "pt": "seu",
+      "en": "his"
     },
     "ombre": {
       "pt": "sombra",
@@ -712,8 +712,8 @@
       "en": "hated"
     },
     "au": {
-      "pt": "No",
-      "en": "At"
+      "pt": "ao",
+      "en": "to the"
     },
     "bout": {
       "pt": "fim",
@@ -728,16 +728,16 @@
       "en": "world"
     },
     "bien": {
-      "pt": "BOM",
-      "en": "GOOD"
+      "pt": "bem",
+      "en": "well"
     },
     "qu'elle": {
-      "pt": "o que",
-      "en": "what"
+      "pt": "que ela",
+      "en": "that she"
     },
     "y": {
-      "pt": "sim",
-      "en": "y"
+      "pt": "lá",
+      "en": "there"
     },
     "reste": {
       "pt": "ficar",
@@ -832,7 +832,7 @@
       "en": "just"
     },
     "une": {
-      "pt": "um",
+      "pt": "uma",
       "en": "a"
     },
     "fois": {
@@ -848,8 +848,8 @@
       "en": "imagine"
     },
     "moi": {
-      "pt": "Meu",
-      "en": "Me"
+      "pt": "eu",
+      "en": "me"
     },
     "dans": {
       "pt": "Em",
@@ -860,7 +860,7 @@
       "en": "old"
     },
     "cette": {
-      "pt": "esse",
+      "pt": "essa",
       "en": "this"
     },
     "fois-là": {

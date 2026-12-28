@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from curso_defi import carregar_curso
+from curso_defi import gerar_dados_do_site
 
 PASTA_MUSICAS = Path(__file__).parent / "musicas"
 PASTA_SITE = Path(__file__).parent / "docs"
@@ -35,18 +35,6 @@ def montar_dados_do_site():
     print(f"{len(musicas)} musicas exportadas pra {caminho_saida}")
 
 
-def montar_dados_do_defi():
-    curso = carregar_curso()
-
-    caminho_saida = PASTA_SITE / "defi-data.js"
-    with open(caminho_saida, "w", encoding="utf-8") as arquivo:
-        arquivo.write("window.CURSO_DEFI = ")
-        json.dump(curso, arquivo, ensure_ascii=False, separators=(",", ":"))
-        arquivo.write(";\n")
-
-    print(f"{len(curso)} unidades do defi exportadas pra {caminho_saida}")
-
-
 if __name__ == "__main__":
     montar_dados_do_site()
-    montar_dados_do_defi()
+    gerar_dados_do_site()

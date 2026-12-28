@@ -1230,16 +1230,16 @@
   ],
   "vocabulario": {
     "ça": {
-      "pt": "Que",
-      "en": "That"
+      "pt": "isso",
+      "en": "that"
     },
     "y": {
-      "pt": "sim",
-      "en": "y"
+      "pt": "lá",
+      "en": "there"
     },
     "est": {
-      "pt": "Leste",
-      "en": "East"
+      "pt": "é",
+      "en": "is"
     },
     "j'viens": {
       "pt": "Estou chegando",
@@ -1262,8 +1262,8 @@
       "en": "not"
     },
     "où": {
-      "pt": "Ou",
-      "en": "Or"
+      "pt": "onde",
+      "en": "where"
     },
     "je": {
       "pt": "EU",
@@ -1274,7 +1274,7 @@
       "en": "go"
     },
     "ni": {
-      "pt": "nenhum",
+      "pt": "nem",
       "en": "neither"
     },
     "j'suis": {
@@ -1302,7 +1302,7 @@
       "en": "some"
     },
     "part": {
-      "pt": "folhas",
+      "pt": "parte",
       "en": "leaves"
     },
     "là-bas": {
@@ -1314,8 +1314,8 @@
       "en": "In"
     },
     "la": {
-      "pt": "lá",
-      "en": "there"
+      "pt": "a",
+      "en": "the"
     },
     "vie": {
       "pt": "vida",
@@ -1342,7 +1342,7 @@
       "en": "THE"
     },
     "seule": {
-      "pt": "sozinho",
+      "pt": "sozinha",
       "en": "alone"
     },
     "mon": {
@@ -1354,8 +1354,8 @@
       "en": "soul"
     },
     "à": {
-      "pt": "tem",
-      "en": "has"
+      "pt": "a",
+      "en": "to"
     },
     "l'accès": {
       "pt": "acesso",
@@ -1450,8 +1450,8 @@
       "en": "sing"
     },
     "qu'une": {
-      "pt": "Aquele",
-      "en": "that one"
+      "pt": "que uma",
+      "en": "that a"
     },
     "sait": {
       "pt": "sabe",
@@ -1510,8 +1510,8 @@
       "en": "sense"
     },
     "ne": {
-      "pt": "nascer",
-      "en": "born"
+      "pt": "não",
+      "en": "not"
     },
     "sur": {
       "pt": "sobre",
@@ -1578,8 +1578,8 @@
       "en": "Then"
     },
     "ensuite": {
-      "pt": "Próximo",
-      "en": "Next"
+      "pt": "depois",
+      "en": "next"
     },
     "après": {
       "pt": "Depois",
@@ -1602,8 +1602,8 @@
       "en": "neurons"
     },
     "les": {
-      "pt": "O",
-      "en": "THE"
+      "pt": "os",
+      "en": "the"
     },
     "gens": {
       "pt": "pessoas",
@@ -1634,8 +1634,8 @@
       "en": "will be necessary"
     },
     "qu'un": {
-      "pt": "Aquele",
-      "en": "that one"
+      "pt": "que um",
+      "en": "that a"
     },
     "temps": {
       "pt": "tempo",
@@ -1706,7 +1706,7 @@
       "en": "makes me"
     },
     "peur": {
-      "pt": "temer",
+      "pt": "medo",
       "en": "fear"
     },
     "c'public": {
@@ -1722,8 +1722,8 @@
       "en": "oblivion"
     },
     "bien": {
-      "pt": "BOM",
-      "en": "GOOD"
+      "pt": "bem",
+      "en": "well"
     },
     "c'que": {
       "pt": "o que",
@@ -1734,8 +1734,8 @@
       "en": "you have"
     },
     "fait": {
-      "pt": "fazer",
-      "en": "do"
+      "pt": "faz",
+      "en": "does"
     },
     "qu'on": {
       "pt": "que nós",
@@ -1802,7 +1802,7 @@
       "en": "I will brew"
     },
     "des": {
-      "pt": "do",
+      "pt": "dos",
       "en": "of the"
     },
     "liasses": {
@@ -1814,7 +1814,7 @@
       "en": "with"
     },
     "ma": {
-      "pt": "meu",
+      "pt": "minha",
       "en": "my"
     },
     "malchance": {
@@ -1858,8 +1858,8 @@
       "en": "strong"
     },
     "moi": {
-      "pt": "Meu",
-      "en": "Me"
+      "pt": "eu",
+      "en": "me"
     },
     "j'n'aime": {
       "pt": "eu não gosto",
@@ -1914,7 +1914,7 @@
       "en": "very"
     },
     "peu": {
-      "pt": "pequeno",
+      "pt": "pouco",
       "en": "little"
     },
     "m'y": {
@@ -1950,8 +1950,8 @@
       "en": "join me"
     },
     "au": {
-      "pt": "No",
-      "en": "At"
+      "pt": "ao",
+      "en": "to the"
     },
     "lieu": {
       "pt": "lugar",

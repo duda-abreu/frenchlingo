@@ -6,6 +6,7 @@ from estudo import (
     ProgressoEstudo,
     avaliar_resposta,
     exercicios_ingles_para_frances,
+    explicar_diferenca,
     fim_do_trecho,
     indices_validos_para_ditado,
     normalizar_resposta,
@@ -29,6 +30,27 @@ class EstudoTest(unittest.TestCase):
         resultado = avaliar_resposta("je veux des fleurs", "je veux toujours des fleurs")
         self.assertEqual(resultado["status"], "quase")
         self.assertEqual(resultado["faltaram"], ["toujours"])
+
+    def test_troca_de_sentido_nunca_e_certa(self):
+        for resposta, certa in (
+            ("Je ne veux partir avec toi ce soir", "Je ne veux pas partir avec toi ce soir"),
+            ("J'ai vu que la rap est à la mode", "J'ai vu que le rap est à la mode"),
+            ("tous les jours j'apprends le français", "J'apprends le français tous les jours"),
+            ("casado", "cansado"),
+        ):
+            self.assertNotEqual("certo", avaliar_resposta(resposta, certa)["status"], resposta)
+
+    def test_tolera_uma_letra_trocada_em_palavra_longa(self):
+        self.assertEqual("certo", avaliar_resposta("la semane prochaine", "la semaine prochaine")["status"])
+
+    def test_explica_quando_so_a_ordem_esta_errada(self):
+        resultado = avaliar_resposta("fleurs des veux je", "je veux des fleurs")
+        self.assertEqual("quase", resultado["status"])
+        self.assertIn("ordem", explicar_diferenca(resultado))
+
+    def test_trecho_do_ditado_para_antes_de_um_solo_longo(self):
+        linhas = [{"fr": "Je veux des fleurs", "tempo": 10.0}, {"fr": "Encore", "tempo": 100.0}]
+        self.assertEqual(22.0, fim_do_trecho(linhas, 0))
 
     def test_resposta_distante_e_errada(self):
         self.assertEqual(avaliar_resposta("bonjour", "je veux des fleurs")["status"], "errado")

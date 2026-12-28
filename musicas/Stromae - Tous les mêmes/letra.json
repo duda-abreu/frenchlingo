@@ -202,8 +202,8 @@
       "en": "YOU"
     },
     "les": {
-      "pt": "O",
-      "en": "THE"
+      "pt": "os",
+      "en": "the"
     },
     "hommes": {
       "pt": "homens",
@@ -266,8 +266,8 @@
       "en": "I"
     },
     "ne": {
-      "pt": "nascer",
-      "en": "born"
+      "pt": "não",
+      "en": "not"
     },
     "suis": {
       "pt": "sou",
@@ -326,8 +326,8 @@
       "en": "appointment"
     },
     "au": {
-      "pt": "No",
-      "en": "At"
+      "pt": "ao",
+      "en": "to the"
     },
     "prochain": {
       "pt": "próximo",
@@ -354,7 +354,7 @@
       "en": "rules"
     },
     "cette": {
-      "pt": "esse",
+      "pt": "essa",
       "en": "this"
     },
     "fois": {
@@ -366,8 +366,8 @@
       "en": "it was"
     },
     "la": {
-      "pt": "lá",
-      "en": "there"
+      "pt": "a",
+      "en": "the"
     },
     "dernière": {
       "pt": "durar",
@@ -390,8 +390,8 @@
       "en": "It is"
     },
     "qu'une": {
-      "pt": "Aquele",
-      "en": "that one"
+      "pt": "que uma",
+      "en": "that a"
     },
     "crise": {
       "pt": "crise",
@@ -402,7 +402,7 @@
       "en": "matte"
     },
     "une": {
-      "pt": "um",
+      "pt": "uma",
       "en": "a"
     },
     "mon": {
@@ -418,12 +418,12 @@
       "en": "he"
     },
     "est": {
-      "pt": "Leste",
-      "en": "East"
+      "pt": "é",
+      "en": "is"
     },
     "à": {
-      "pt": "tem",
-      "en": "has"
+      "pt": "a",
+      "en": "to"
     },
     "côté": {
       "pt": "lado",
@@ -470,8 +470,8 @@
       "en": "don't see"
     },
     "même": {
-      "pt": "até",
-      "en": "even"
+      "pt": "mesmo",
+      "en": "same"
     },
     "tout": {
       "pt": "Todos",
@@ -618,7 +618,7 @@
       "en": "life"
     },
     "des": {
-      "pt": "do",
+      "pt": "dos",
       "en": "of the"
     },
     "enfants": {
@@ -650,8 +650,8 @@
       "en": "Yes"
     },
     "faire": {
-      "pt": "PENDÊNCIA",
-      "en": "TO DO"
+      "pt": "fazer",
+      "en": "to do"
     },
     "là": {
       "pt": "lá",
@@ -670,8 +670,8 @@
       "en": "raise"
     },
     "y": {
-      "pt": "sim",
-      "en": "y"
+      "pt": "lá",
+      "en": "there"
     },
     "aura": {
       "pt": "terá",
@@ -698,7 +698,7 @@
       "en": "more"
     },
     "belle": {
-      "pt": "lindo",
+      "pt": "linda",
       "en": "beautiful"
     },
     "ou": {

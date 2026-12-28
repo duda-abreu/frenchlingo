@@ -336,16 +336,16 @@
       "en": "go"
     },
     "bien": {
-      "pt": "BOM",
-      "en": "GOOD"
+      "pt": "bem",
+      "en": "well"
     },
     "enfin": {
       "pt": "Finalmente",
       "en": "Finally"
     },
     "ça": {
-      "pt": "Que",
-      "en": "That"
+      "pt": "isso",
+      "en": "that"
     },
     "allait": {
       "pt": "estava indo",
@@ -360,7 +360,7 @@
       "en": "And"
     },
     "peur": {
-      "pt": "temer",
+      "pt": "medo",
       "en": "fear"
     },
     "de": {
@@ -420,8 +420,8 @@
       "en": "me"
     },
     "faire": {
-      "pt": "PENDÊNCIA",
-      "en": "TO DO"
+      "pt": "fazer",
+      "en": "to do"
     },
     "si": {
       "pt": "se",
@@ -448,7 +448,7 @@
       "en": "In"
     },
     "ma": {
-      "pt": "meu",
+      "pt": "minha",
       "en": "my"
     },
     "tête": {
@@ -456,12 +456,12 @@
       "en": "head"
     },
     "me": {
-      "pt": "meu",
+      "pt": "me",
       "en": "me"
     },
     "fait": {
-      "pt": "fazer",
-      "en": "do"
+      "pt": "faz",
+      "en": "does"
     },
     "vriller": {
       "pt": "torção",
@@ -472,15 +472,15 @@
       "en": "anxiety"
     },
     "la": {
-      "pt": "lá",
-      "en": "there"
+      "pt": "a",
+      "en": "the"
     },
     "guerre": {
       "pt": "guerra",
       "en": "war"
     },
     "part": {
-      "pt": "folhas",
+      "pt": "parte",
       "en": "leaves"
     },
     "en": {
@@ -508,8 +508,8 @@
       "en": "get used to it"
     },
     "à": {
-      "pt": "tem",
-      "en": "has"
+      "pt": "a",
+      "en": "to"
     },
     "mes": {
       "pt": "meu",
@@ -532,12 +532,12 @@
       "en": "I will learn"
     },
     "toutes": {
-      "pt": "todos",
+      "pt": "todas",
       "en": "all"
     },
     "les": {
-      "pt": "O",
-      "en": "THE"
+      "pt": "os",
+      "en": "the"
     },
     "vertus": {
       "pt": "virtudes",
@@ -576,8 +576,8 @@
       "en": "grace"
     },
     "moi": {
-      "pt": "Meu",
-      "en": "Me"
+      "pt": "eu",
+      "en": "me"
     },
     "j'évolue": {
       "pt": "eu evoluo",
@@ -708,8 +708,8 @@
       "en": "pass"
     },
     "au": {
-      "pt": "No",
-      "en": "At"
+      "pt": "ao",
+      "en": "to the"
     },
     "lieu": {
       "pt": "lugar",
@@ -756,8 +756,8 @@
       "en": "achromatic"
     },
     "ne": {
-      "pt": "nascer",
-      "en": "born"
+      "pt": "não",
+      "en": "not"
     },
     "voit": {
       "pt": "ver",

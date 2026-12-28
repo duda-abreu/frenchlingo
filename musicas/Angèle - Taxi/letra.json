@@ -296,11 +296,11 @@
       "en": "Taxi"
     },
     "part": {
-      "pt": "folhas",
+      "pt": "parte",
       "en": "leaves"
     },
     "une": {
-      "pt": "um",
+      "pt": "uma",
       "en": "a"
     },
     "dispute": {
@@ -316,7 +316,7 @@
       "en": "tail"
     },
     "ni": {
-      "pt": "nenhum",
+      "pt": "nem",
       "en": "neither"
     },
     "tête": {
@@ -324,8 +324,8 @@
       "en": "head"
     },
     "la": {
-      "pt": "lá",
-      "en": "there"
+      "pt": "a",
+      "en": "the"
     },
     "buée": {
       "pt": "névoa",
@@ -396,7 +396,7 @@
       "en": "he"
     },
     "me": {
-      "pt": "meu",
+      "pt": "me",
       "en": "me"
     },
     "glissera": {
@@ -404,7 +404,7 @@
       "en": "will slide"
     },
     "des": {
-      "pt": "do",
+      "pt": "dos",
       "en": "of the"
     },
     "mains": {
@@ -420,8 +420,8 @@
       "en": "got me"
     },
     "bien": {
-      "pt": "BOM",
-      "en": "GOOD"
+      "pt": "bem",
+      "en": "well"
     },
     "changée": {
       "pt": "mudado",
@@ -440,8 +440,8 @@
       "en": "calls"
     },
     "fait": {
-      "pt": "fazer",
-      "en": "do"
+      "pt": "faz",
+      "en": "does"
     },
     "réaliser": {
       "pt": "entender",
@@ -460,8 +460,8 @@
       "en": "Never"
     },
     "même": {
-      "pt": "até",
-      "en": "even"
+      "pt": "mesmo",
+      "en": "same"
     },
     "depuis": {
       "pt": "Desde",
@@ -536,8 +536,8 @@
       "en": "that"
     },
     "j'te": {
-      "pt": "EU",
-      "en": "I"
+      "pt": "eu te",
+      "en": "I you"
     },
     "t'énerver": {
       "pt": "ficar com raiva",
@@ -584,8 +584,8 @@
       "en": "but"
     },
     "ça": {
-      "pt": "Que",
-      "en": "That"
+      "pt": "isso",
+      "en": "that"
     },
     "rend": {
       "pt": "faz",
@@ -624,8 +624,8 @@
       "en": "turns off"
     },
     "ne": {
-      "pt": "nascer",
-      "en": "born"
+      "pt": "não",
+      "en": "not"
     },
     "peut": {
       "pt": "pode",
@@ -640,8 +640,8 @@
       "en": "to change"
     },
     "est": {
-      "pt": "Leste",
-      "en": "East"
+      "pt": "é",
+      "en": "is"
     },
     "minuit": {
       "pt": "meia-noite",
@@ -664,8 +664,8 @@
       "en": "stick"
     },
     "à": {
-      "pt": "tem",
-      "en": "has"
+      "pt": "a",
+      "en": "to"
     },
     "cheveux": {
       "pt": "cabelo",
@@ -700,8 +700,8 @@
       "en": "explode"
     },
     "les": {
-      "pt": "O",
-      "en": "THE"
+      "pt": "os",
+      "en": "the"
     },
     "autres": {
       "pt": "outros",
@@ -756,7 +756,7 @@
       "en": "telling"
     },
     "ma": {
-      "pt": "meu",
+      "pt": "minha",
       "en": "my"
     },
     "privée": {
@@ -768,8 +768,8 @@
       "en": "Then"
     },
     "ensuite": {
-      "pt": "Próximo",
-      "en": "Next"
+      "pt": "depois",
+      "en": "next"
     },
     "m'en": {
       "pt": "meu",
@@ -808,7 +808,7 @@
       "en": "I would like"
     },
     "te": {
-      "pt": "você",
+      "pt": "te",
       "en": "you"
     },
     "voir": {
@@ -824,8 +824,8 @@
       "en": "Why"
     },
     "j'me": {
-      "pt": "EU",
-      "en": "I"
+      "pt": "eu me",
+      "en": "I myself"
     },
     "sens": {
       "pt": "senso",
@@ -840,7 +840,7 @@
       "en": "finished"
     },
     "j'avais": {
-      "pt": "Eu tive",
+      "pt": "eu tinha",
       "en": "I had"
     },
     "envie": {
