@@ -8,6 +8,7 @@ import utilidades
 from criar_musica import analisar_texto_lrc, montar_vocabulario, traduzir_linhas
 from utilidades import (
     carregar_lista_de_musicas,
+    encontrar_indice_da_linha_atual,
     escolher_letra,
     excluir_pasta_da_musica,
     pastas_pendentes,
@@ -91,6 +92,10 @@ class LetraTest(unittest.TestCase):
             traduzir_linhas(linhas, True)
         self.assertEqual(4, traduzir.call_count)
         self.assertEqual({"fr": "la la", "pt": "la la-pt", "en": "la la-en"}, linhas[2])
+
+    def test_nenhuma_linha_e_atual_antes_do_primeiro_verso(self):
+        linhas = [{"tempo": 7.9}, {"tempo": 12.0}]
+        self.assertEqual([-1, 0, 1], [encontrar_indice_da_linha_atual(linhas, t) for t in (0.0, 7.9, 99.0)])
 
     def test_escolhe_versao_com_duracao_do_audio(self):
         versoes = [
