@@ -44,10 +44,11 @@ from utilidades import (
 
 PALETA = {
     "claro": {
-        "destaque": "#ff8fc4",
-        "acerto": "#4caf82",
-        "erro": "#f0648a",
-        "texto_secundario": "#a99aa8",
+        # tons escuros o bastante pra ler sobre branco e rosa-claro (os mesmos do site)
+        "destaque": "#b82a73",
+        "acerto": "#1f7048",
+        "erro": "#b3274f",
+        "texto_secundario": "#6f5f6d",
         "texto_principal": "#4a3b47",
         "fundo": "#f8f4fb",
         "fundo_lateral": "#ffffff",
@@ -963,15 +964,19 @@ async def main(pagina: ft.Page):
             return None
         return musica_vizinha(-1)
 
+    async def trocar_de_musica(musica: dict | None):
+        if not musica:
+            return
+        estava_tocando = estado["tocando"]
+        await selecionar_musica(musica)
+        if estava_tocando and estado["modo"] != MODO_DITADO:  # o ditado já toca o próprio trecho
+            await ao_clicar_play_pause(None)
+
     async def ao_clicar_proximo(e):
-        proxima = escolher_proxima_musica()
-        if proxima:
-            await selecionar_musica(proxima)
+        await trocar_de_musica(escolher_proxima_musica())
 
     async def ao_clicar_anterior(e):
-        anterior = escolher_musica_anterior()
-        if anterior:
-            await selecionar_musica(anterior)
+        await trocar_de_musica(escolher_musica_anterior())
 
     def ao_clicar_aleatorio(e):
         estado["aleatorio"] = not estado["aleatorio"]
@@ -1863,9 +1868,12 @@ async def main(pagina: ft.Page):
         """Troca as cores no lugar, sem remontar a tela: assim nenhuma resposta digitada se perde."""
         antiga, nova = (PALETA["claro"], PALETA["escuro"]) if estado["escuro"] else (PALETA["escuro"], PALETA["claro"])
         mapa = {antiga[chave]: nova[chave] for chave in nova if antiga[chave] != nova[chave]}
+        # a lista é refeita, não recolorida: o Flet compara o item antigo com o novo de mesma "key" e,
+        # se o antigo já tiver a cor nova, conclui que nada mudou e deixa a cor velha na tela
+        coluna_musicas.controls = []
         trocar_cores(raiz, mapa)
         trocar_cores(dialogo_palavra, mapa)
-        redesenhar_lista_de_musicas()  # itens com "key" ficam congelados pelo Flet, só dá pra refazer
+        redesenhar_lista_de_musicas()
         barra_lateral.bgcolor = cor("fundo_lateral")  # no claro tem a mesma cor dos cartões
         pagina.bgcolor = cor("fundo")
         pagina.theme_mode = ft.ThemeMode.DARK if estado["escuro"] else ft.ThemeMode.LIGHT

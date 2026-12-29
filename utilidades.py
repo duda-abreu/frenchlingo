@@ -116,7 +116,7 @@ def salvar_metadados_no_arquivo(caminho_do_json: str, **campos) -> None:
 
 
 def encontrar_indice_da_linha_atual(linhas: list[dict], tempo_atual_segundos: float) -> int:
-    indice_encontrado = 0
+    indice_encontrado = -1  # antes do primeiro verso ainda não há linha atual
 
     for indice, linha in enumerate(linhas):
         if linha["tempo"] <= tempo_atual_segundos:
